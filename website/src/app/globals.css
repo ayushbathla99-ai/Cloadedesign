@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   GrowthGennie — "Aqua Intelligence" design tokens
+   Dark (Abyss) sections = the AI layer. Light (Mist) = the human layer.
+------------------------------------------------------------------- */
+@theme {
+  --color-abyss: #031417;
+  --color-abyss-2: #061f23;
+  --color-deep: #0a2e33;
+  --color-deep-2: #0f3d43;
+  --color-aqua: #14c8c2;
+  --color-aqua-600: #0ea5a0;
+  --color-aqua-700: #0b7f7b;
+  --color-glow: #5ef2e3;
+  --color-light-aqua: #e8faf8;
+  --color-mist: #f5fcfb;
+  --color-ink: #0b2226;
+  --color-ink-soft: #3d5a5e;
+  --color-line: #d3ecea;
+
+  /* Aqua Splash accents: multi-color companions to aqua */
+  --color-coral: #ff6f61;
+  --color-coral-soft: #ffe4e0;
+  --color-violet: #8b7cff;
+  --color-violet-soft: #ece9ff;
+  --color-sun: #ffc857;
+  --color-sun-soft: #fff4d6;
+  --color-lime: #b8f26a;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-spin-slower: spin 90s linear infinite reverse;
+  --animate-pulse-glow: pulse-glow 3.2s ease-in-out infinite;
+  --animate-flow: flow 2.4s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @keyframes flow {
+    to { stroke-dashoffset: -24; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-glow);
+  color: var(--color-abyss);
+}
+
+/* Italic accent word used in headlines */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Faint aqua grid used behind dark AI sections */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(94 242 227 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(94 242 227 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.grid-bg-light {
+  background-image:
+    linear-gradient(to right, rgb(11 127 123 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 127 123 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Fade a grid out toward the edges */
+.mask-fade {
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-glow), var(--color-aqua) 45%, var(--color-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Placeholder marker: content the owner must supply before launch */
+.placeholder {
+  outline: 1.5px dashed rgb(245 158 11 / 0.8);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Multi-color splash glow used behind hero and CTA */
+.splash {
+  background:
+    radial-gradient(40% 50% at 20% 30%, rgb(20 200 194 / 0.35), transparent 70%),
+    radial-gradient(35% 45% at 80% 20%, rgb(139 124 255 / 0.28), transparent 70%),
+    radial-gradient(30% 40% at 70% 85%, rgb(255 111 97 / 0.18), transparent 70%);
+}

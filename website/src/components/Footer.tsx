@@ -1,0 +1,70 @@
+import Link from "next/link";
+import { solutions } from "@/lib/site";
+import { Logo } from "./Logo";
+import { Container } from "./ui";
+
+const columns = [
+  {
+    title: "Solutions",
+    links: solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name })),
+  },
+  {
+    title: "Engine",
+    links: [
+      { href: "/ai-gtm-engine", label: "AI GTM Engine" },
+      { href: "/how-we-work", label: "How We Work" },
+      { href: "/tool-stack", label: "Tool Stack" },
+      { href: "/compare", label: "Compare" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/playbook", label: "AI-Led Growth Playbook" },
+      { href: "/contact", label: "Book a Diagnostic" },
+    ],
+  },
+];
+
+async function currentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
+export async function Footer() {
+  const year = await currentYear();
+  return (
+    <footer className="relative overflow-hidden bg-abyss text-white">
+      <div className="grid-bg mask-fade pointer-events-none absolute inset-0 opacity-60" />
+      <Container className="relative py-16">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+          <div>
+            <Logo />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
+              AI-native GTM systems. Agents do the volume. People own the judgment. You own everything we build.
+            </p>
+          </div>
+          {columns.map((col) => (
+            <div key={col.title}>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-glow">{col.title}</p>
+              <ul className="mt-4 grid gap-2.5">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="text-sm text-white/70 transition hover:text-white">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:justify-between">
+          <p>© {year} GrowthGennie. All rights reserved.</p>
+          <p>Built with the same AI engine we sell.</p>
+        </div>
+      </Container>
+    </footer>
+  );
+}
