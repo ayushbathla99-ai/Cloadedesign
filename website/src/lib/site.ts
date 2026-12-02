@@ -15,55 +15,123 @@ export const site = {
 
 export type SplashColor = "aqua" | "violet" | "sun" | "coral" | "lime";
 
-export type Solution = {
+/**
+ * The Growth Architecture: six connected systems (buckets), each holding several services.
+ * Names and structure follow the Figma design; Intelligence Layer is the foundation under the other five.
+ */
+export type Service = {
   slug: string;
-  color: SplashColor;
   name: string;
   short: string;
-  /** How AI is built into this part of the system. */
-  aiInside: string;
 };
 
-export const solutions: Solution[] = [
+export type GrowthSystem = {
+  slug: string;
+  n: string;
+  color: SplashColor;
+  name: string;
+  /** Short verb line from the design, e.g. "Plan with clarity". */
+  tagline: string;
+  summary: string;
+  /** How AI is built into this system. */
+  aiInside: string;
+  services: Service[];
+  foundation?: boolean;
+};
+
+export const architecture: GrowthSystem[] = [
   {
-    slug: "gtm-engineering",
-    color: "aqua",
-    name: "GTM Engineering",
-    short: "The signal, data, enrichment and automation layer your whole revenue motion runs on.",
-    aiInside: "AI research, waterfall enrichment and scoring built into the workflows.",
-  },
-  {
-    slug: "outbound-revenue",
-    color: "coral",
-    name: "Outbound Revenue",
-    short: "Signal-led email and LinkedIn outbound that books meetings without burning domains.",
-    aiInside: "AI personalisation at scale, approved by a person before anything sends.",
-  },
-  {
-    slug: "abm-whale-hunter",
-    color: "sun",
-    name: "ABM Whale Hunter",
-    short: "A coordinated play to land the 50 accounts that would change your year.",
-    aiInside: "AI account research and buying-committee mapping before every touch.",
-  },
-  {
-    slug: "founder-led-growth",
+    slug: "revenue-architecture",
+    n: "01",
     color: "violet",
-    name: "Founder-Led Growth",
-    short: "Turn the founder's voice into a pipeline channel on LinkedIn and in AI search.",
-    aiInside: "AI-assisted content workflows that keep the founder's voice and ship weekly.",
+    name: "Revenue Architecture",
+    tagline: "Plan with clarity",
+    summary: "Diagnose the real revenue problem and design the system that fixes it, before anything gets built.",
+    aiInside: "AI market, competitor and ICP research",
+    services: [
+      { slug: "revenue-diagnostic", name: "Revenue Diagnostic", short: "Find where revenue actually leaks: market, funnel, data, stack and team." },
+      { slug: "gtm-strategy", name: "GTM Strategy & Positioning", short: "ICP, positioning and messaging that win the deals you want." },
+      { slug: "founder-led-growth", name: "Founder-Led Growth System", short: "Turn the founder's voice and instinct into a repeatable pipeline engine." },
+      { slug: "gtm-engineering", name: "GTM Engineering", short: "The signal, data, routing and play infrastructure underneath your GTM." },
+    ],
   },
   {
-    slug: "hubspot-revops",
+    slug: "revenue-operations",
+    n: "02",
     color: "lime",
-    name: "HubSpot & RevOps",
-    short: "A CRM your team trusts: clean data, routing, scoring, lifecycle and attribution.",
-    aiInside: "AI enrichment, dedupe and scoring keep the CRM accurate on its own.",
+    name: "Revenue Operations",
+    tagline: "Operate efficiently",
+    summary: "A CRM and operating rhythm your revenue team trusts every day.",
+    aiInside: "AI enrichment, dedupe, scoring and routing",
+    services: [
+      { slug: "hubspot-architecture", name: "HubSpot Architecture", short: "Data model, pipelines and lifecycle built for how you actually sell." },
+      { slug: "crm-automation", name: "Automation & Routing", short: "Lead routing, handoffs and workflows that never drop a lead." },
+      { slug: "revenue-reporting", name: "Reporting & Attribution", short: "Every deal traced back to the signal and play that created it." },
+    ],
+  },
+  {
+    slug: "revenue-assets",
+    n: "03",
+    color: "sun",
+    name: "Revenue Assets",
+    tagline: "Build & optimize",
+    summary: "The website, content and sales assets that convert attention into pipeline.",
+    aiInside: "AI-assisted production and conversion testing",
+    services: [
+      { slug: "conversion-website", name: "Conversion Website", short: "A website built to convert buyers, not just describe you." },
+      { slug: "sales-enablement", name: "Sales Enablement", short: "Decks, one-pagers, battle cards and case studies your reps use." },
+      { slug: "lead-magnets", name: "Lead Magnets & Content Assets", short: "Assets that capture intent: tools, guides, benchmarks." },
+    ],
+  },
+  {
+    slug: "demand-generation",
+    n: "04",
+    color: "coral",
+    name: "Demand Generation",
+    tagline: "Drive demand",
+    summary: "Repeatable engines that create qualified attention: outbound, account-based and inbound.",
+    aiInside: "AI personalisation, human-approved before anything sends",
+    services: [
+      { slug: "outbound-revenue", name: "Outbound Revenue Architecture", short: "Signal-led email and LinkedIn outbound, built on solid deliverability." },
+      { slug: "abm-whale-hunter", name: "ABM · Whale Hunter Method", short: "Land the named accounts that would change your year." },
+      { slug: "inbound-lead-acquisition", name: "Inbound Lead Acquisition", short: "SEO, AEO, content and paid that pull in-market buyers to you." },
+    ],
+  },
+  {
+    slug: "agentic-operations",
+    n: "05",
+    color: "aqua",
+    name: "Agentic Operations",
+    tagline: "Automate intelligently",
+    summary: "AI workflows that take repetitive work off your team, with people in the loop.",
+    aiInside: "Claude, n8n and Clay workflows you own",
+    services: [
+      { slug: "ai-workflows", name: "AI Workflow Automation", short: "Automate research, prep, follow-ups and admin across your stack." },
+      { slug: "ai-research-enrichment", name: "AI Research & Enrichment", short: "Account research and enrichment that runs on every new record." },
+      { slug: "ai-content-ops", name: "AI Content Operations", short: "Voice-matched content workflows that ship weekly without losing quality." },
+    ],
+  },
+  {
+    slug: "intelligence-layer",
+    n: "06",
+    color: "violet",
+    name: "Intelligence Layer",
+    tagline: "The foundation · AI + Data",
+    summary: "The layer beneath all five: data in, insight out, decisions tuned every week.",
+    aiInside: "Signals, unified data and weekly AI insights",
+    foundation: true,
+    services: [
+      { slug: "data-foundation", name: "Data Foundation", short: "Clean, unified account and contact data across every tool." },
+      { slug: "signals-intent", name: "Signals & Intent", short: "Website visitors, hiring, funding and job-change signals in one feed." },
+      { slug: "revenue-intelligence", name: "Revenue Intelligence", short: "Dashboards and weekly insights on what's working and what to change." },
+    ],
   },
 ];
 
+export const allServices = architecture.flatMap((sys) => sys.services.map((svc) => ({ ...svc, system: sys })));
+
 export const navLinks = [
-  { href: "/gtm-system", label: "The GTM System" },
+  { href: "/growth-architecture", label: "Growth Architecture" },
   { href: "/how-we-work", label: "How We Work" },
   { href: "/about", label: "About" },
   { href: "/playbook", label: "Playbook" },

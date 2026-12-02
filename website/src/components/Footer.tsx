@@ -1,25 +1,26 @@
 import Link from "next/link";
-import { solutions } from "@/lib/site";
+import { architecture } from "@/lib/site";
 import { Logo } from "./Logo";
 import { Container } from "./ui";
 
 const columns = [
   {
-    title: "Solutions",
-    links: solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name })),
+    title: "Growth Architecture",
+    links: architecture.map((sys) => ({ href: `/growth-architecture/${sys.slug}`, label: sys.name })),
   },
   {
-    title: "System",
-    links: [
-      { href: "/gtm-system", label: "The GTM System" },
-      { href: "/how-we-work", label: "How We Work" },
-      { href: "/tool-stack", label: "Tool Stack" },
-      { href: "/compare", label: "Compare" },
-    ],
+    title: "Popular services",
+    links: ["founder-led-growth", "gtm-engineering", "outbound-revenue", "abm-whale-hunter", "hubspot-architecture", "inbound-lead-acquisition"].map(
+      (slug) => {
+        const svc = architecture.flatMap((sys) => sys.services).find((x) => x.slug === slug)!;
+        return { href: `/services/${svc.slug}`, label: svc.name };
+      },
+    ),
   },
   {
     title: "Company",
     links: [
+      { href: "/how-we-work", label: "How We Work" },
       { href: "/about", label: "About" },
       { href: "/playbook", label: "AI-Led Growth Playbook" },
       { href: "/contact", label: "Book a GTM System Audit" },

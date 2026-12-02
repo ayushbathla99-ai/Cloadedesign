@@ -1,17 +1,16 @@
 import { splash } from "@/lib/colors";
 import type { SplashColor } from "@/lib/site";
 
-// Animated hub-and-spoke map of the GTM system: every channel and data source
-// feeds the CRM, and signals flow continuously along the connections.
+// Animated map of the Growth Architecture: five systems connected through the
+// Intelligence Layer (AI + data + CRM), with signals flowing continuously between them.
 // Pure SVG + SMIL so it animates without JavaScript.
 
 const nodes: { label: string; sub: string; color: SplashColor; x: number; y: number }[] = [
-  { label: "Signals", sub: "intent · hiring · funding", color: "violet", x: 120, y: 110 },
-  { label: "Data", sub: "enrich · verify · research", color: "sun", x: 500, y: 50 },
-  { label: "Outbound", sub: "email · LinkedIn", color: "coral", x: 880, y: 110 },
-  { label: "ABM", sub: "target accounts", color: "sun", x: 880, y: 450 },
-  { label: "Content", sub: "founder · SEO · AEO", color: "violet", x: 500, y: 510 },
-  { label: "Analytics", sub: "attribution · insights", color: "lime", x: 120, y: 450 },
+  { label: "Revenue Architecture", sub: "plan with clarity", color: "violet", x: 140, y: 120 },
+  { label: "Revenue Operations", sub: "operate efficiently", color: "lime", x: 500, y: 40 },
+  { label: "Revenue Assets", sub: "build & optimize", color: "sun", x: 860, y: 120 },
+  { label: "Demand Generation", sub: "drive demand", color: "coral", x: 800, y: 470 },
+  { label: "Agentic Operations", sub: "automate intelligently", color: "aqua", x: 200, y: 470 },
 ];
 
 const HUB = { x: 500, y: 280 };
@@ -19,7 +18,7 @@ const HUB = { x: 500, y: 280 };
 export function SystemMap() {
   return (
     <div className="relative">
-      <svg viewBox="0 -40 1000 660" className="h-auto w-full" role="img" aria-label="Diagram: signals, data, outbound, ABM, content and analytics all connect to your CRM">
+      <svg viewBox="0 -40 1000 660" className="h-auto w-full" role="img" aria-label="Diagram: five growth systems connected through the Intelligence Layer">
         <defs>
           <radialGradient id="hubGlow">
             <stop offset="0%" stopColor="#5EF2E3" stopOpacity="0.55" />
@@ -63,7 +62,7 @@ export function SystemMap() {
                   <animate attributeName="r" values="30;40;30" dur="3s" begin={`${i * 0.4}s`} repeatCount="indefinite" />
                 </circle>
                 <circle cx={n.x} cy={n.y} r="9" fill={hex} />
-                <text x={n.x} y={n.y < HUB.y ? n.y - 46 : n.y + 58} textAnchor="middle" fill="#fff" fontSize="20" fontWeight="600">
+                <text x={n.x} y={n.y < HUB.y ? n.y - 46 : n.y + 58} textAnchor="middle" fill="#fff" fontSize="19" fontWeight="600">
                   {n.label}
                 </text>
                 <text
@@ -86,12 +85,12 @@ export function SystemMap() {
         <circle cx={HUB.x} cy={HUB.y} r="150" fill="url(#hubGlow)">
           <animate attributeName="r" values="130;160;130" dur="4s" repeatCount="indefinite" />
         </circle>
-        <circle cx={HUB.x} cy={HUB.y} r="74" fill="#061F23" stroke="#5EF2E3" strokeWidth="2" />
-        <text x={HUB.x} y={HUB.y - 6} textAnchor="middle" fill="#5EF2E3" fontSize="13" fontFamily="var(--font-geist-mono), monospace" letterSpacing="2">
-          YOUR CRM
+        <circle cx={HUB.x} cy={HUB.y} r="92" fill="#061F23" stroke="#5EF2E3" strokeWidth="2" />
+        <text x={HUB.x} y={HUB.y - 6} textAnchor="middle" fill="#5EF2E3" fontSize="11.5" fontFamily="var(--font-geist-mono), monospace" letterSpacing="1.2">
+          INTELLIGENCE LAYER
         </text>
         <text x={HUB.x} y={HUB.y + 20} textAnchor="middle" fill="#fff" fontSize="18" fontWeight="600">
-          one source of truth
+          AI + data + CRM
         </text>
       </svg>
     </div>

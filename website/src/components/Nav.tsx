@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { navLinks, site, solutions } from "@/lib/site";
+import { architecture, navLinks, site } from "@/lib/site";
 import { Logo } from "./Logo";
 
 type Command = { label: string; hint: string; href: string; group: string };
@@ -11,7 +11,10 @@ type Command = { label: string; hint: string; href: string; group: string };
 const commands: Command[] = [
   { group: "Run", label: "Book a GTM System Audit", hint: "find the revenue leak", href: site.bookingHref },
   { group: "Run", label: "Get the AI-Led Growth Playbook", hint: "free", href: "/playbook" },
-  ...solutions.map((s) => ({ group: "Solutions", label: s.name, hint: s.short, href: `/solutions/${s.slug}` })),
+  ...architecture.flatMap((sys) => [
+    { group: sys.name, label: sys.name, hint: sys.tagline, href: `/growth-architecture/${sys.slug}` },
+    ...sys.services.map((svc) => ({ group: sys.name, label: svc.name, hint: "service", href: `/services/${svc.slug}` })),
+  ]),
   ...navLinks.map((l) => ({ group: "Pages", label: l.label, hint: "", href: l.href })),
   { group: "Pages", label: "Tool Stack", hint: "", href: "/tool-stack" },
   { group: "Pages", label: "Compare", hint: "vs agencies, AI SDRs, in-house", href: "/compare" },
@@ -92,7 +95,7 @@ export function Nav() {
           >
             <span className="font-mono text-glow">&gt;</span>
             <span className="truncate">
-              <span className="hidden sm:inline">Search solutions, pages, or </span>book an audit…
+              <span className="hidden sm:inline">Search services, pages, or </span>book an audit…
             </span>
             <kbd className="ml-auto hidden rounded-md border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-white/50 sm:inline">
               ⌘K

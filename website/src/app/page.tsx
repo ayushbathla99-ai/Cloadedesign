@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
+import { GrowthArchitecture } from "@/components/GrowthArchitecture";
 import { LiquidCanvas } from "@/components/LiquidCanvas";
 import { SystemFlow } from "@/components/SystemFlow";
 import { SystemMap } from "@/components/SystemMap";
 import { Arrow, Placeholder } from "@/components/ui";
 import { splash } from "@/lib/colors";
-import { faqs, site, solutions, tools } from "@/lib/site";
+import { faqs, site, tools } from "@/lib/site";
 
 // Live events from a running GTM system (illustrative, not client data).
 const ticker = [
@@ -189,9 +190,9 @@ export default function Home() {
               AI isn&apos;t a tool we add. It&apos;s in the <span className="accent text-gradient pr-2">bloodstream.</span>
             </h2>
             <p className="mt-6 max-w-md text-lg text-white/65">
-              Every part of your go-to-market feeds one system, with your CRM as the source of truth. AI runs through every
-              connection: it spots signals, researches accounts, enriches data, scores fit, personalises outreach and reports on
-              what worked.
+              Five growth systems run on one Intelligence Layer: your data, your CRM and AI working underneath everything. It
+              spots signals, researches accounts, enriches data, scores fit, personalises outreach and reports on what worked, so
+              every system gets smarter each week.
             </p>
             <ul className="mt-8 grid gap-3 text-white/80">
               {["Connected end to end, not stitched together", "Built inside your own tools and accounts", "People in the loop on every send"].map(
@@ -213,47 +214,22 @@ export default function Home() {
       {/* ───────────── HOW AN ACCOUNT MOVES THROUGH THE SYSTEM ───────────── */}
       <SystemFlow />
 
-      {/* ───────────── SOLUTIONS INDEX ───────────── */}
-      <section className="bg-mist py-24 text-ink sm:py-36">
+      {/* ───────────── THE GROWTH ARCHITECTURE: six systems, services inside ───────────── */}
+      <section id="services" className="bg-mist py-24 text-ink sm:py-36">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 04 — What we implement</p>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 04 — The services</p>
               <h2 className="mt-4 text-[clamp(3rem,8vw,8rem)] font-semibold leading-[0.85] tracking-[-0.055em]">
-                Five ways <span className="accent text-aqua-700">in.</span>
+                The Growth <span className="accent text-aqua-700">Architecture.</span>
               </h2>
             </div>
-            <p className="max-w-sm text-lg text-ink-soft">Start where the revenue leak is biggest. Every piece plugs into the same system.</p>
+            <p className="max-w-sm text-lg text-ink-soft">
+              Six connected systems. One engine. Not a menu of services: we start where your revenue leaks and build outward.
+              <span className="mt-2 block font-mono text-xs uppercase tracking-wider text-aqua-700">Hover or tap a system to look inside ↓</span>
+            </p>
           </div>
-
-          <ul className="mt-16 border-b-2 border-ink">
-            {solutions.map((s, i) => {
-              const c = splash[s.color];
-              return (
-                <li key={s.slug} data-reveal data-reveal-delay={i * 70} className="border-t-2 border-ink">
-                  <Link
-                    href={`/solutions/${s.slug}`}
-                    className="group relative grid items-center gap-4 overflow-hidden py-8 sm:grid-cols-12 sm:py-10"
-                  >
-                    <span className={`absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-out group-hover:scale-y-100 ${c.bg}`} />
-                    <span className="relative font-mono text-sm sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="relative text-[clamp(2rem,4.6vw,4.4rem)] font-semibold leading-none tracking-[-0.04em] transition-transform duration-500 group-hover:translate-x-3 sm:col-span-6">
-                      {s.name}
-                    </span>
-                    <span className="relative text-ink-soft group-hover:text-ink sm:col-span-4">
-                      {s.short}
-                      <span className="mt-2 block font-mono text-[11px] uppercase tracking-wider opacity-70">AI inside → {s.aiInside}</span>
-                    </span>
-                    <span className="relative hidden justify-self-end transition-transform group-hover:translate-x-1 sm:col-span-1 sm:flex">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink transition group-hover:rotate-[-45deg]">
-                        <Arrow />
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <GrowthArchitecture />
         </div>
       </section>
 
