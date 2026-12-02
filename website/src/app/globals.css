@@ -108,12 +108,11 @@ body {
   outline-offset: 4px;
 }
 
+/* Reduced motion: keep gentle ambient motion (the brand), drop movement on scroll and big entrances. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
+  html { scroll-behavior: auto; }
+  .reveal-ready [data-reveal] { transform: none !important; }
+  .rise > * { animation-duration: 0.4s !important; transform: none !important; }
 }
 
 /* Multi-color splash glow used behind hero and CTA */
@@ -123,3 +122,44 @@ body {
     radial-gradient(35% 45% at 80% 20%, rgb(139 124 255 / 0.28), transparent 70%),
     radial-gradient(30% 40% at 70% 85%, rgb(255 111 97 / 0.18), transparent 70%);
 }
+
+/* ---------------- Motion ---------------- */
+
+/* Aurora: CSS-only animated color field. Always runs, even without WebGL. */
+.aurora { position: absolute; inset: -20%; filter: blur(70px); opacity: 0.85; }
+.aurora span { position: absolute; border-radius: 9999px; mix-blend-mode: screen; }
+.aurora span:nth-child(1) { width: 55vw; height: 55vw; left: 30%; top: 5%; background: rgb(20 200 194 / 0.55); animation: drift-a 18s ease-in-out infinite alternate; }
+.aurora span:nth-child(2) { width: 45vw; height: 45vw; left: 55%; top: 30%; background: rgb(139 124 255 / 0.45); animation: drift-b 22s ease-in-out infinite alternate; }
+.aurora span:nth-child(3) { width: 35vw; height: 35vw; left: 15%; top: 45%; background: rgb(255 111 97 / 0.28); animation: drift-c 26s ease-in-out infinite alternate; }
+.aurora span:nth-child(4) { width: 25vw; height: 25vw; left: 70%; top: 0%; background: rgb(255 200 87 / 0.22); animation: drift-a 30s ease-in-out infinite alternate-reverse; }
+@keyframes drift-a { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-12vw, 8vh) scale(1.15); } 100% { transform: translate(6vw, -6vh) scale(0.9); } }
+@keyframes drift-b { 0% { transform: translate(0, 0) scale(1.1); } 50% { transform: translate(10vw, -10vh) scale(0.9); } 100% { transform: translate(-14vw, 6vh) scale(1.2); } }
+@keyframes drift-c { 0% { transform: translate(0, 0) scale(0.9); } 100% { transform: translate(18vw, -12vh) scale(1.25); } }
+
+/* Headline lines rise in on load */
+.rise > * { display: block; animation: rise 1s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+.rise > *:nth-child(2) { animation-delay: 0.12s; }
+.rise > *:nth-child(3) { animation-delay: 0.24s; }
+.rise > *:nth-child(4) { animation-delay: 0.36s; }
+@keyframes rise { from { opacity: 0; transform: translateY(60%) skewY(4deg); } to { opacity: 1; transform: none; } }
+
+.fade-in { animation: fade-in 1.2s ease 0.5s both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Scroll reveal (activated by RevealObserver) */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.1, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.reveal-ready [data-reveal].revealed { opacity: 1; transform: none; }
+
+/* Rotating gradient border for highlight cards */
+.shimmer-border { position: relative; isolation: isolate; }
+.shimmer-border::before {
+  content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit;
+  background: conic-gradient(from var(--angle), #5ef2e3, #8b7cff, #ff6f61, #ffc857, #b8f26a, #5ef2e3);
+  animation: spin-angle 6s linear infinite;
+}
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin-angle { to { --angle: 360deg; } }

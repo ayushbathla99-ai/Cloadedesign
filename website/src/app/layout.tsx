@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { RevealObserver } from "@/components/Reveal";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -16,7 +17,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} | AI-Native GTM Agency`,
+    default: `${site.name} | AI-Native GTM Systems for B2B`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
+        <RevealObserver />
       </body>
     </html>
   );

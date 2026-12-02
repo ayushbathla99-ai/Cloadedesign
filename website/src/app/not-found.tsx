@@ -19,7 +19,7 @@ export default function NotFound() {
             Back to home <Arrow />
           </Button>
           <Button href="/contact" variant="ghost-dark">
-            Book a GTM Diagnostic
+            Book a GTM System Audit
           </Button>
         </div>
       </Container>

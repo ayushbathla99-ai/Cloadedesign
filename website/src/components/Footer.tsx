@@ -9,9 +9,9 @@ const columns = [
     links: solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name })),
   },
   {
-    title: "Engine",
+    title: "System",
     links: [
-      { href: "/ai-gtm-engine", label: "AI GTM Engine" },
+      { href: "/gtm-system", label: "The GTM System" },
       { href: "/how-we-work", label: "How We Work" },
       { href: "/tool-stack", label: "Tool Stack" },
       { href: "/compare", label: "Compare" },
@@ -22,7 +22,7 @@ const columns = [
     links: [
       { href: "/about", label: "About" },
       { href: "/playbook", label: "AI-Led Growth Playbook" },
-      { href: "/contact", label: "Book a Diagnostic" },
+      { href: "/contact", label: "Book a GTM System Audit" },
     ],
   },
 ];
@@ -42,7 +42,7 @@ export async function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
-              AI-native GTM systems. Agents do the volume. People own the judgment. You own everything we build.
+              We design and implement AI-native go-to-market systems for B2B teams. Your team runs them. You own everything we build.
             </p>
           </div>
           {columns.map((col) => (
@@ -62,7 +62,7 @@ export async function Footer() {
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:justify-between">
           <p>© {year} GrowthGennie. All rights reserved.</p>
-          <p>Built with the same AI engine we sell.</p>
+          <p>Built with the same systems we implement.</p>
         </div>
       </Container>
     </footer>

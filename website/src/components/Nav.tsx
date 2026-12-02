@@ -9,7 +9,7 @@ import { Logo } from "./Logo";
 type Command = { label: string; hint: string; href: string; group: string };
 
 const commands: Command[] = [
-  { group: "Run", label: "Book a GTM Diagnostic", hint: "2-week audit", href: site.bookingHref },
+  { group: "Run", label: "Book a GTM System Audit", hint: "find the revenue leak", href: site.bookingHref },
   { group: "Run", label: "Get the AI-Led Growth Playbook", hint: "free", href: "/playbook" },
   ...solutions.map((s) => ({ group: "Solutions", label: s.name, hint: s.short, href: `/solutions/${s.slug}` })),
   ...navLinks.map((l) => ({ group: "Pages", label: l.label, hint: "", href: l.href })),
@@ -92,7 +92,7 @@ export function Nav() {
           >
             <span className="font-mono text-glow">&gt;</span>
             <span className="truncate">
-              <span className="hidden sm:inline">Search solutions, pages, or </span>run diagnostic…
+              <span className="hidden sm:inline">Search solutions, pages, or </span>book an audit…
             </span>
             <kbd className="ml-auto hidden rounded-md border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-white/50 sm:inline">
               ⌘K
@@ -105,13 +105,13 @@ export function Nav() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
               </span>
-              16 agents online
+              Systems live
             </span>
             <Link
               href={site.bookingHref}
               className="hidden rounded-xl bg-aqua px-4 py-2.5 text-sm font-semibold text-abyss transition hover:bg-glow md:inline-flex"
             >
-              Book a diagnostic
+              Book an audit
             </Link>
           </div>
         </nav>

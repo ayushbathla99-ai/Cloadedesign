@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 // Interactive "Liquid Aqua" surface: a domain-warped noise field in WebGL,
 // tinted with the Aqua Splash palette and pushed around by the cursor.
-// Falls back to the CSS gradient behind it if WebGL is unavailable or motion is reduced.
+// Falls back to the CSS aurora behind it if WebGL is unavailable.
 
 const VERT = `
 attribute vec2 p;
@@ -101,7 +101,8 @@ export function LiquidCanvas({ className = "", intensity = 1 }: { className?: st
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Reduced motion: keep the brand surface but drift much more slowly.
+    const speed = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.25 : 1;
 
     const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false });
     if (!gl) return;
@@ -160,7 +161,7 @@ export function LiquidCanvas({ className = "", intensity = 1 }: { className?: st
       mouse.x += (mouse.tx - mouse.x) * 0.06;
       mouse.y += (mouse.ty - mouse.y) * 0.06;
       gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, (now - start) / 1000);
+      gl.uniform1f(uTime, ((now - start) / 1000) * speed);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.uniform1f(uIntensity, intensity);
       gl.drawArrays(gl.TRIANGLES, 0, 3);

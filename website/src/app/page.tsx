@@ -1,118 +1,136 @@
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { LiquidCanvas } from "@/components/LiquidCanvas";
-import { ProductionLine } from "@/components/ProductionLine";
+import { SystemFlow } from "@/components/SystemFlow";
+import { SystemMap } from "@/components/SystemMap";
 import { Arrow, Placeholder } from "@/components/ui";
 import { splash } from "@/lib/colors";
-import { faqs, site, solutions } from "@/lib/site";
+import { faqs, site, solutions, tools } from "@/lib/site";
 
+// Live events from a running GTM system (illustrative, not client data).
 const ticker = [
-  ["10", "coral", "competitor pricing change flagged"],
-  ["04", "violet", "draft #214 ready for review"],
-  ["11", "lime", "graded 8.6/10, passed"],
-  ["R1", "coral", "signal: Series B account hiring VP Sales"],
-  ["06", "violet", "cited in a Perplexity answer"],
-  ["R3", "lime", "lead scored 87, routed to AE"],
-  ["08", "sun", "carousel at 3.1x baseline"],
-  ["12", "lime", "prompt v15 deployed"],
+  ["signal", "violet", "acme.io viewed pricing 3x this week"],
+  ["enrich", "sun", "6 decision-makers verified at northwind.com"],
+  ["score", "coral", "fit 87 + intent high → priority account"],
+  ["outbound", "coral", "email + LinkedIn sequence approved in Slack"],
+  ["abm", "sun", "buying committee mapped: 7 people, 1 champion"],
+  ["crm", "lime", "meeting booked → routed to AE in HubSpot"],
+  ["content", "violet", "founder post driving 12 profile visits from ICP"],
+  ["report", "aqua", "deal traced back to originating signal"],
 ] as const;
 
 const symptoms = [
-  ["Tools without a system", "HubSpot, Clay, Apollo and five AI tools. None of them talk."],
-  ["Content without pipeline", "Posts ship weekly. Nobody can name one deal they created."],
-  ["Outbound that burns domains", "Volume up, replies down, deliverability gone."],
-  ["AI as a buzzword", "Someone is 'using ChatGPT'. Nothing is systematized or improving."],
-  ["A CRM nobody trusts", "Dirty data, broken routing, forecasts built on hope."],
-  ["Growth tied to headcount", "Every new channel means another hire and another retainer."],
+  ["Tools without a system", "HubSpot, Clay, Apollo and five AI tools. None of them talk to each other."],
+  ["Volume instead of signal", "Static lists, spray-and-pray sequences, falling reply rates, burnt domains."],
+  ["Content without pipeline", "Posts ship every week. Nobody can name a deal they created."],
+  ["AI as a side project", "Someone is 'using ChatGPT'. Nothing is built into how you actually sell."],
+  ["A CRM nobody trusts", "Dirty data, broken routing, and forecasts built on hope."],
+  ["Growth tied to headcount", "Every new channel means another hire or another retainer."],
+];
+
+const shift = [
+  ["Static lead lists", "Live buying signals"],
+  ["Volume outreach", "Account priority and timing"],
+  ["Disconnected tools", "One connected system on your CRM"],
+  ["AI as a bolt-on tool", "AI built into every layer"],
+  ["MQL reports", "Pipeline traced to the play that created it"],
+  ["Agency owns the know-how", "Your team owns and runs the system"],
 ];
 
 const promises = [
-  { n: "01", title: "A person approves before anything sends.", body: "Agents research and draft. Humans sign off on every message, list and post.", bg: "bg-aqua" },
-  { n: "02", title: "You own everything.", body: "Domains, mailboxes, CRM, prompts, workflows. Leave anytime; the engine keeps running.", bg: "bg-violet" },
-  { n: "03", title: "No autonomous AI SDRs.", body: "We don't spray AI emails at bad lists. Signal and fit first, volume second.", bg: "bg-coral" },
-  { n: "04", title: "Every asset is graded.", body: "The Anti-Slop Grader scores every output. Below the bar, it never ships.", bg: "bg-sun" },
+  { n: "01", title: "Systems, not campaigns.", body: "We build infrastructure that keeps producing pipeline, not a one-off burst of activity.", bg: "bg-aqua" },
+  { n: "02", title: "You own everything.", body: "Domains, mailboxes, CRM, workflows and docs stay in your accounts. Leave anytime; it keeps running.", bg: "bg-violet" },
+  { n: "03", title: "People approve what goes out.", body: "AI researches and drafts. A human signs off on targeting and messaging before anything sends.", bg: "bg-coral" },
+  { n: "04", title: "Your team runs it from day one.", body: "Every system ships with documentation, training and a clear owner on your side.", bg: "bg-sun" },
 ];
 
 const process = [
-  ["Diagnose", "Wk 1–2", "Audit positioning, ICP, funnel, CRM and stack. Find the leak."],
-  ["Architect", "Wk 2–3", "Design the engine: which agents, data, channels and human checkpoints."],
-  ["Deploy", "Wk 3–8", "Agents go live in waves, fastest payback first, wired into your CRM."],
-  ["Compound", "Wk 9 →", "Weekly reviews and the Feedback Loop sharpen every agent."],
+  ["Audit", "Weeks 1–2", "Map your ICP, funnel, data, CRM and stack. Find where revenue leaks."],
+  ["Architect", "Weeks 2–3", "Design the system: signals, data flows, plays, routing and human checkpoints."],
+  ["Implement", "Weeks 3–8", "Build and connect it inside your tools, fastest payback first."],
+  ["Enable & improve", "Ongoing", "Train your team, hand over ownership, and tune the system with real results."],
 ];
 
 export default function Home() {
   return (
     <>
-      {/* ───────────── HERO: liquid + giant editorial type ───────────── */}
+      {/* ───────────── HERO ───────────── */}
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-abyss text-white">
-        <div className="splash absolute inset-0" />
+        <div className="aurora" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
         <div className="absolute inset-0">
           <LiquidCanvas />
         </div>
+        <div className="grid-bg mask-fade pointer-events-none absolute inset-0 opacity-40" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss via-transparent to-abyss/40" />
 
         <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pb-10 pt-28 sm:px-10">
-          <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-white/55">
-            <span>N° 01</span>
+          <div className="fade-in mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-white/60">
+            <span className="inline-flex items-center gap-2">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-glow" />
+              AI-native GTM implementation
+            </span>
             <span className="h-px w-10 bg-white/30" />
-            <span>AI-native GTM partner</span>
-            <span className="hidden sm:inline">· Edition 2027</span>
+            <span>For B2B teams</span>
           </div>
 
-          <h1 className="font-semibold leading-[0.82] tracking-[-0.06em]">
-            <span className="block text-[clamp(4rem,13vw,13.5rem)]">Growth,</span>
-            <span className="accent text-gradient block pr-4 text-[clamp(4.4rem,14.5vw,15rem)] leading-[0.9]">engineered</span>
-            <span className="flex flex-wrap items-end justify-between gap-6">
-              <span className="text-[clamp(4rem,13vw,13.5rem)]">by AI.</span>
-              <span className="mb-4 max-w-sm text-base font-normal leading-relaxed tracking-normal text-white/70 sm:text-lg">
-                Sixteen agents run your positioning, content, outbound, ABM and CRM as one engine. Senior people own the
-                judgment. You own everything.
-              </span>
-            </span>
+          <h1 className="rise font-semibold leading-[0.84] tracking-[-0.06em]">
+            <span className="text-[clamp(3.6rem,11vw,11.5rem)]">Modern GTM,</span>
+            <span className="accent text-gradient pr-4 text-[clamp(4rem,12.5vw,13rem)] leading-[0.92]">engineered</span>
+            <span className="text-[clamp(3.6rem,11vw,11.5rem)]">for the AI era.</span>
           </h1>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Link
-              href={site.bookingHref}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-semibold text-abyss transition hover:bg-glow"
-            >
-              Book a GTM Diagnostic <Arrow />
-            </Link>
-            <a
-              href="#line"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:border-glow hover:text-glow"
-            >
-              Watch a lead go through the engine ↓
-            </a>
+          <div className="fade-in mt-10 flex flex-wrap items-end justify-between gap-8">
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href={site.bookingHref}
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-semibold text-abyss transition hover:bg-glow"
+              >
+                Book a GTM System Audit <Arrow />
+              </Link>
+              <a
+                href="#system"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:border-glow hover:text-glow"
+              >
+                See how the system works ↓
+              </a>
+            </div>
+            <p className="max-w-md text-base leading-relaxed text-white/70 sm:text-lg">
+              We design and implement your revenue system: signals, data, outbound, ABM, content and CRM, wired together with AI
+              in every layer. Your team runs it. You own it.
+            </p>
           </div>
         </div>
 
-        {/* live OS ticker */}
+        {/* live system feed */}
         <div className="relative border-t border-white/10 bg-abyss/70 py-3 backdrop-blur">
           <div className="flex w-max animate-marquee gap-10 pr-10 font-mono text-xs">
-            {[...ticker, ...ticker].map(([n, color, text], i) => (
+            {[...ticker, ...ticker].map(([kind, color, text], i) => (
               <span key={i} className="flex items-center gap-2 whitespace-nowrap text-white/55">
                 <span className={`h-1.5 w-1.5 rounded-full ${splash[color].dot}`} />
-                <span className={splash[color].text}>agent.{n}</span> {text}
+                <span className={splash[color].text}>{kind}</span> {text}
               </span>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ───────────── MANIFESTO: editorial ───────────── */}
+      {/* ───────────── PROBLEM ───────────── */}
       <section className="bg-mist py-24 text-ink sm:py-36">
         <div className="mx-auto grid max-w-[1400px] gap-16 px-5 sm:px-10 lg:grid-cols-12">
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700 lg:col-span-2">§ 01 — The problem</p>
           <div className="lg:col-span-10">
-            <p className="text-[clamp(2.4rem,5.6vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
-              You don&apos;t have a marketing problem. You have a{" "}
-              <span className="accent text-aqua-700">revenue system</span> problem
+            <p data-reveal className="text-[clamp(2.4rem,5.6vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+              You don&apos;t need more tools. You need a <span className="accent text-aqua-700">GTM system</span>
               <span className="text-coral">.</span>
             </p>
             <div className="mt-20 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {symptoms.map(([title, body], i) => (
-                <div key={title} className="border-t-2 border-ink pt-4">
+                <div key={title} data-reveal data-reveal-delay={(i % 3) * 120} className="border-t-2 border-ink pt-4">
                   <p className="flex items-baseline justify-between">
                     <span className="text-5xl font-semibold tracking-tighter">{String(i + 1).padStart(2, "0")}</span>
                     <span className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">symptom</span>
@@ -126,44 +144,108 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── THE PRODUCTION LINE ───────────── */}
-      <div id="line">
-        <ProductionLine />
-      </div>
+      {/* ───────────── THE SHIFT: old GTM vs modern GTM ───────────── */}
+      <section className="bg-light-aqua py-24 text-ink sm:py-32">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+          <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 02 — The shift</p>
+              <h2 className="mt-4 text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
+                How companies <span className="accent text-aqua-700">sell now.</span>
+              </h2>
+            </div>
+            <p className="max-w-sm text-lg text-ink-soft">
+              The best B2B teams stopped running campaigns. They run a system that finds, prioritises and engages the right
+              accounts every day.
+            </p>
+          </div>
 
-      {/* ───────────── THE INDEX: magazine contents for solutions ───────────── */}
+          <div className="mt-14 overflow-hidden rounded-3xl border-2 border-ink">
+            <div className="grid grid-cols-2 border-b-2 border-ink bg-ink font-mono text-[11px] uppercase tracking-[0.2em] text-white">
+              <p className="px-5 py-4 sm:px-8">The old playbook</p>
+              <p className="px-5 py-4 text-glow sm:px-8">AI-native GTM</p>
+            </div>
+            {shift.map(([before, after], i) => (
+              <div key={before} data-reveal data-reveal-delay={i * 80} className="group grid grid-cols-2 border-b border-ink/15 last:border-b-0">
+                <p className="px-5 py-5 text-lg text-ink-soft line-through decoration-coral/60 sm:px-8 sm:text-2xl">{before}</p>
+                <p className="relative flex items-center gap-3 overflow-hidden px-5 py-5 text-lg font-semibold sm:px-8 sm:text-2xl">
+                  <span className="absolute inset-0 origin-left scale-x-0 bg-aqua/25 transition-transform duration-500 group-hover:scale-x-100" />
+                  <span className="relative text-aqua-700">→</span>
+                  <span className="relative">{after}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── AI IN THE BLOODSTREAM: animated system map ───────────── */}
+      <section id="system" className="relative overflow-hidden bg-abyss py-24 text-white sm:py-32">
+        <div className="grid-bg mask-fade pointer-events-none absolute inset-0 opacity-60" />
+        <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 px-5 sm:px-10 lg:grid-cols-12">
+          <div data-reveal className="lg:col-span-5">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/50">§ 03 — The system</p>
+            <h2 className="mt-4 text-[clamp(2.6rem,5.4vw,5.4rem)] font-semibold leading-[0.92] tracking-[-0.05em]">
+              AI isn&apos;t a tool we add. It&apos;s in the <span className="accent text-gradient pr-2">bloodstream.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg text-white/65">
+              Every part of your go-to-market feeds one system, with your CRM as the source of truth. AI runs through every
+              connection: it spots signals, researches accounts, enriches data, scores fit, personalises outreach and reports on
+              what worked.
+            </p>
+            <ul className="mt-8 grid gap-3 text-white/80">
+              {["Connected end to end, not stitched together", "Built inside your own tools and accounts", "People in the loop on every send"].map(
+                (t) => (
+                  <li key={t} className="flex items-center gap-3">
+                    <span className="h-2 w-2 rounded-full bg-glow" />
+                    {t}
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
+          <div data-reveal data-reveal-delay="150" className="lg:col-span-7">
+            <SystemMap />
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── HOW AN ACCOUNT MOVES THROUGH THE SYSTEM ───────────── */}
+      <SystemFlow />
+
+      {/* ───────────── SOLUTIONS INDEX ───────────── */}
       <section className="bg-mist py-24 text-ink sm:py-36">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 02 — The index</p>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 04 — What we implement</p>
               <h2 className="mt-4 text-[clamp(3rem,8vw,8rem)] font-semibold leading-[0.85] tracking-[-0.055em]">
                 Five ways <span className="accent text-aqua-700">in.</span>
               </h2>
             </div>
-            <p className="max-w-sm text-lg text-ink-soft">Start where the revenue leak is biggest. Every door opens onto the same engine.</p>
+            <p className="max-w-sm text-lg text-ink-soft">Start where the revenue leak is biggest. Every piece plugs into the same system.</p>
           </div>
 
           <ul className="mt-16 border-b-2 border-ink">
             {solutions.map((s, i) => {
               const c = splash[s.color];
               return (
-                <li key={s.slug} className="border-t-2 border-ink">
+                <li key={s.slug} data-reveal data-reveal-delay={i * 70} className="border-t-2 border-ink">
                   <Link
                     href={`/solutions/${s.slug}`}
                     className="group relative grid items-center gap-4 overflow-hidden py-8 sm:grid-cols-12 sm:py-10"
                   >
                     <span className={`absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-out group-hover:scale-y-100 ${c.bg}`} />
                     <span className="relative font-mono text-sm sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="relative text-[clamp(2rem,4.6vw,4.4rem)] font-semibold leading-none tracking-[-0.04em] sm:col-span-6">
+                    <span className="relative text-[clamp(2rem,4.6vw,4.4rem)] font-semibold leading-none tracking-[-0.04em] transition-transform duration-500 group-hover:translate-x-3 sm:col-span-6">
                       {s.name}
                     </span>
                     <span className="relative text-ink-soft group-hover:text-ink sm:col-span-4">
                       {s.short}
-                      <span className="mt-2 block font-mono text-[11px] uppercase tracking-wider opacity-70">AI layer → {s.aiLayer}</span>
+                      <span className="mt-2 block font-mono text-[11px] uppercase tracking-wider opacity-70">AI inside → {s.aiInside}</span>
                     </span>
                     <span className="relative hidden justify-self-end transition-transform group-hover:translate-x-1 sm:col-span-1 sm:flex">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink transition group-hover:rotate-[-45deg]">
                         <Arrow />
                       </span>
                     </span>
@@ -175,42 +257,72 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───────────── STACK ───────────── */}
+      <section className="overflow-hidden border-y border-white/10 bg-abyss py-16 text-white">
+        <p data-reveal className="px-5 text-center font-mono text-xs uppercase tracking-[0.25em] text-white/50">
+          We implement and connect the modern GTM stack
+        </p>
+        <div className="mt-10 space-y-6">
+          {[false, true].map((reverse) => (
+            <div key={String(reverse)} className="mask-fade flex">
+              <div
+                className="flex w-max animate-marquee gap-4 pr-4"
+                style={reverse ? { animationDirection: "reverse", animationDuration: "55s" } : undefined}
+              >
+                {[...tools, ...tools].map((t, i) => (
+                  <span
+                    key={i}
+                    className="whitespace-nowrap rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-lg font-semibold text-white/80"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* ───────────── NOT THIS / THIS ───────────── */}
       <section className="bg-abyss py-24 text-white sm:py-32">
         <div className="mx-auto grid max-w-[1400px] gap-4 px-5 sm:px-10 lg:grid-cols-3">
-          <div className="rounded-3xl border border-white/10 p-8">
+          <div data-reveal className="rounded-3xl border border-white/10 p-8">
             <p className="font-mono text-xs uppercase tracking-widest text-white/40">Not this</p>
             <p className="mt-6 text-4xl font-semibold tracking-tight text-white/35 line-through decoration-coral decoration-2">
               Another agency
             </p>
-            <p className="mt-4 text-white/50">Hours and deliverables. Quality depends on who&apos;s staffed. They own the know-how.</p>
+            <p className="mt-4 text-white/50">Rented activity and monthly reports. When the retainer stops, so does the pipeline.</p>
           </div>
-          <div className="rounded-3xl border border-white/10 p-8">
+          <div data-reveal data-reveal-delay="120" className="rounded-3xl border border-white/10 p-8">
             <p className="font-mono text-xs uppercase tracking-widest text-white/40">Not this</p>
             <p className="mt-6 text-4xl font-semibold tracking-tight text-white/35 line-through decoration-coral decoration-2">
               Another AI tool
             </p>
-            <p className="mt-4 text-white/50">Software seats, outbound only, no strategy, no quality control. The vendor owns the roadmap.</p>
+            <p className="mt-4 text-white/50">One more login that solves one step. No strategy, no integration, nobody owns the outcome.</p>
           </div>
-          <div className="relative overflow-hidden rounded-3xl bg-aqua p-8 text-abyss">
-            <p className="font-mono text-xs uppercase tracking-widest">This</p>
-            <p className="mt-6 text-4xl font-semibold tracking-tight">
-              A revenue <span className="accent">system.</span>
-            </p>
-            <p className="mt-4">
-              Strategy, content, outbound, ABM and CRM, connected. Graded by agents, approved by people, improving weekly. Owned by
-              you.
-            </p>
+          <div data-reveal data-reveal-delay="240" className="shimmer-border rounded-3xl">
+            <div className="h-full rounded-3xl bg-aqua p-8 text-abyss">
+              <p className="font-mono text-xs uppercase tracking-widest">This</p>
+              <p className="mt-6 text-4xl font-semibold tracking-tight">
+                A GTM system <span className="accent">you own.</span>
+              </p>
+              <p className="mt-4">
+                Strategy, signals, data, outbound, ABM, content and CRM implemented as one system, with AI built in and your
+                team running it.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ───────────── PROMISES: full-bleed color blocks ───────────── */}
+      {/* ───────────── PROMISES ───────────── */}
       <section className="grid text-abyss sm:grid-cols-2 lg:grid-cols-4">
         {promises.map((p) => (
-          <div key={p.n} className={`${p.bg} flex min-h-[420px] flex-col justify-between p-8 sm:p-10`}>
-            <span className="text-[7rem] font-semibold leading-none tracking-[-0.06em] opacity-90">{p.n}</span>
-            <div>
+          <div key={p.n} className={`${p.bg} group flex min-h-[420px] flex-col justify-between overflow-hidden p-8 sm:p-10`}>
+            <span className="text-[7rem] font-semibold leading-none tracking-[-0.06em] opacity-90 transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-110">
+              {p.n}
+            </span>
+            <div data-reveal>
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-70">Promise</p>
               <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-tight">{p.title}</h3>
               <p className="mt-3 text-sm leading-relaxed opacity-80">{p.body}</p>
@@ -219,73 +331,58 @@ export default function Home() {
         ))}
       </section>
 
-      {/* ───────────── PROOF: giant numbers ───────────── */}
+      {/* ───────────── PROOF (real results to be supplied) ───────────── */}
       <section className="bg-mist py-24 text-ink sm:py-36">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <div className="grid gap-10 lg:grid-cols-12">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700 lg:col-span-2">§ 03 — Proof</p>
-            <div className="lg:col-span-10">
-              <h2 className="text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
-                Same team. <span className="accent text-aqua-700">5.6x</span> the distribution.
-              </h2>
-              <p className="mt-6 max-w-2xl text-ink-soft">
-                12-week sample from a client running the engine vs. their previous in-house team. Anonymized, from the AI-Led
-                Growth Playbook 2026.
-              </p>
-            </div>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700 lg:col-span-2">§ 05 — Results</p>
+            <h2 data-reveal className="text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.05em] lg:col-span-10">
+              Measured in <span className="accent text-aqua-700">pipeline,</span> not activity.
+            </h2>
           </div>
 
-          <div className="mt-16 grid border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["32", "180", "distribution pieces"],
-              ["8", "18", "anchor pieces"],
-              ["1", "3", "lead magnets"],
-              ["40+", "6–8", "operator hours / week"],
-            ].map(([before, after, label], i) => (
-              <div key={label} className={`border-b-2 border-ink py-8 sm:px-6 ${i > 0 ? "lg:border-l-2" : ""} ${i % 2 ? "sm:border-l-2" : ""}`}>
-                <p className="text-[clamp(4rem,8vw,7.5rem)] font-semibold leading-none tracking-[-0.06em]">{after}</p>
-                <p className="mt-3 font-mono text-xs uppercase tracking-wider text-ink-soft">
-                  {label} · <span className="line-through">{before}</span> before
+          <div className="mt-16 grid border-t-2 border-ink sm:grid-cols-3">
+            {["Pipeline generated", "Meetings booked", "Time to live system"].map((label, i) => (
+              <div key={label} data-reveal data-reveal-delay={i * 120} className={`border-b-2 border-ink py-10 sm:px-6 ${i > 0 ? "sm:border-l-2" : ""}`}>
+                <p className="text-[clamp(3.4rem,7vw,6.5rem)] font-semibold leading-none tracking-[-0.06em]">
+                  <Placeholder label="Add real number">$—</Placeholder>
                 </p>
+                <p className="mt-4 font-mono text-xs uppercase tracking-wider text-ink-soft">{label}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-12">
-            <figure className="lg:col-span-7 lg:col-start-3">
-              <blockquote className="accent text-[clamp(1.8rem,3.4vw,3rem)] leading-tight">
-                <Placeholder label="Add real testimonial">&ldquo;A sentence from a real client about the result goes here.&rdquo;</Placeholder>
-              </blockquote>
-              <figcaption className="mt-6 font-mono text-xs uppercase tracking-widest text-ink-soft">
-                <Placeholder label="Add name">Name — Title, Company</Placeholder>
-              </figcaption>
-            </figure>
-            <div className="self-end rounded-3xl bg-abyss p-7 text-white lg:col-span-3">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">Replacement cost</p>
-              <p className="mt-3 text-3xl font-semibold tracking-tight">
-                <span className="text-white/40 line-through">$640K</span> → <span className="text-glow">$170–240K</span>
-              </p>
-              <p className="mt-2 text-sm text-white/55">per year: a 6-person team vs. one operator + the engine</p>
-            </div>
-          </div>
+          <figure data-reveal className="mx-auto mt-20 max-w-4xl text-center">
+            <blockquote className="accent text-[clamp(1.8rem,3.4vw,3rem)] leading-tight">
+              <Placeholder label="Add real testimonial">&ldquo;A sentence from a real client about the system and its result.&rdquo;</Placeholder>
+            </blockquote>
+            <figcaption className="mt-6 font-mono text-xs uppercase tracking-widest text-ink-soft">
+              <Placeholder label="Add name">Name, Title, Company</Placeholder>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* ───────────── PROCESS: 90-day timeline ───────────── */}
+      {/* ───────────── PROCESS ───────────── */}
       <section className="bg-light-aqua py-24 text-ink sm:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 04 — 90 days</p>
-          <h2 className="mt-4 text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
-            Diagnosis to <span className="accent text-aqua-700">compounding.</span>
-          </h2>
-          <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl bg-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 06 — How we implement</p>
+            <h2 className="mt-4 text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
+              Audit to <span className="accent text-aqua-700">ownership.</span>
+            </h2>
+          </div>
+          <ol className="relative mt-16 grid gap-px overflow-hidden rounded-3xl bg-ink/15 sm:grid-cols-2 lg:grid-cols-4">
             {process.map(([title, time, body], i) => (
-              <li key={title} className="bg-light-aqua p-8 transition hover:bg-white">
+              <li key={title} data-reveal data-reveal-delay={i * 120} className="group bg-light-aqua p-8 transition hover:bg-white">
                 <p className="flex justify-between font-mono text-xs">
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   <span className="text-aqua-700">{time}</span>
                 </p>
-                <h3 className="mt-16 text-3xl font-semibold tracking-tight">{title}</h3>
+                <div className="mt-10 h-1 w-full overflow-hidden rounded-full bg-ink/10">
+                  <div className="h-full w-0 rounded-full bg-aqua transition-all duration-700 group-hover:w-full" />
+                </div>
+                <h3 className="mt-6 text-3xl font-semibold tracking-tight">{title}</h3>
                 <p className="mt-3 text-ink-soft">{body}</p>
               </li>
             ))}
@@ -296,35 +393,40 @@ export default function Home() {
       {/* ───────────── FAQ ───────────── */}
       <section className="bg-mist py-24 text-ink sm:py-32">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 05 — FAQ</p>
+          <div data-reveal className="lg:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 07 — FAQ</p>
             <h2 className="mt-4 text-5xl font-semibold leading-[0.95] tracking-[-0.045em]">
-              Asked <span className="accent text-aqua-700">before</span> every diagnostic.
+              Asked <span className="accent text-aqua-700">before</span> every audit.
             </h2>
           </div>
-          <div className="lg:col-span-8">
+          <div data-reveal data-reveal-delay="120" className="lg:col-span-8">
             <Faq items={faqs} />
           </div>
         </div>
       </section>
 
-      {/* ───────────── CTA: liquid again ───────────── */}
+      {/* ───────────── CTA ───────────── */}
       <section className="relative overflow-hidden bg-abyss text-white">
-        <div className="splash absolute inset-0" />
+        <div className="aurora" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
         <div className="absolute inset-0 opacity-80">
           <LiquidCanvas intensity={0.85} />
         </div>
         <div className="relative mx-auto max-w-[1400px] px-5 py-32 sm:px-10 sm:py-44">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/60">§ 06 — Your move</p>
-          <h2 className="mt-6 text-[clamp(3.4rem,10vw,10rem)] font-semibold leading-[0.85] tracking-[-0.06em]">
-            Tell us your <span className="accent text-gradient pr-3">revenue goal.</span>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/60">§ 08 — Your move</p>
+          <h2 data-reveal className="mt-6 text-[clamp(3.4rem,10vw,10rem)] font-semibold leading-[0.85] tracking-[-0.06em]">
+            Let&apos;s build your <span className="accent text-gradient pr-3">GTM system.</span>
           </h2>
-          <div className="mt-12 flex flex-wrap items-center gap-3">
+          <div data-reveal data-reveal-delay="150" className="mt-12 flex flex-wrap items-center gap-3">
             <Link
               href={site.bookingHref}
               className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-semibold text-abyss transition hover:bg-glow"
             >
-              Book a GTM Diagnostic <Arrow />
+              Book a GTM System Audit <Arrow />
             </Link>
             <Link
               href="/playbook"
