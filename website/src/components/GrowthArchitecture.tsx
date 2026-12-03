@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { splash } from "@/lib/colors";
 import { architecture, intelligenceLayer } from "@/lib/site";
-import { Arrow, Placeholder } from "./ui";
+import { Arrow } from "./ui";
 
 /**
  * The Growth Architecture: five pillars, each opening to show its services,
@@ -103,10 +103,16 @@ export function GrowthArchitecture() {
                         AI inside: {sys.aiInside}
                       </p>
 
-                      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">Result</p>
-                      <p className="mt-2 text-sm">
-                        <Placeholder label="Add client result">A real outcome for this pillar</Placeholder>
-                      </p>
+                      <div className="mt-6 rounded-2xl border border-ink/10 bg-white/80 p-4">
+                        <p className="text-xs font-semibold text-ink-soft">Industry benchmark</p>
+                        <p className="mt-1 flex items-baseline gap-3">
+                          <span className="font-display text-4xl leading-none tracking-tight">{sys.benchmark.stat}</span>
+                          <span className="text-sm leading-snug text-ink">{sys.benchmark.line}</span>
+                        </p>
+                        <a href={sys.benchmark.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs text-ink-soft underline underline-offset-2 hover:text-ink">
+                          Source: {sys.benchmark.source}
+                        </a>
+                      </div>
 
                       <Link
                         href={`/growth-architecture/${sys.slug}`}
