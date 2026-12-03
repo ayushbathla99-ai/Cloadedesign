@@ -140,25 +140,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── TRUST BAR (logos to be supplied) ───────────── */}
-      <section className="border-b border-ink/10 bg-mist py-10 text-ink">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6 px-5 sm:px-10">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-soft">Trusted by B2B teams</p>
-          <div className="flex flex-wrap items-center gap-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <span key={i} className="placeholder rounded-lg px-5 py-2 text-sm font-semibold text-ink/40">
-                Client logo
-              </span>
-            ))}
-          </div>
-          <p className="flex items-center gap-2 text-sm text-ink-soft">
-            <span className="rounded-md border border-ink/15 bg-white px-2 py-1 font-semibold text-ink">HubSpot</span>
-            <span className="rounded-md border border-ink/15 bg-white px-2 py-1 font-semibold text-ink">Zoho</span>
-            <Placeholder label="Confirm partner tiers">partner status</Placeholder>
-          </p>
-        </div>
-      </section>
-
       {/* ───────────── PROBLEM ───────────── */}
       <section className="bg-mist py-24 text-ink sm:py-36">
         <div className="mx-auto grid max-w-[1400px] gap-16 px-5 sm:px-10 lg:grid-cols-12">
