@@ -63,7 +63,7 @@ export function SystemFlow() {
 
           <div className="absolute left-10 top-24 z-10 max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/45">How the system works · scroll</p>
-            <p className="mt-3 text-[56px] font-semibold leading-[0.95] tracking-[-0.04em] text-white">
+            <p className="mt-3 text-[56px] font-display leading-[0.95] tracking-[-0.02em] text-white">
               One account. <span className="accent text-gradient pr-1">One system.</span>
             </p>
             <p className="mt-3 max-w-md text-white/55">Follow a single account from first signal to attributed pipeline.</p>
@@ -71,7 +71,7 @@ export function SystemFlow() {
 
           <div className="absolute right-10 top-20 z-10 text-right">
             <p className={`font-mono text-sm uppercase ${c.text}`}>Layer</p>
-            <p className="text-[150px] font-semibold leading-[0.85] tracking-[-0.06em] text-white tabular-nums">
+            <p className="text-[150px] font-display leading-[0.85] tracking-[-0.03em] text-white tabular-nums">
               {active.n}
               <span className="text-[40px] text-white/30">/{String(count).padStart(2, "0")}</span>
             </p>
@@ -172,7 +172,7 @@ export function SystemFlow() {
       {/* Mobile / tablet: vertical timeline */}
       <div className="relative bg-abyss px-5 py-20 lg:hidden">
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/45">How the system works</p>
-        <p className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-white">
+        <p className="mt-3 text-4xl font-display tracking-[-0.02em] text-white">
           One account. <span className="accent text-gradient pr-1">One system.</span>
         </p>
         <ol className="relative mt-10 border-l border-white/15 pl-6">

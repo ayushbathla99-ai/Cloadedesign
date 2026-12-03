@@ -30,43 +30,48 @@ export type GrowthSystem = {
   n: string;
   color: SplashColor;
   name: string;
-  /** Short verb line from the design, e.g. "Plan with clarity". */
+  /** Verb line from the design, e.g. "Plan with clarity". */
   tagline: string;
+  /** Optional subtitle from the design (Agentic Operations: "AI-Native Execution Infrastructure"). */
+  subtitle?: string;
   summary: string;
   /** How AI is built into this system. */
   aiInside: string;
+  tools: string[];
   services: Service[];
-  foundation?: boolean;
 };
 
+// The five pillars, exactly as named in the GrowthGennie services design.
 export const architecture: GrowthSystem[] = [
   {
     slug: "revenue-architecture",
     n: "01",
-    color: "violet",
+    color: "lime",
     name: "Revenue Architecture",
     tagline: "Plan with clarity",
-    summary: "Diagnose the real revenue problem and design the system that fixes it, before anything gets built.",
+    summary: "Diagnose the real revenue problem and design the go-to-market that fixes it, before anything gets built.",
     aiInside: "AI market, competitor and ICP research",
+    tools: ["Claude", "Clay", "Gong", "Ahrefs"],
     services: [
+      { slug: "founder-led-growth", name: "Founder-Led Growth", short: "Turn the founder's voice and instinct into a repeatable pipeline engine." },
       { slug: "revenue-diagnostic", name: "Revenue Diagnostic", short: "Find where revenue actually leaks: market, funnel, data, stack and team." },
-      { slug: "gtm-strategy", name: "GTM Strategy & Positioning", short: "ICP, positioning and messaging that win the deals you want." },
-      { slug: "founder-led-growth", name: "Founder-Led Growth System", short: "Turn the founder's voice and instinct into a repeatable pipeline engine." },
-      { slug: "gtm-engineering", name: "GTM Engineering", short: "The signal, data, routing and play infrastructure underneath your GTM." },
+      { slug: "go-to-market-strategy", name: "Go-To-Market Strategy", short: "ICP, positioning, pricing and channel plan built for how your buyers buy." },
     ],
   },
   {
     slug: "revenue-operations",
     n: "02",
-    color: "lime",
+    color: "violet",
     name: "Revenue Operations",
     tagline: "Operate efficiently",
-    summary: "A CRM and operating rhythm your revenue team trusts every day.",
+    summary: "A CRM and data backbone your revenue team trusts every day.",
     aiInside: "AI enrichment, dedupe, scoring and routing",
+    tools: ["HubSpot", "Zoho", "Salesforce", "n8n"],
     services: [
-      { slug: "hubspot-architecture", name: "HubSpot Architecture", short: "Data model, pipelines and lifecycle built for how you actually sell." },
-      { slug: "crm-automation", name: "Automation & Routing", short: "Lead routing, handoffs and workflows that never drop a lead." },
-      { slug: "revenue-reporting", name: "Reporting & Attribution", short: "Every deal traced back to the signal and play that created it." },
+      { slug: "hubspot-solutions", name: "HubSpot Solutions", short: "Implementation, pipelines, lifecycle, automation and reporting in HubSpot." },
+      { slug: "zoho-solutions", name: "Zoho Solutions", short: "Zoho CRM and One set up around your actual sales motion." },
+      { slug: "data-integration", name: "Data Integration", short: "Connect your CRM, product, billing and marketing tools into one clean view." },
+      { slug: "crm-migration", name: "CRM Migration", short: "Move CRMs without losing data, history or a week of selling." },
     ],
   },
   {
@@ -75,12 +80,13 @@ export const architecture: GrowthSystem[] = [
     color: "sun",
     name: "Revenue Assets",
     tagline: "Build & optimize",
-    summary: "The website, content and sales assets that convert attention into pipeline.",
+    summary: "The brand, website and experience that turn attention into pipeline.",
     aiInside: "AI-assisted production and conversion testing",
+    tools: ["Figma", "Webflow", "Next.js", "Hotjar"],
     services: [
-      { slug: "conversion-website", name: "Conversion Website", short: "A website built to convert buyers, not just describe you." },
-      { slug: "sales-enablement", name: "Sales Enablement", short: "Decks, one-pagers, battle cards and case studies your reps use." },
-      { slug: "lead-magnets", name: "Lead Magnets & Content Assets", short: "Assets that capture intent: tools, guides, benchmarks." },
+      { slug: "brand-identity", name: "Brand Identity", short: "A brand that looks as credible as the business behind it." },
+      { slug: "website-development", name: "Website Development", short: "Fast, flexible websites built to rank, get cited by AI search and convert." },
+      { slug: "ux-conversion-optimization", name: "UX & Conversion Optimization Design", short: "Research-led UX and testing that lifts conversion on the pages that matter." },
     ],
   },
   {
@@ -89,12 +95,13 @@ export const architecture: GrowthSystem[] = [
     color: "coral",
     name: "Demand Generation",
     tagline: "Drive demand",
-    summary: "Repeatable engines that create qualified attention: outbound, account-based and inbound.",
+    summary: "Repeatable engines that create qualified attention: inbound, outbound and account-based.",
     aiInside: "AI personalisation, human-approved before anything sends",
+    tools: ["Clay", "Apollo", "Instantly", "HeyReach", "LinkedIn"],
     services: [
-      { slug: "outbound-revenue", name: "Outbound Revenue Architecture", short: "Signal-led email and LinkedIn outbound, built on solid deliverability." },
-      { slug: "abm-whale-hunter", name: "ABM · Whale Hunter Method", short: "Land the named accounts that would change your year." },
       { slug: "inbound-lead-acquisition", name: "Inbound Lead Acquisition", short: "SEO, AEO, content and paid that pull in-market buyers to you." },
+      { slug: "outbound-revenue-architecture", name: "Outbound Revenue Architecture", short: "Signal-led email and LinkedIn outbound, built on solid deliverability." },
+      { slug: "abm-whale-hunter", name: "Account-Based Marketing: The Whale Hunter Method", short: "Coordinated plays to land the named accounts that would change your year." },
     ],
   },
   {
@@ -103,30 +110,31 @@ export const architecture: GrowthSystem[] = [
     color: "aqua",
     name: "Agentic Operations",
     tagline: "Automate intelligently",
-    summary: "AI workflows that take repetitive work off your team, with people in the loop.",
-    aiInside: "Claude, n8n and Clay workflows you own",
+    subtitle: "AI-Native Execution Infrastructure",
+    summary: "AI agents and workflows that take repetitive work off your team, with people in the loop.",
+    aiInside: "Agents built on Claude, n8n and your own data",
+    tools: ["Claude", "n8n", "Clay", "Slack"],
     services: [
-      { slug: "ai-workflows", name: "AI Workflow Automation", short: "Automate research, prep, follow-ups and admin across your stack." },
-      { slug: "ai-research-enrichment", name: "AI Research & Enrichment", short: "Account research and enrichment that runs on every new record." },
-      { slug: "ai-content-ops", name: "AI Content Operations", short: "Voice-matched content workflows that ship weekly without losing quality." },
-    ],
-  },
-  {
-    slug: "intelligence-layer",
-    n: "06",
-    color: "violet",
-    name: "Intelligence Layer",
-    tagline: "The foundation · AI + Data",
-    summary: "The layer beneath all five: data in, insight out, decisions tuned every week.",
-    aiInside: "Signals, unified data and weekly AI insights",
-    foundation: true,
-    services: [
-      { slug: "data-foundation", name: "Data Foundation", short: "Clean, unified account and contact data across every tool." },
-      { slug: "signals-intent", name: "Signals & Intent", short: "Website visitors, hiring, funding and job-change signals in one feed." },
-      { slug: "revenue-intelligence", name: "Revenue Intelligence", short: "Dashboards and weekly insights on what's working and what to change." },
+      { slug: "ai-agent-development", name: "AI Agent Development", short: "Custom agents for research, prep, follow-up and admin, owned by you." },
+      { slug: "team-intelligence-systems", name: "Team Intelligence Systems", short: "Give every rep and marketer instant answers from your own knowledge and data." },
+      { slug: "agentic-automation-workflows", name: "Agentic Automation Workflows", short: "Multi-step workflows across your stack that run with human approval points." },
     ],
   },
 ];
+
+/** The Intelligence Layer (AI + Data): the foundation under all five pillars. */
+export const intelligenceLayer = {
+  name: "Intelligence Layer",
+  tagline: "AI + Data",
+  summary: "One connected ecosystem. Five integrated pillars. Powered by intelligence. Built for compounding growth.",
+  steps: [
+    { name: "Data Foundation", short: "Clean, unified data across every tool" },
+    { name: "Integration Engine", short: "Every system connected and in sync" },
+    { name: "Insight Layer", short: "Dashboards and signals that explain what's happening" },
+    { name: "Optimization Layer", short: "Decisions and plays tuned from the insight" },
+    { name: "Continuous Learning", short: "Every week the system gets smarter" },
+  ],
+};
 
 export const allServices = architecture.flatMap((sys) => sys.services.map((svc) => ({ ...svc, system: sys })));
 

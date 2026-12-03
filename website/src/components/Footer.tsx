@@ -10,7 +10,7 @@ const columns = [
   },
   {
     title: "Popular services",
-    links: ["founder-led-growth", "gtm-engineering", "outbound-revenue", "abm-whale-hunter", "hubspot-architecture", "inbound-lead-acquisition"].map(
+    links: ["founder-led-growth", "revenue-diagnostic", "hubspot-solutions", "outbound-revenue-architecture", "abm-whale-hunter", "ai-agent-development"].map(
       (slug) => {
         const svc = architecture.flatMap((sys) => sys.services).find((x) => x.slug === slug)!;
         return { href: `/services/${svc.slug}`, label: svc.name };

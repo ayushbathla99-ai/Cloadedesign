@@ -59,7 +59,7 @@ export function Heading({
       : Tag === "h2"
         ? "text-4xl sm:text-5xl"
         : "text-2xl sm:text-3xl";
-  return <Tag className={`font-semibold tracking-[-0.03em] leading-[1.04] ${size} ${className}`}>{children}</Tag>;
+  return <Tag className={`font-display tracking-[-0.02em] leading-[1.04] ${size} ${className}`}>{children}</Tag>;
 }
 
 /** Italic serif accent word inside a heading. */

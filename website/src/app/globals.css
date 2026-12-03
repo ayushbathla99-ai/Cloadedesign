@@ -28,9 +28,10 @@
   --color-sun-soft: #fff4d6;
   --color-lime: #b8f26a;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-serif: var(--font-display-face), Georgia, serif;
+  --font-display: var(--font-display-face), Georgia, serif;
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-spin-slow: spin 60s linear infinite;
@@ -67,12 +68,35 @@ body {
   color: var(--color-abyss);
 }
 
+/* Headlines use the editorial display serif (unlayered, so it wins over utility weights). */
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+}
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
 /* Italic accent word used in headlines */
 .accent {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+}
+
+/* Light beam travelling along a line (Intelligence Layer pipeline) */
+.flow-beam {
+  background: linear-gradient(90deg, transparent, var(--color-glow), transparent);
+  animation: beam 3.6s linear infinite;
+}
+@keyframes beam {
+  from { left: -33%; }
+  to { left: 100%; }
 }
 
 /* Faint aqua grid used behind dark AI sections */

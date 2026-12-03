@@ -1,24 +1,25 @@
 import { splash } from "@/lib/colors";
-import type { SplashColor } from "@/lib/site";
+import { architecture, intelligenceLayer } from "@/lib/site";
 
-// Animated map of the Growth Architecture: five systems connected through the
-// Intelligence Layer (AI + data + CRM), with signals flowing continuously between them.
+// Animated map of the Growth Architecture, mirroring the services design: five numbered
+// pillars around "Growth Architects / End-to-end growth", the Intelligence Layer underneath.
 // Pure SVG + SMIL so it animates without JavaScript.
 
-const nodes: { label: string; sub: string; color: SplashColor; x: number; y: number }[] = [
-  { label: "Revenue Architecture", sub: "plan with clarity", color: "violet", x: 140, y: 120 },
-  { label: "Revenue Operations", sub: "operate efficiently", color: "lime", x: 500, y: 40 },
-  { label: "Revenue Assets", sub: "build & optimize", color: "sun", x: 860, y: 120 },
-  { label: "Demand Generation", sub: "drive demand", color: "coral", x: 800, y: 470 },
-  { label: "Agentic Operations", sub: "automate intelligently", color: "aqua", x: 200, y: 470 },
+const positions = [
+  { x: 140, y: 120 },
+  { x: 500, y: 40 },
+  { x: 860, y: 120 },
+  { x: 800, y: 470 },
+  { x: 200, y: 470 },
 ];
+const nodes = architecture.map((sys, i) => ({ n: sys.n, label: sys.name, sub: sys.tagline.toLowerCase(), color: sys.color, ...positions[i] }));
 
 const HUB = { x: 500, y: 280 };
 
 export function SystemMap() {
   return (
     <div className="relative">
-      <svg viewBox="0 -40 1000 660" className="h-auto w-full" role="img" aria-label="Diagram: five growth systems connected through the Intelligence Layer">
+      <svg viewBox="0 -40 1000 660" className="h-auto w-full" role="img" aria-label="Diagram: five growth pillars connected around end-to-end growth, on top of the Intelligence Layer">
         <defs>
           <radialGradient id="hubGlow">
             <stop offset="0%" stopColor="#5EF2E3" stopOpacity="0.55" />
@@ -61,8 +62,11 @@ export function SystemMap() {
                 <circle cx={n.x} cy={n.y} r="34" fill={hex} opacity="0.12">
                   <animate attributeName="r" values="30;40;30" dur="3s" begin={`${i * 0.4}s`} repeatCount="indefinite" />
                 </circle>
-                <circle cx={n.x} cy={n.y} r="9" fill={hex} />
-                <text x={n.x} y={n.y < HUB.y ? n.y - 46 : n.y + 58} textAnchor="middle" fill="#fff" fontSize="19" fontWeight="600">
+                <circle cx={n.x} cy={n.y} r="15" fill={hex} />
+                <text x={n.x} y={n.y + 4.5} textAnchor="middle" fill="#04161A" fontSize="12" fontWeight="700">
+                  {n.n}
+                </text>
+                <text x={n.x} y={n.y < HUB.y ? n.y - 46 : n.y + 58} textAnchor="middle" fill="#fff" fontSize="22" fontFamily="var(--font-display), serif">
                   {n.label}
                 </text>
                 <text
@@ -72,7 +76,7 @@ export function SystemMap() {
                   fill="#fff"
                   fillOpacity="0.5"
                   fontSize="13"
-                  fontFamily="var(--font-geist-mono), monospace"
+                  fontFamily="var(--font-mono), monospace"
                 >
                   {n.sub}
                 </text>
@@ -86,13 +90,26 @@ export function SystemMap() {
           <animate attributeName="r" values="130;160;130" dur="4s" repeatCount="indefinite" />
         </circle>
         <circle cx={HUB.x} cy={HUB.y} r="92" fill="#061F23" stroke="#5EF2E3" strokeWidth="2" />
-        <text x={HUB.x} y={HUB.y - 6} textAnchor="middle" fill="#5EF2E3" fontSize="11.5" fontFamily="var(--font-geist-mono), monospace" letterSpacing="1.2">
-          INTELLIGENCE LAYER
+        <text x={HUB.x} y={HUB.y - 6} textAnchor="middle" fill="#5EF2E3" fontSize="11.5" fontFamily="var(--font-mono), monospace" letterSpacing="1.2">
+          GROWTH ARCHITECTS
         </text>
-        <text x={HUB.x} y={HUB.y + 20} textAnchor="middle" fill="#fff" fontSize="18" fontWeight="600">
-          AI + data + CRM
+        <text x={HUB.x} y={HUB.y + 20} textAnchor="middle" fill="#fff" fontSize="21" fontFamily="var(--font-display), serif" fontStyle="italic">
+          End-to-end growth
         </text>
       </svg>
+      <div className="mt-4 rounded-2xl border border-glow/25 bg-abyss-2/80 p-4 sm:p-5">
+        <p className="text-center font-mono text-[11px] uppercase tracking-[0.2em] text-glow">
+          {intelligenceLayer.name} · {intelligenceLayer.tagline}
+        </p>
+        <ol className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-sm text-white/80">
+          {intelligenceLayer.steps.map((step, i) => (
+            <li key={step.name} className="flex items-center gap-2">
+              {i > 0 && <span aria-hidden="true" className="text-glow/60">→</span>}
+              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">{step.name}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }

@@ -52,6 +52,26 @@ const process = [
   ["Enable & improve", "Ongoing", "Train your team, hand over ownership, and tune the system with real results."],
 ];
 
+const fitFor = [
+  "B2B companies with product-market fit and a real sales motion",
+  "Founders or revenue leaders who want pipeline they can predict",
+  "Teams already paying for tools (HubSpot, Zoho, Clay, Apollo) that don't work together",
+  "Leaders who want to own the system, not rent an agency forever",
+];
+
+const notFor = [
+  "Pre-product companies still looking for their first customers",
+  "Teams looking for fully autonomous AI SDRs blasting volume",
+  "Anyone who wants a lead list without fixing the system behind it",
+  "One-off campaigns with no owner on your side",
+];
+
+const models = [
+  { kicker: "Start here", name: "Revenue Diagnostic", body: "A fixed-scope audit of your market, funnel, data, CRM and stack, with a prioritised system blueprint.", time: "2–3 weeks", color: "lime" },
+  { kicker: "Most teams", name: "System Build", body: "We implement the pillars you need inside your own tools, then train your team and hand over ownership.", time: "6–12 weeks", color: "aqua" },
+  { kicker: "Ongoing", name: "Run & Improve", body: "A fractional growth-architect team that runs, tunes and extends the system with you every week.", time: "Monthly", color: "violet" },
+] as const;
+
 export default function Home() {
   return (
     <>
@@ -79,10 +99,10 @@ export default function Home() {
             <span>For B2B teams</span>
           </div>
 
-          <h1 className="rise font-semibold leading-[0.84] tracking-[-0.06em]">
-            <span className="text-[clamp(3.6rem,11vw,11.5rem)]">Modern GTM,</span>
-            <span className="accent text-gradient pr-4 text-[clamp(4rem,12.5vw,13rem)] leading-[0.92]">engineered</span>
-            <span className="text-[clamp(3.6rem,11vw,11.5rem)]">for the AI era.</span>
+          <h1 className="rise leading-[0.9]">
+            <span className="text-[clamp(3rem,8.4vw,8.8rem)]">Strategy. Execution.</span>
+            <span className="accent text-gradient pr-4 text-[clamp(3.4rem,9.6vw,10rem)]">Intelligence.</span>
+            <span className="text-[clamp(2.2rem,5.4vw,5.6rem)] text-white/85">Built as one growth system.</span>
           </h1>
 
           <div className="fade-in mt-10 flex flex-wrap items-end justify-between gap-8">
@@ -120,12 +140,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───────────── TRUST BAR (logos to be supplied) ───────────── */}
+      <section className="border-b border-ink/10 bg-mist py-10 text-ink">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6 px-5 sm:px-10">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-soft">Trusted by B2B teams</p>
+          <div className="flex flex-wrap items-center gap-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span key={i} className="placeholder rounded-lg px-5 py-2 text-sm font-semibold text-ink/40">
+                Client logo
+              </span>
+            ))}
+          </div>
+          <p className="flex items-center gap-2 text-sm text-ink-soft">
+            <span className="rounded-md border border-ink/15 bg-white px-2 py-1 font-semibold text-ink">HubSpot</span>
+            <span className="rounded-md border border-ink/15 bg-white px-2 py-1 font-semibold text-ink">Zoho</span>
+            <Placeholder label="Confirm partner tiers">partner status</Placeholder>
+          </p>
+        </div>
+      </section>
+
       {/* ───────────── PROBLEM ───────────── */}
       <section className="bg-mist py-24 text-ink sm:py-36">
         <div className="mx-auto grid max-w-[1400px] gap-16 px-5 sm:px-10 lg:grid-cols-12">
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700 lg:col-span-2">§ 01 — The problem</p>
           <div className="lg:col-span-10">
-            <p data-reveal className="text-[clamp(2.4rem,5.6vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+            <p data-reveal className="text-[clamp(2.4rem,5.6vw,5.6rem)] font-display leading-[1.02] tracking-[-0.02em]">
               You don&apos;t need more tools. You need a <span className="accent text-aqua-700">GTM system</span>
               <span className="text-coral">.</span>
             </p>
@@ -190,7 +229,7 @@ export default function Home() {
               AI isn&apos;t a tool we add. It&apos;s in the <span className="accent text-gradient pr-2">bloodstream.</span>
             </h2>
             <p className="mt-6 max-w-md text-lg text-white/65">
-              Five growth systems run on one Intelligence Layer: your data, your CRM and AI working underneath everything. It
+              Five growth pillars run on one Intelligence Layer: your data, your CRM and AI working underneath everything. It
               spots signals, researches accounts, enriches data, scores fit, personalises outreach and reports on what worked, so
               every system gets smarter each week.
             </p>
@@ -225,8 +264,8 @@ export default function Home() {
               </h2>
             </div>
             <p className="max-w-sm text-lg text-ink-soft">
-              Six connected systems. One engine. Not a menu of services: we start where your revenue leaks and build outward.
-              <span className="mt-2 block font-mono text-xs uppercase tracking-wider text-aqua-700">Hover or tap a system to look inside ↓</span>
+              Five integrated pillars on one Intelligence Layer. Not a menu of services: we start where your revenue leaks and build outward.
+              <span className="mt-2 block font-mono text-xs uppercase tracking-wider text-aqua-700">Hover or tap a pillar to look inside ↓</span>
             </p>
           </div>
           <GrowthArchitecture />
@@ -295,7 +334,7 @@ export default function Home() {
       <section className="grid text-abyss sm:grid-cols-2 lg:grid-cols-4">
         {promises.map((p) => (
           <div key={p.n} className={`${p.bg} group flex min-h-[420px] flex-col justify-between overflow-hidden p-8 sm:p-10`}>
-            <span className="text-[7rem] font-semibold leading-none tracking-[-0.06em] opacity-90 transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-110">
+            <span className="text-[7rem] font-display leading-none tracking-[-0.03em] opacity-90 transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-110">
               {p.n}
             </span>
             <div data-reveal>
@@ -320,7 +359,7 @@ export default function Home() {
           <div className="mt-16 grid border-t-2 border-ink sm:grid-cols-3">
             {["Pipeline generated", "Meetings booked", "Time to live system"].map((label, i) => (
               <div key={label} data-reveal data-reveal-delay={i * 120} className={`border-b-2 border-ink py-10 sm:px-6 ${i > 0 ? "sm:border-l-2" : ""}`}>
-                <p className="text-[clamp(3.4rem,7vw,6.5rem)] font-semibold leading-none tracking-[-0.06em]">
+                <p className="text-[clamp(3.4rem,7vw,6.5rem)] font-display leading-none tracking-[-0.03em]">
                   <Placeholder label="Add real number">$—</Placeholder>
                 </p>
                 <p className="mt-4 font-mono text-xs uppercase tracking-wider text-ink-soft">{label}</p>
@@ -339,11 +378,57 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───────────── WHO IT'S FOR + ENGAGEMENT MODELS ───────────── */}
+      <section className="bg-abyss py-24 text-white sm:py-32">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/50">§ 06 — Fit</p>
+          <h2 data-reveal className="mt-4 max-w-4xl text-[clamp(2.6rem,6vw,6rem)] leading-[0.92]">
+            Built for teams ready to <span className="accent text-gradient">run a system.</span>
+          </h2>
+
+          <div className="mt-14 grid gap-4 lg:grid-cols-2">
+            <div data-reveal className="rounded-3xl border border-glow/30 bg-white/[0.04] p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-glow">A good fit</p>
+              <ul className="mt-5 grid gap-3 text-white/80">
+                {fitFor.map((x) => (
+                  <li key={x} className="flex gap-3"><span className="text-glow">✓</span>{x}</li>
+                ))}
+              </ul>
+            </div>
+            <div data-reveal data-reveal-delay={120} className="rounded-3xl border border-white/10 p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-coral">Not a fit</p>
+              <ul className="mt-5 grid gap-3 text-white/60">
+                {notFor.map((x) => (
+                  <li key={x} className="flex gap-3"><span className="text-coral">×</span>{x}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <h3 data-reveal className="mt-24 text-[clamp(2rem,4vw,3.4rem)]">Three ways to work with us</h3>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {models.map((m, i) => (
+              <div key={m.name} data-reveal data-reveal-delay={i * 120} className={`rounded-3xl ${i === 1 ? "shimmer-border" : ""}`}>
+                <div className={`flex h-full flex-col rounded-3xl p-8 ${i === 1 ? "bg-abyss-2" : "border border-white/10 bg-white/[0.03]"}`}>
+                  <p className={`font-mono text-xs uppercase tracking-[0.2em] ${splash[m.color].text}`}>{m.kicker}</p>
+                  <p className="font-display mt-3 text-3xl">{m.name}</p>
+                  <p className="mt-3 flex-1 text-white/65">{m.body}</p>
+                  <p className="mt-6 text-sm text-white/50">{m.time}</p>
+                  <p className="mt-5 text-sm">
+                    <Placeholder label="Add pricing">From $—</Placeholder>
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ───────────── PROCESS ───────────── */}
       <section className="bg-light-aqua py-24 text-ink sm:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <div data-reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 06 — How we implement</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 07 — How we implement</p>
             <h2 className="mt-4 text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
               Audit to <span className="accent text-aqua-700">ownership.</span>
             </h2>
@@ -370,7 +455,7 @@ export default function Home() {
       <section className="bg-mist py-24 text-ink sm:py-32">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-10 lg:grid-cols-12">
           <div data-reveal className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 07 — FAQ</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 08 — FAQ</p>
             <h2 className="mt-4 text-5xl font-semibold leading-[0.95] tracking-[-0.045em]">
               Asked <span className="accent text-aqua-700">before</span> every audit.
             </h2>
@@ -393,7 +478,7 @@ export default function Home() {
           <LiquidCanvas intensity={0.85} />
         </div>
         <div className="relative mx-auto max-w-[1400px] px-5 py-32 sm:px-10 sm:py-44">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/60">§ 08 — Your move</p>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/60">§ 09 — Your move</p>
           <h2 data-reveal className="mt-6 text-[clamp(3.4rem,10vw,10rem)] font-semibold leading-[0.85] tracking-[-0.06em]">
             Let&apos;s build your <span className="accent text-gradient pr-3">GTM system.</span>
           </h2>

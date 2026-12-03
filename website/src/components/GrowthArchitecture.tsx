@@ -3,131 +3,158 @@
 import Link from "next/link";
 import { useState } from "react";
 import { splash } from "@/lib/colors";
-import { architecture } from "@/lib/site";
-import { Arrow } from "./ui";
+import { architecture, intelligenceLayer } from "@/lib/site";
+import { Arrow, Placeholder } from "./ui";
 
 /**
- * "The Growth Architecture": six systems, each opening to show the services inside it.
- * Hover (desktop) or tap (touch) a system to look inside. One system is always open.
+ * The Growth Architecture: five pillars, each opening to show its services,
+ * the tools it runs on and its results, with the Intelligence Layer underneath all five.
+ * Hover (desktop) or tap (touch) a pillar to look inside. One pillar is always open.
  */
 export function GrowthArchitecture() {
   const [open, setOpen] = useState(0);
 
   return (
-    <ul className="mt-16 border-b-2 border-ink">
-      {architecture.map((sys, i) => {
-        const c = splash[sys.color];
-        const isOpen = open === i;
-        return (
-          <li
-            key={sys.slug}
-            data-reveal
-            data-reveal-delay={i * 60}
-            onMouseEnter={() => setOpen(i)}
-            className={`relative border-t-2 border-ink transition-colors duration-500 ${sys.foundation ? "bg-abyss text-white" : ""}`}
-          >
-            {/* color wash behind the open row */}
-            {!sys.foundation && (
+    <div className="mt-16">
+      <ul className="border-b border-ink/20">
+        {architecture.map((sys, i) => {
+          const c = splash[sys.color];
+          const isOpen = open === i;
+          return (
+            <li key={sys.slug} data-reveal data-reveal-delay={i * 60} onMouseEnter={() => setOpen(i)} className="relative border-t border-ink/20">
               <span
                 aria-hidden="true"
                 className={`absolute inset-0 origin-left transition-transform duration-700 ease-out ${c.bg} ${isOpen ? "scale-x-100" : "scale-x-0"}`}
-                style={{ opacity: 0.22 }}
+                style={{ opacity: 0.16 }}
               />
-            )}
 
-            <button
-              type="button"
-              onClick={() => setOpen(i)}
-              aria-expanded={isOpen}
-              aria-controls={`sys-${sys.slug}`}
-              className="relative grid w-full items-center gap-2 px-2 py-7 text-left sm:grid-cols-12 sm:gap-4 sm:px-4 sm:py-8"
-            >
-              <span className={`font-mono text-sm ${sys.foundation ? "text-white/50" : "text-ink-soft"} sm:col-span-1`}>{sys.n}</span>
-              <span className="sm:col-span-9">
-                <span className={`block font-mono text-[11px] uppercase tracking-[0.2em] ${sys.foundation ? c.textDark : "text-ink-soft"}`}>
-                  {sys.tagline}
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                aria-expanded={isOpen}
+                aria-controls={`sys-${sys.slug}`}
+                className="relative grid w-full items-center gap-2 px-2 py-7 text-left sm:grid-cols-12 sm:gap-4 sm:px-4"
+              >
+                <span className="font-display text-2xl text-ink-soft sm:col-span-1">{sys.n}</span>
+                <span className="sm:col-span-9">
+                  <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-ink-soft">
+                    {sys.tagline}
+                    {sys.subtitle && <span className={`ml-2 normal-case tracking-normal ${c.textDark}`}>· {sys.subtitle}</span>}
+                  </span>
+                  <span
+                    className={`font-display mt-1 block text-[clamp(2.2rem,4.6vw,4.4rem)] leading-none tracking-[-0.02em] transition-transform duration-500 ${
+                      isOpen ? "translate-x-2" : ""
+                    }`}
+                  >
+                    {sys.name}
+                  </span>
                 </span>
-                <span
-                  className={`mt-1 block text-[clamp(2rem,4.4vw,4.2rem)] font-semibold leading-none tracking-[-0.04em] transition-transform duration-500 ${
-                    isOpen ? "translate-x-2" : ""
-                  }`}
-                >
-                  {sys.name}
-                  {sys.foundation && <span className="accent text-gradient pl-3 text-[0.6em]">beneath all five</span>}
+                <span className="hidden justify-self-end sm:col-span-2 sm:flex">
+                  <span className={`flex h-12 w-12 items-center justify-center rounded-full border border-ink/40 transition duration-500 ${isOpen ? "rotate-90 bg-ink text-white" : ""}`}>
+                    <Arrow />
+                  </span>
                 </span>
-              </span>
-              <span className="hidden justify-self-end sm:col-span-2 sm:flex">
-                <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-full border-2 transition duration-500 ${
-                    sys.foundation ? "border-white/40" : "border-ink"
-                  } ${isOpen ? "rotate-90" : ""}`}
-                >
-                  <Arrow />
-                </span>
-              </span>
-            </button>
+              </button>
 
-            {/* the services inside this system */}
-            <div
-              id={`sys-${sys.slug}`}
-              className={`relative grid transition-[grid-template-rows] duration-500 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
-            >
-              <div className="overflow-hidden">
-                <div className="grid gap-8 px-2 pb-10 sm:grid-cols-12 sm:px-4">
-                  <div className="sm:col-span-4 sm:col-start-2">
-                    <p className={sys.foundation ? "text-white/70" : "text-ink-soft"}>{sys.summary}</p>
-                    <p
-                      className={`mt-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[11px] ${
-                        sys.foundation ? "bg-white/10 text-white/70" : "bg-white/70 text-ink"
-                      }`}
-                    >
-                      <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${c.dot}`} />
-                      AI inside: {sys.aiInside}
-                    </p>
-                    <Link
-                      href={`/growth-architecture/${sys.slug}`}
-                      className={`mt-5 flex w-fit items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline ${
-                        sys.foundation ? "text-glow" : "text-ink"
-                      }`}
-                    >
-                      Explore {sys.name} <Arrow />
-                    </Link>
-                  </div>
-                  <ul className="grid gap-3 sm:col-span-7 sm:grid-cols-2">
-                    {sys.services.map((svc, j) => (
-                      <li
-                        key={svc.slug}
-                        className={`transition-all duration-500 ${isOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
-                        style={{ transitionDelay: isOpen ? `${120 + j * 80}ms` : "0ms" }}
+              <div
+                id={`sys-${sys.slug}`}
+                className={`relative grid transition-[grid-template-rows] duration-500 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+              >
+                <div className="overflow-hidden">
+                  <div className="grid gap-8 px-2 pb-10 sm:grid-cols-12 sm:px-4">
+                    <div className="sm:col-span-4 sm:col-start-2">
+                      <p className="text-ink-soft">{sys.summary}</p>
+                      <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs text-ink">
+                        <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${c.dot}`} />
+                        AI inside: {sys.aiInside}
+                      </p>
+
+                      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">Tools we implement</p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {sys.tools.map((t) => (
+                          <span key={t} className="rounded-md border border-ink/15 bg-white px-2 py-1 text-xs font-medium">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+
+                      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">Result</p>
+                      <p className="mt-2 text-sm">
+                        <Placeholder label="Add client result">A real outcome for this pillar</Placeholder>
+                      </p>
+
+                      <Link
+                        href={`/growth-architecture/${sys.slug}`}
+                        className="mt-6 flex w-fit items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
                       >
-                        <Link
-                          href={`/services/${svc.slug}`}
-                          className={`group/svc flex h-full flex-col justify-between rounded-2xl border p-5 transition ${
-                            sys.foundation
-                              ? "border-white/15 bg-white/[0.04] hover:border-glow"
-                              : "border-ink/15 bg-white/80 hover:-translate-y-1 hover:border-ink hover:shadow-[0_12px_30px_-12px_rgb(11_34_38/0.35)]"
-                          }`}
+                        Explore {sys.name} <Arrow />
+                      </Link>
+                    </div>
+                    <ul className={`grid gap-3 sm:col-span-7 ${sys.services.length > 3 ? "sm:grid-cols-2" : "sm:grid-cols-1 lg:grid-cols-3"}`}>
+                      {sys.services.map((svc, j) => (
+                        <li
+                          key={svc.slug}
+                          className={`transition-all duration-500 ${isOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+                          style={{ transitionDelay: isOpen ? `${120 + j * 80}ms` : "0ms" }}
                         >
-                          <span>
-                            <span className="flex items-center gap-2">
-                              <span className={`h-2 w-2 rounded-full ${c.dot}`} />
-                              <span className="text-lg font-semibold tracking-tight">{svc.name}</span>
+                          <Link
+                            href={`/services/${svc.slug}`}
+                            className="group/svc flex h-full flex-col justify-between rounded-2xl border border-ink/15 bg-white p-5 transition hover:-translate-y-1 hover:border-ink hover:shadow-[0_14px_34px_-14px_rgb(11_34_38/0.4)]"
+                          >
+                            <span>
+                              <span className={`block h-1 w-8 rounded-full ${c.dot}`} />
+                              <span className="font-display mt-4 block text-xl leading-snug">{svc.name}</span>
+                              <span className="mt-2 block text-sm text-ink-soft">{svc.short}</span>
                             </span>
-                            <span className={`mt-2 block text-sm ${sys.foundation ? "text-white/60" : "text-ink-soft"}`}>{svc.short}</span>
-                          </span>
-                          <span className="mt-4 flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider opacity-60 transition group-hover/svc:translate-x-1 group-hover/svc:opacity-100">
-                            View service <Arrow />
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                            <span className="mt-5 flex items-center gap-1 text-xs font-semibold opacity-60 transition group-hover/svc:translate-x-1 group-hover/svc:opacity-100">
+                              View service <Arrow />
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+            </li>
+          );
+        })}
+      </ul>
+
+      {/* Intelligence Layer: the foundation, shown as the pipeline from the design */}
+      <div data-reveal className="relative mt-6 overflow-hidden rounded-3xl bg-abyss p-6 text-white sm:p-10">
+        <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" />
+        <div className="relative flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-glow">The foundation beneath all five</p>
+            <p className="font-display mt-2 text-[clamp(2rem,4vw,3.6rem)] leading-none tracking-[-0.02em]">
+              {intelligenceLayer.name} <span className="accent text-gradient">({intelligenceLayer.tagline})</span>
+            </p>
+          </div>
+          <p className="max-w-sm text-sm text-white/60">{intelligenceLayer.summary}</p>
+        </div>
+
+        <ol className="relative mt-10 grid gap-3 sm:grid-cols-5">
+          {/* flowing line behind the steps */}
+          <span aria-hidden="true" className="absolute left-0 right-0 top-7 hidden h-px overflow-hidden bg-white/10 sm:block">
+            <span className="flow-beam absolute inset-y-0 w-1/3" />
+          </span>
+          {intelligenceLayer.steps.map((step, i) => (
+            <li key={step.name} className="relative rounded-2xl border border-white/10 bg-abyss-2/90 p-4 backdrop-blur">
+              <span className="flex items-center gap-2">
+                <span
+                  className="flex h-6 w-6 items-center justify-center rounded-full bg-glow/15 text-[11px] font-semibold text-glow"
+                  style={{ animation: `pulse-glow 3.2s ease-in-out ${i * 0.4}s infinite` }}
+                >
+                  {i + 1}
+                </span>
+                <span className="font-semibold">{step.name}</span>
+              </span>
+              <span className="mt-2 block text-xs text-white/55">{step.short}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
