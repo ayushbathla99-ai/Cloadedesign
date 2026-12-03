@@ -39,6 +39,8 @@ export type GrowthSystem = {
   aiInside: string;
   tools: string[];
   services: Service[];
+  /** Mega-menu "What it delivers" spotlight. */
+  delivers: { line: string; stat: string; statLabel: string };
 };
 
 // The five pillars, exactly as named in the GrowthGennie services design.
@@ -52,6 +54,7 @@ export const architecture: GrowthSystem[] = [
     summary: "Diagnose the real revenue problem and design the go-to-market that fixes it, before anything gets built.",
     aiInside: "AI market, competitor and ICP research",
     tools: ["Claude", "Clay", "Gong", "Ahrefs"],
+    delivers: { line: "Clarity on where revenue leaks, and what to build first.", stat: "1", statLabel: "blueprint connecting market, funnel, data and team." },
     services: [
       { slug: "founder-led-growth", name: "Founder-Led Growth", short: "Turn the founder's voice and instinct into a repeatable pipeline engine." },
       { slug: "revenue-diagnostic", name: "Revenue Diagnostic", short: "Find where revenue actually leaks: market, funnel, data, stack and team." },
@@ -67,6 +70,7 @@ export const architecture: GrowthSystem[] = [
     summary: "A CRM and data backbone your revenue team trusts every day.",
     aiInside: "AI enrichment, dedupe, scoring and routing",
     tools: ["HubSpot", "Zoho", "Salesforce", "n8n"],
+    delivers: { line: "One trusted customer record from first touch to renewal.", stat: "4", statLabel: "RevOps services on one connected CRM backbone." },
     services: [
       { slug: "hubspot-solutions", name: "HubSpot Solutions", short: "Implementation, pipelines, lifecycle, automation and reporting in HubSpot." },
       { slug: "zoho-solutions", name: "Zoho Solutions", short: "Zoho CRM and One set up around your actual sales motion." },
@@ -83,6 +87,7 @@ export const architecture: GrowthSystem[] = [
     summary: "The brand, website and experience that turn attention into pipeline.",
     aiInside: "AI-assisted production and conversion testing",
     tools: ["Figma", "Webflow", "Next.js", "Hotjar"],
+    delivers: { line: "A brand and website that turn attention into pipeline.", stat: "3", statLabel: "assets built to rank, get cited by AI search and convert." },
     services: [
       { slug: "brand-identity", name: "Brand Identity", short: "A brand that looks as credible as the business behind it." },
       { slug: "website-development", name: "Website Development", short: "Fast, flexible websites built to rank, get cited by AI search and convert." },
@@ -98,6 +103,7 @@ export const architecture: GrowthSystem[] = [
     summary: "Repeatable engines that create qualified attention: inbound, outbound and account-based.",
     aiInside: "AI personalisation, human-approved before anything sends",
     tools: ["Clay", "Apollo", "Instantly", "HeyReach", "LinkedIn"],
+    delivers: { line: "Pipeline you can predict, not pipeline you hope for.", stat: "3", statLabel: "channels working as one coordinated motion." },
     services: [
       { slug: "inbound-lead-acquisition", name: "Inbound Lead Acquisition", short: "SEO, AEO, content and paid that pull in-market buyers to you." },
       { slug: "outbound-revenue-architecture", name: "Outbound Revenue Architecture", short: "Signal-led email and LinkedIn outbound, built on solid deliverability." },
@@ -114,6 +120,7 @@ export const architecture: GrowthSystem[] = [
     summary: "AI agents and workflows that take repetitive work off your team, with people in the loop.",
     aiInside: "Agents built on Claude, n8n and your own data",
     tools: ["Claude", "n8n", "Clay", "Slack"],
+    delivers: { line: "Repetitive work done by agents. Decisions kept with people.", stat: "1", statLabel: "human approval point on every action that reaches a buyer." },
     services: [
       { slug: "ai-agent-development", name: "AI Agent Development", short: "Custom agents for research, prep, follow-up and admin, owned by you." },
       { slug: "team-intelligence-systems", name: "Team Intelligence Systems", short: "Give every rep and marketer instant answers from your own knowledge and data." },
@@ -142,7 +149,7 @@ export const navLinks = [
   { href: "/growth-architecture", label: "Growth Architecture" },
   { href: "/how-we-work", label: "How We Work" },
   { href: "/about", label: "About" },
-  { href: "/playbook", label: "Playbook" },
+  { href: "/results", label: "Results" },
 ];
 
 /** The layers of the GTM system we implement, in the order an account moves through them. */

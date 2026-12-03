@@ -1,183 +1,246 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { architecture, navLinks, site } from "@/lib/site";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { splash } from "@/lib/colors";
+import { architecture, intelligenceLayer, navLinks, site } from "@/lib/site";
 import { Logo } from "./Logo";
+import { Arrow } from "./ui";
 
-type Command = { label: string; hint: string; href: string; group: string };
-
-const commands: Command[] = [
-  { group: "Run", label: "Book a GTM System Audit", hint: "find the revenue leak", href: site.bookingHref },
-  { group: "Run", label: "Get the AI-Led Growth Playbook", hint: "free", href: "/playbook" },
-  ...architecture.flatMap((sys) => [
-    { group: sys.name, label: sys.name, hint: sys.tagline, href: `/growth-architecture/${sys.slug}` },
-    ...sys.services.map((svc) => ({ group: sys.name, label: svc.name, hint: "service", href: `/services/${svc.slug}` })),
-  ]),
-  ...navLinks.map((l) => ({ group: "Pages", label: l.label, hint: "", href: l.href })),
-  { group: "Pages", label: "Tool Stack", hint: "", href: "/tool-stack" },
-  { group: "Pages", label: "Compare", hint: "vs agencies, AI SDRs, in-house", href: "/compare" },
-  { group: "Pages", label: "Home", hint: "", href: "/" },
-];
-
-/** OS-style top bar with a ⌘K command palette instead of a classic menu. */
+/**
+ * Main navigation, following the Figma header: logo, Growth Architecture mega menu,
+ * How We Work / About / Results, "Book a call" and the primary CTA.
+ * The mega menu mirrors the Figma cards: architecture rail → pillar detail with service
+ * cards → "What it delivers" spotlight, with the Intelligence Layer strip and a diagnostic footer.
+ */
 export function Nav() {
-  const router = useRouter();
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [cursor, setCursor] = useState(0);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [mega, setMega] = useState(false);
+  const [active, setActive] = useState(0);
+  const [mobile, setMobile] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return commands;
-    return commands.filter((c) => `${c.label} ${c.hint} ${c.group}`.toLowerCase().includes(q));
-  }, [query]);
-
-  const close = useCallback(() => {
-    setOpen(false);
-    setQuery("");
-    setCursor(0);
+  const openMega = useCallback(() => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setMega(true);
   }, []);
-
-  const go = useCallback(
-    (c: Command) => {
-      close();
-      router.push(c.href);
-    },
-    [close, router],
-  );
+  const closeMegaSoon = useCallback(() => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setMega(false), 160);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen((o) => !o);
-      } else if (e.key === "Escape") {
-        close();
+      if (e.key === "Escape") {
+        setMega(false);
+        setMobile(false);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [close]);
+  }, []);
 
-  useEffect(() => {
-    if (open) inputRef.current?.focus();
-  }, [open]);
-
-  const onInputKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setCursor((c) => Math.min(c + 1, results.length - 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setCursor((c) => Math.max(c - 1, 0));
-    } else if (e.key === "Enter" && results[cursor]) {
-      go(results[cursor]);
-    }
-  };
+  const sys = architecture[active];
+  const c = splash[sys.color];
+  const [archLink, ...otherLinks] = navLinks;
 
   return (
-    <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
-        <nav
-          aria-label="Main"
-          className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-3 rounded-2xl border border-white/10 bg-abyss/60 pl-4 pr-2 backdrop-blur-xl"
-        >
-          <Logo />
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+      <nav
+        aria-label="Main"
+        className="relative mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 rounded-2xl border border-white/10 bg-abyss/70 pl-5 pr-2 backdrop-blur-xl"
+      >
+        <Logo />
 
+        <ul className="hidden items-center gap-8 text-sm text-white/75 lg:flex">
+          <li onMouseEnter={openMega} onMouseLeave={closeMegaSoon}>
+            <button
+              type="button"
+              aria-expanded={mega}
+              aria-controls="mega-menu"
+              onClick={() => setMega((m) => !m)}
+              onFocus={openMega}
+              className={`flex items-center gap-1.5 py-5 transition hover:text-white ${mega ? "text-white" : ""}`}
+            >
+              {archLink.label}
+              <span className={`h-1 w-1 rounded-full bg-glow transition-transform duration-300 ${mega ? "scale-150" : ""}`} />
+            </button>
+          </li>
+          {otherLinks.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="transition hover:text-white">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <Link href={site.bookingHref} className="hidden px-3 text-sm font-semibold text-glow transition hover:text-white md:inline">
+            Book a call
+          </Link>
+          <Link
+            href={site.bookingHref}
+            className="hidden items-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-abyss transition hover:bg-glow sm:inline-flex"
+          >
+            Build your inbound engine <Arrow />
+          </Link>
           <button
             type="button"
-            onClick={() => setOpen(true)}
-            className="group flex flex-1 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-left text-sm text-white/50 transition hover:border-glow/40 hover:text-white/80 sm:max-w-md"
-            aria-label="Open command menu"
+            onClick={() => setMobile((m) => !m)}
+            aria-expanded={mobile}
+            aria-label="Menu"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 text-white lg:hidden"
           >
-            <span className="font-mono text-glow">&gt;</span>
-            <span className="truncate">
-              <span className="hidden sm:inline">Search services, pages, or </span>book an audit…
+            <span className="relative block h-3 w-5">
+              <span className={`absolute left-0 top-0 h-0.5 w-5 bg-current transition ${mobile ? "top-1.5 rotate-45" : ""}`} />
+              <span className={`absolute bottom-0 left-0 h-0.5 w-5 bg-current transition ${mobile ? "bottom-1 -rotate-45" : ""}`} />
             </span>
-            <kbd className="ml-auto hidden rounded-md border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-white/50 sm:inline">
-              ⌘K
-            </kbd>
           </button>
+        </div>
 
-          <div className="flex items-center gap-2">
-            <span className="hidden items-center gap-2 rounded-full px-3 font-mono text-[11px] text-white/55 xl:flex">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+        {/* ── Mega menu (desktop) ── */}
+        <div
+          id="mega-menu"
+          onMouseEnter={openMega}
+          onMouseLeave={closeMegaSoon}
+          className={`absolute left-1/2 top-[calc(100%+10px)] hidden w-[min(1120px,calc(100vw-40px))] -translate-x-1/2 overflow-hidden rounded-3xl border border-white/10 bg-abyss-2 text-white shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] backdrop-blur-2xl transition duration-300 lg:block ${
+            mega ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+          }`}
+        >
+          <div className="grid grid-cols-[250px_1fr_250px]">
+            {/* rail */}
+            <div className="border-r border-white/10 p-4">
+              <p className="px-3 pb-2 pt-1 font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/40">The Architecture</p>
+              <ul>
+                {architecture.map((s, i) => {
+                  const sc = splash[s.color];
+                  const on = i === active;
+                  return (
+                    <li key={s.slug}>
+                      <Link
+                        href={`/growth-architecture/${s.slug}`}
+                        onMouseEnter={() => setActive(i)}
+                        onFocus={() => setActive(i)}
+                        className={`relative flex items-center gap-3 rounded-xl px-3 py-3 transition ${on ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"}`}
+                      >
+                        <span
+                          className={`absolute left-0 top-1/2 h-8 w-[3px] -translate-y-1/2 rounded-full transition-opacity ${on ? "opacity-100" : "opacity-0"}`}
+                          style={{ background: sc.hex }}
+                        />
+                        <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: sc.hex, boxShadow: on ? `0 0 14px ${sc.hex}` : "none" }} />
+                        <span>
+                          <span className={`block text-sm font-semibold ${on ? "text-white" : "text-white/75"}`}>{s.name}</span>
+                          <span className="block text-xs text-white/45">{s.tagline}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {/* detail */}
+            <div key={sys.slug} className="mega-fade p-7">
+              <span className="inline-flex rounded-full px-3 py-1 text-xs font-semibold text-abyss" style={{ background: c.hex }}>
+                {sys.tagline}
               </span>
-              Systems live
-            </span>
-            <Link
-              href={site.bookingHref}
-              className="hidden rounded-xl bg-aqua px-4 py-2.5 text-sm font-semibold text-abyss transition hover:bg-glow md:inline-flex"
-            >
-              Book an audit
+              <p className="font-display mt-3 text-3xl leading-tight">{sys.name}</p>
+              <p className="mt-2 max-w-md text-sm text-white/60">{sys.summary}</p>
+              <ul className="mt-5 grid grid-cols-2 gap-2.5">
+                {sys.services.map((svc) => (
+                  <li key={svc.slug}>
+                    <Link
+                      href={`/services/${svc.slug}`}
+                      className="group block h-full rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:-translate-y-0.5 hover:bg-white/[0.06]"
+                    >
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold">{svc.name}</span>
+                        <span className="opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" style={{ color: c.hex }}>
+                          →
+                        </span>
+                      </span>
+                      <span className="mt-1.5 block text-xs leading-relaxed text-white/50">{svc.short}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* spotlight */}
+            <div key={`${sys.slug}-spot`} className="mega-fade relative overflow-hidden border-l border-white/10 p-7">
+              <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-30 blur-3xl" style={{ background: c.hex }} />
+              <p className="relative font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/40">What it delivers</p>
+              <p className="font-display relative mt-3 text-2xl leading-snug">{sys.delivers.line}</p>
+              <div className="relative mt-8 border-t border-white/10 pt-5">
+                <p className="font-display text-5xl leading-none" style={{ color: c.hex }}>
+                  {sys.delivers.stat}
+                </p>
+                <p className="mt-2 text-sm text-white/55">{sys.delivers.statLabel}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* foundation */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-white/[0.02] px-7 py-4">
+            <p className="flex items-center gap-2.5 text-sm">
+              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-glow" />
+              <span className="font-semibold">{intelligenceLayer.name}</span>
+              <span className="text-white/45">· the AI + data foundation running underneath every system</span>
+            </p>
+            <ul className="flex flex-wrap gap-1.5">
+              {intelligenceLayer.steps.map((s) => (
+                <li key={s.name} className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/65">
+                  {s.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* footer */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 px-7 py-4">
+            <p className="text-sm text-white/60">
+              Not sure where your growth is stuck? Start with a free Revenue Diagnostic: a blueprint in 48 hours.
+            </p>
+            <Link href={site.bookingHref} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-abyss transition hover:bg-glow">
+              Start here <Arrow />
             </Link>
           </div>
-        </nav>
-      </header>
+        </div>
+      </nav>
 
-      {open && (
-        <div className="fixed inset-0 z-[60] flex items-start justify-center bg-abyss/70 px-4 pt-[12vh] backdrop-blur-sm" onClick={close}>
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Command menu"
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-abyss-2 shadow-2xl shadow-black/60"
-            onClick={(e) => e.stopPropagation()}
+      {/* ── Mobile menu ── */}
+      {mobile && (
+        <div className="mx-auto mt-2 max-h-[80vh] max-w-[1240px] overflow-y-auto rounded-2xl border border-white/10 bg-abyss-2 p-4 text-white backdrop-blur-xl lg:hidden">
+          <p className="px-2 font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/40">The Architecture</p>
+          <ul className="mt-2">
+            {architecture.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/growth-architecture/${s.slug}`} onClick={() => setMobile(false)} className="flex items-center gap-3 rounded-xl px-2 py-2.5">
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: splash[s.color].hex }} />
+                  <span className="font-semibold">{s.name}</span>
+                  <span className="ml-auto text-xs text-white/45">{s.tagline}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-3 grid gap-1 border-t border-white/10 pt-3">
+            {otherLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} onClick={() => setMobile(false)} className="block rounded-xl px-2 py-2.5 text-white/80">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={site.bookingHref}
+            onClick={() => setMobile(false)}
+            className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-aqua px-5 py-3 text-sm font-semibold text-abyss"
           >
-            <div className="flex items-center gap-3 border-b border-white/10 px-4">
-              <span className="font-mono text-glow">&gt;</span>
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setCursor(0);
-                }}
-                onKeyDown={onInputKey}
-                placeholder="Type a command or search…"
-                className="h-14 flex-1 bg-transparent text-white outline-none placeholder:text-white/35"
-                aria-label="Search"
-              />
-              <kbd className="rounded-md border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-white/45">esc</kbd>
-            </div>
-            <ul className="max-h-[50vh] overflow-y-auto p-2" role="listbox">
-              {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-white/40">No match. Try “outbound”.</li>}
-              {results.map((c, i) => {
-                const header = i === 0 || results[i - 1].group !== c.group ? c.group : null;
-                return (
-                  <li key={`${c.group}-${c.label}`}>
-                    {header && (
-                      <p className="px-3 pb-1 pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">{header}</p>
-                    )}
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={i === cursor}
-                      onMouseEnter={() => setCursor(i)}
-                      onClick={() => go(c)}
-                      className={`flex w-full items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-left text-sm ${
-                        i === cursor ? "bg-aqua/15 text-white" : "text-white/75"
-                      }`}
-                    >
-                      <span className="font-medium">{c.label}</span>
-                      <span className="truncate text-xs text-white/40">{c.hint}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="flex justify-between border-t border-white/10 px-4 py-2.5 font-mono text-[10px] text-white/35">
-              <span>↑↓ navigate · ↵ open</span>
-              <span>growthgennie.os</span>
-            </div>
-          </div>
+            Build your inbound engine <Arrow />
+          </Link>
         </div>
       )}
-    </>
+    </header>
   );
 }
