@@ -67,6 +67,18 @@ export const splash: Record<
     hex: "#C6EB8A",
     ink: "#4A7012",
   },
+  luminous: {
+    text: "text-luminous-ink",
+    textDark: "text-luminous-ink",
+    textOnDark: "text-luminous",
+    bg: "bg-luminous",
+    bgSoft: "bg-luminous-soft",
+    border: "border-luminous",
+    ring: "shadow-[0_24px_50px_-24px_rgb(46_79_216/0.4)]",
+    dot: "bg-luminous",
+    hex: "#9DB4FF",
+    ink: "#2E4FD8",
+  },
 };
 
-export const splashCycle: SplashColor[] = ["aqua", "violet", "coral", "sun", "lime"];
+export const splashCycle: SplashColor[] = ["aqua", "violet", "coral", "sun", "lime", "luminous"];

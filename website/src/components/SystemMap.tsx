@@ -4,7 +4,7 @@ import { useState } from "react";
 import { splash } from "@/lib/colors";
 import { architecture, intelligenceLayer } from "@/lib/site";
 
-// The Growth Architecture as a live system: five pillar cards wired into the
+// The Growth Architecture as a live system: six pillar cards wired into the
 // "Growth Architects / End-to-end growth" core, with the Intelligence Layer as a
 // platform underneath feeding data up into everything. Hover a pillar to trace it.
 // Desktop uses one coordinate space (1200 × 820) shared by the SVG and the HTML cards.
@@ -15,11 +15,12 @@ const HUB = { x: 600, y: 400 };
 const HUB_R = 150;
 
 const pos = [
-  { x: 170, y: 230, side: "left" },
-  { x: 600, y: 105, side: "top" },
-  { x: 1030, y: 230, side: "right" },
-  { x: 1030, y: 565, side: "right" },
-  { x: 170, y: 565, side: "left" },
+  { x: 420, y: 108, side: "top" },
+  { x: 780, y: 108, side: "top" },
+  { x: 1030, y: 330, side: "right" },
+  { x: 1030, y: 590, side: "right" },
+  { x: 170, y: 590, side: "left" },
+  { x: 170, y: 330, side: "left" },
 ] as const;
 
 const PLATFORM = { left: 96, right: 1104, y: 742 };
@@ -38,7 +39,7 @@ function connector(i: number) {
 }
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
-const shortName = (name: string) => name.replace("Account-Based Marketing: ", "ABM: ").replace(" Optimization Design", " Optimization").replace("Genie Studio: Design & Video", "Genie Studio");
+const shortName = (name: string) => name.replace("Account-Based Marketing: ", "ABM: ").replace(" Optimization Design", " Optimization");
 
 export function SystemMap() {
   const [active, setActive] = useState<number | null>(null);
@@ -156,7 +157,7 @@ export function SystemMap() {
             <circle cx={HUB.x} cy={HUB.y} r={HUB_R - 16} fill="none" stroke="url(#sm-ring)" strokeOpacity="0.6" strokeWidth="1" strokeDasharray="60 22 6 22" />
           </g>
           {architecture.map((sys, i) => {
-            const a = (-90 + i * 72) * (Math.PI / 180);
+            const a = (-120 + i * (360 / architecture.length)) * (Math.PI / 180);
             return (
               <circle key={sys.slug} cx={HUB.x + Math.cos(a) * (HUB_R - 36)} cy={HUB.y + Math.sin(a) * (HUB_R - 36)} r={active === i ? 6 : 4} fill={splash[sys.color].hex}>
                 <animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" begin={`${i * 0.48}s`} repeatCount="indefinite" />

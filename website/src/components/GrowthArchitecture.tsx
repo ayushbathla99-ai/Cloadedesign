@@ -7,8 +7,8 @@ import { architecture, intelligenceLayer } from "@/lib/site";
 import { Arrow, Placeholder } from "./ui";
 
 /**
- * The Growth Architecture: five pillars, each opening to show its services,
- * its result, with the Intelligence Layer underneath all five.
+ * The Growth Architecture: six pillars, each opening to show its services,
+ * its result, with the Intelligence Layer underneath all six.
  * Scrolling opens the pillars one by one; hovering (desktop) or tapping (touch) a pillar
  * takes over while the pointer is on the list. One pillar is always open.
  */
@@ -151,7 +151,7 @@ export function GrowthArchitecture() {
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" />
         <div className="relative flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-glow">The foundation beneath all five</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-glow">The foundation beneath all six</p>
             <p className="font-display mt-2 text-[clamp(2rem,4vw,3.6rem)] leading-none tracking-[-0.02em]">
               {intelligenceLayer.name} <span className="accent text-gradient-dark">({intelligenceLayer.tagline})</span>
             </p>

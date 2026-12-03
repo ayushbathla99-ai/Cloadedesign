@@ -34,7 +34,9 @@
   --color-lime: #c6eb8a;
   --color-lime-soft: #f1fadf;
   --color-lime-ink: #4a7012;
-  --color-luminous: #2e5bff;
+  --color-luminous: #9db4ff;   /* Luminous Splash (from WGSN Luminous Blue 2027) */
+  --color-luminous-soft: #ebf0ff;
+  --color-luminous-ink: #2e4fd8;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
