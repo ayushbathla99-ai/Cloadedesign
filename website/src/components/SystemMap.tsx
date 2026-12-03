@@ -4,7 +4,7 @@ import { useState } from "react";
 import { splash } from "@/lib/colors";
 import { architecture, intelligenceLayer } from "@/lib/site";
 
-// The Growth Architecture as a live system: six pillar cards wired into the
+// The Growth Architecture as a live system: five pillar cards wired into the
 // "Growth Architects / End-to-end growth" core, with the Intelligence Layer as a
 // platform underneath feeding data up into everything. Hover a pillar to trace it.
 // Desktop uses one coordinate space (1200 × 820) shared by the SVG and the HTML cards.
@@ -15,8 +15,7 @@ const HUB = { x: 600, y: 400 };
 const HUB_R = 150;
 
 const pos = [
-  { x: 420, y: 108, side: "top" },
-  { x: 780, y: 108, side: "top" },
+  { x: 600, y: 108, side: "top" },
   { x: 1030, y: 330, side: "right" },
   { x: 1030, y: 590, side: "right" },
   { x: 170, y: 590, side: "left" },

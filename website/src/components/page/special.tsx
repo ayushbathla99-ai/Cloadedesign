@@ -1,5 +1,4 @@
 import { splash } from "@/lib/colors";
-import type { SplashColor } from "@/lib/site";
 import { H2, Label, Wrap } from "./blocks";
 import { Tabs, type TabPanel } from "./Tabs";
 
@@ -694,52 +693,53 @@ export function AbmBlocks() {
 
 /* ───────────────────────── GTM Engineering ───────────────────────── */
 
-const gtmLayers: { t: string; d: string; tags: string[]; color: SplashColor }[] = [
-  { t: "Market & ICP architecture", d: "The accounts worth pursuing, the segments that convert, the signals that matter and the buying committees you need to reach.", tags: ["ICP scoring", "Account tiers"], color: "lime" },
-  { t: "Data, enrichment & signal capture", d: "Connect the sources that reveal timing and fit, then standardise how signals enter your CRM and activation tools.", tags: ["Intent data", "Enrichment"], color: "sun" },
-  { t: "Routing, automation & CRM logic", d: "The rules that assign ownership, create tasks, move records, enforce SLAs and keep the pipeline clean.", tags: ["Routing rules", "Lifecycle stages"], color: "violet" },
-  { t: "Outbound, content & sales plays", d: "ICP and signal logic translated into messaging, sequences, playbooks and handoff moments your team can use.", tags: ["Playbooks", "Sequences"], color: "coral" },
-  { t: "Attribution, reporting & optimisation", d: "Pipeline creation, stage movement, channel performance and conversion tracked so the motion improves every cycle.", tags: ["Dashboards", "Experiments"], color: "aqua" },
+// The AI-native GTM engine: six layers, each with what runs it and where a person stays in the loop.
+const gtmEngine: { k: string; t: string; d: string; runs: string; human?: string }[] = [
+  { k: "Context", t: "Your GTM brain, written as code", d: "ICP, personas, positioning, proof and banned claims live in versioned context files that every agent reads before it acts.", runs: "Context files · Claude skills · MCP" },
+  { k: "Signals", t: "Watch for reasons to act", d: "Hiring, funding, tech changes, site visits, product usage and champion moves stream in and are deduplicated against your CRM.", runs: "Clay · webhooks · product events" },
+  { k: "Research", t: "A cited 'why now' for every account", d: "Research agents read the sources, explain why this account matters this week and link every claim to where it came from.", runs: "Research agents · web + CRM", human: "Spot-checked" },
+  { k: "Decide", t: "Score with reasons, not black boxes", d: "Fit and timing scores come with a plain-English rationale, so reps can disagree, and the model learns when they do.", runs: "Scoring model · CRM properties" },
+  { k: "Act", t: "Drafts wait for a yes", d: "Plays, emails, tasks and routing are prepared automatically and approved in Slack before anything reaches a buyer.", runs: "Sequencer · CRM · Slack approvals", human: "Approved" },
+  { k: "Learn", t: "Evals before outreach, review every week", d: "Output is tested against your won and lost deals before launch, then a review agent reports what to keep, change or kill.", runs: "Eval suite · weekly review agent", human: "Reviewed" },
 ];
 
 export function GtmBlocks() {
   return (
-    <section className="bg-white py-24 text-ink sm:py-32">
-      <Wrap>
-        <div data-reveal className="mx-auto max-w-4xl text-center">
-          <Label color="lime">What GTM Engineering means</Label>
-          <H2 title={["Not another plan. ", "The infrastructure that makes the plan run."]} className="mt-5" />
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            Most GTM work stops at strategy. GTM Engineering connects strategy to execution with the rails your team uses every day: who to target, when to act, what to say, where to route and how to measure.
+    <section className="relative overflow-hidden bg-[#071c22] py-24 text-white sm:py-32">
+      <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(rgb(198_235_138/0.12)_1px,transparent_1px),linear-gradient(90deg,rgb(198_235_138/0.12)_1px,transparent_1px)] [background-size:48px_48px]" aria-hidden="true" />
+      <Wrap className="relative">
+        <div data-reveal className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="font-display text-lg italic text-lime">The GTM engine</p>
+            <h2 className="mt-4 text-4xl font-semibold leading-[1] tracking-[-0.04em] sm:text-6xl">
+              Not a stack of tools. <span className="font-display italic text-lime">A loop that thinks, acts and learns.</span>
+            </h2>
+          </div>
+          <p className="text-lg leading-relaxed text-white/65 lg:col-span-5 lg:pt-10">
+            Most GTM engineering stops at enrichment and sequences. We build the layer above it: shared context, research with citations, approvals and evals, so the system gets sharper every week instead of louder.
           </p>
         </div>
-        <div className="mt-16 rounded-[2rem] border border-line bg-mist p-4 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">
-            <span>The engineered GTM blueprint</span>
-            <span>signal → action → pipeline → learning</span>
-          </div>
-          <ol className="grid gap-3 lg:grid-cols-5">
-            {gtmLayers.map((l, i) => {
-              const c = splash[l.color];
-              return (
-                <li key={l.t} data-reveal data-reveal-delay={String(i * 70)} className="relative flex flex-col rounded-3xl border border-line bg-white p-6">
-                  <div className="flex items-center justify-between">
-                    <span className={`flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-semibold text-ink ${c.bg}`}>0{i + 1}</span>
-                    {i < gtmLayers.length - 1 && <span className="hidden text-ink/25 lg:block">→</span>}
-                  </div>
-                  <h3 className="mt-5 font-semibold leading-snug">{l.t}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{l.d}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {l.tags.map((t) => (
-                      <span key={t} className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${c.bgSoft} ${c.text}`}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+
+        <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl bg-white/10 md:grid-cols-2 lg:grid-cols-3">
+          {gtmEngine.map((l, i) => (
+            <li key={l.k} data-reveal data-reveal-delay={String((i % 3) * 80)} className="relative flex flex-col bg-[#071c22] p-7 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime font-mono text-xs font-bold text-ink">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-sm font-semibold text-lime">{l.k}</span>
+                {l.human && (
+                  <span className="ml-auto rounded-full border border-sun/40 px-2.5 py-0.5 text-[11px] font-semibold text-sun">Human · {l.human}</span>
+                )}
+              </div>
+              <h3 className="mt-6 text-xl font-semibold leading-snug">{l.t}</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-white/60">{l.d}</p>
+              <p className="mt-6 border-t border-white/10 pt-4 font-mono text-xs text-white/45">{l.runs}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div data-reveal className="mt-6 flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-lime/20 bg-lime/[0.06] px-6 py-4 text-center text-sm text-white/75">
+          <span className="font-semibold text-lime">↻ Weekly loop</span>
+          Learn feeds back into Context: wins become rules, misses become evals, and every agent reads the update on Monday.
         </div>
       </Wrap>
     </section>

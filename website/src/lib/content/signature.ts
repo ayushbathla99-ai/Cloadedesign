@@ -54,21 +54,22 @@ export const signatures: Record<string, { artifact: Artifact; difference: Differ
   },
   "gtm-engineering": {
     artifact: {
-      title: "Signal router · live",
-      meta: "Signals in, owned actions out",
+      title: "Research agent · why now",
+      meta: "Example brief, written before anyone reaches out",
       kind: "log",
       rows: [
-        { a: "09:12", b: "Pricing page ×3 · tier-1 account → AE task + Slack alert", tone: "ok" },
-        { a: "09:40", b: "Job change: new Head of RevOps → enriched, play #4 queued", tone: "ok" },
-        { a: "10:05", b: "Form fill · out of ICP → nurture, no rep time", tone: "warn" },
-        { a: "11:30", b: "Funding round · fit 91 → founder intro drafted for approval", tone: "ok" },
+        { a: "Signal", b: "Hiring 3 RevOps roles + pricing page visited twice this week", tone: "ok" },
+        { a: "Read", b: "Job posts, last earnings call, CRM history, 2 past calls", tone: "ok" },
+        { a: "Why now", b: "Rebuilding their RevOps stack after a CRM switch (job post, cited)", tone: "ok" },
+        { a: "Play", b: "Tier-1 · RevOps lead · migration angle · draft in Slack", tone: "warn" },
+        { a: "Eval", b: "Matches 4 of 5 traits of past won deals", tone: "ok" },
       ],
-      foot: "Every signal has an owner, an SLA and a play",
+      foot: "Context in, cited reasoning out, a person approves",
     },
     difference: {
-      manifesto: ["A strategy that doesn't change what reps do on Monday ", "isn't a strategy."],
-      them: ["ICP and positioning delivered as slides", "Tools bought before the logic is designed", "Reporting on activity volume"],
-      us: ["ICP turned into a live scoring model", "Signals routed to an owner with an SLA and a play", "Every opportunity traced to the signal and play that created it"],
+      manifesto: ["Other agencies sell you a stack. ", "We engineer judgment", " into it."],
+      them: ["Wire up Clay, sequencers and intent tools, then add prompts", "Fire alerts on every signal", "Launch agents straight onto prospects", "Report activity and sends"],
+      us: ["Encode your positioning, proof and voice once, as context every agent reads", "Have agents research each signal and write a cited 'why now'", "Test every agent on your past won and lost deals first", "Trace pipeline to signals weekly and let the system propose what to change"],
     },
   },
   "hubspot-solutions": {
@@ -338,25 +339,6 @@ export const signatures: Record<string, { artifact: Artifact; difference: Differ
       manifesto: ["Good product design sells ", "before sales does."],
       them: ["Polish screens in isolation", "Design without users", "Hand off and disappear"],
       us: ["Design around the moment of value", "Test flows with real users first", "Ship a design system engineers can build from"],
-    },
-  },
-  "application-design": {
-    artifact: {
-      title: "App blueprint",
-      meta: "MVP scope (example)",
-      kind: "checklist",
-      rows: [
-        { a: "User flows", b: "12 mapped, edge cases included", tone: "ok" },
-        { a: "Prototype", b: "Tested with 6 users", tone: "ok" },
-        { a: "Design system", b: "48 components", tone: "ok" },
-        { a: "Dev handoff", b: "States + specs", tone: "ok" },
-      ],
-      foot: "Problems found in prototypes, not production",
-    },
-    difference: {
-      manifesto: ["The cheapest place to fix an app ", "is the prototype."],
-      them: ["Developers start from a few mockups", "Edge cases found in production", "Every screen a one-off"],
-      us: ["Every flow, state and edge case mapped first", "Clickable prototypes tested with users", "A system that scales with the product"],
     },
   },
   "marketing-materials": {

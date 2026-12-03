@@ -16,8 +16,8 @@ export const site = {
 export type SplashColor = "aqua" | "violet" | "sun" | "coral" | "lime" | "luminous";
 
 /**
- * The Growth Architecture: six connected systems (buckets), each holding several services.
- * Names and structure follow the Figma design; Intelligence Layer is the foundation under the other six.
+ * The Growth Architecture: five connected systems (buckets), each holding several services.
+ * Names and structure follow the Figma design; Intelligence Layer is the foundation under the other five.
  */
 export type Service = {
   slug: string;
@@ -43,7 +43,7 @@ export type GrowthSystem = {
   delivers: { line: string; stat: string; statLabel: string };
 };
 
-// The six pillars: the five from the GrowthGennie services design plus Gennie Studio.
+// The five pillars. Gennie Studio holds everything a buyer sees: brand, web, UX, product, collateral and video.
 export const architecture: GrowthSystem[] = [
   {
     slug: "revenue-architecture",
@@ -58,7 +58,7 @@ export const architecture: GrowthSystem[] = [
     services: [
       { slug: "founder-led-growth", name: "Founder-Led Growth", short: "Turn the founder's voice and instinct into a repeatable pipeline engine." },
       { slug: "revenue-diagnostic", name: "Revenue Diagnostic", short: "Find where revenue actually leaks: market, funnel, data, stack and team." },
-      { slug: "gtm-engineering", name: "GTM Engineering", short: "ICP, positioning and the signal, data and workflow engine that turns your GTM plan into a running system." },
+      { slug: "gtm-engineering", name: "GTM Engineering", short: "An AI-native GTM engine: shared context, signals, research agents, approvals and evals, built in your stack." },
     ],
   },
   {
@@ -79,24 +79,8 @@ export const architecture: GrowthSystem[] = [
     ],
   },
   {
-    slug: "revenue-assets",
-    n: "03",
-    color: "sun",
-    name: "Revenue Assets",
-    tagline: "Build & optimize",
-    summary: "The brand, website and experience that turn attention into pipeline.",
-    aiInside: "AI-assisted production and conversion testing",
-    tools: ["Figma", "Webflow", "Next.js", "Hotjar"],
-    delivers: { line: "A brand and website that turn attention into pipeline.", stat: "3", statLabel: "assets built to rank, get cited by AI search and convert." },
-    services: [
-      { slug: "brand-identity", name: "Brand Identity", short: "A brand that looks as credible as the business behind it." },
-      { slug: "website-development", name: "Website Development", short: "Fast, flexible websites built to rank, get cited by AI search and convert." },
-      { slug: "ux-conversion-optimization", name: "UX & Conversion Optimization Design", short: "Research-led UX and testing that lifts conversion on the pages that matter." },
-    ],
-  },
-  {
     slug: "demand-generation",
-    n: "04",
+    n: "03",
     color: "coral",
     name: "Demand Generation",
     tagline: "Drive demand",
@@ -112,7 +96,7 @@ export const architecture: GrowthSystem[] = [
   },
   {
     slug: "agentic-operations",
-    n: "05",
+    n: "04",
     color: "aqua",
     name: "Agentic Operations",
     tagline: "Automate intelligently",
@@ -129,30 +113,32 @@ export const architecture: GrowthSystem[] = [
   },
   {
     slug: "gennie-studio",
-    n: "06",
+    n: "05",
     color: "luminous",
     name: "Gennie Studio",
-    tagline: "Design & create",
-    subtitle: "Design, content and video studio",
-    summary: "Product design, marketing materials and video, from first frame to personalised video for every account.",
-    aiInside: "AI-generated and personalised video, AI-assisted design and editing",
-    tools: ["Figma", "Premiere Pro", "After Effects", "HeyGen"],
-    delivers: { line: "Every screen, asset and video your go-to-market needs, made by one studio.", stat: "1", statLabel: "studio for product design, marketing materials and video." },
+    tagline: "Design, build & create",
+    subtitle: "Brand, web, product and video studio",
+    summary: "Everything a buyer sees and touches: your brand, your website, your product and the content that sells it, designed by one studio around one story.",
+    aiInside: "AI-assisted research, design exploration, conversion testing and personalised video",
+    tools: ["Figma", "Webflow", "Next.js", "Hotjar", "Premiere Pro", "HeyGen"],
+    delivers: { line: "One story, told the same way on every screen, asset and video.", stat: "1", statLabel: "studio for brand, web, product, collateral and video." },
     services: [
-      { slug: "ui-ux-product-design", name: "UI/UX & Product Design", short: "Research-led UX and interface design for websites, SaaS products and dashboards." },
-      { slug: "application-design", name: "Application Design", short: "Web and mobile app design, from user flows and prototypes to dev-ready design systems." },
-      { slug: "marketing-materials", name: "Marketing Materials", short: "End-to-end collateral: pitch decks, one-pagers, ads, social and sales enablement." },
-      { slug: "video-production-editing", name: "Video Production & Editing", short: "Product demos, explainers, founder content and ads, edited and cut for every channel." },
-      { slug: "ai-personalised-video", name: "AI & Personalised Video", short: "AI-generated video and a personalised video for each target account, at outbound scale." },
+      { slug: "brand-identity", name: "Brand Identity", short: "Positioning, verbal and visual identity that make you look as credible as you are." },
+      { slug: "website-development", name: "Website Development", short: "Fast, flexible websites built to rank, get cited by AI search and convert." },
+      { slug: "ux-conversion-optimization", name: "UX & Conversion Design", short: "Research and testing that turn the pages that matter into pipeline." },
+      { slug: "ui-ux-product-design", name: "Product & App Design", short: "SaaS, dashboard and mobile app design, from user flows to a dev-ready design system." },
+      { slug: "marketing-materials", name: "Marketing Materials", short: "Pitch decks, one-pagers, ads and sales enablement on one story." },
+      { slug: "video-production-editing", name: "Video Production & Editing", short: "Product demos, explainers, founder content and ads, cut for every channel." },
+      { slug: "ai-personalised-video", name: "AI & Personalised Video", short: "A personalised video for each target account, at outbound scale." },
     ],
   },
 ];
 
-/** The Intelligence Layer (AI + Data): the foundation under all six pillars. */
+/** The Intelligence Layer (AI + Data): the foundation under all five pillars. */
 export const intelligenceLayer = {
   name: "Intelligence Layer",
   tagline: "AI + Data",
-  summary: "One connected ecosystem. Six integrated pillars. Powered by intelligence. Built for compounding growth.",
+  summary: "One connected ecosystem. Five integrated pillars. Powered by intelligence. Built for compounding growth.",
   steps: [
     { name: "Data Foundation", short: "Clean, unified data across every tool" },
     { name: "Integration Engine", short: "Every system connected and in sync" },

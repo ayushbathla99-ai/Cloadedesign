@@ -1,6 +1,8 @@
 import { allServices } from "@/lib/site";
 import { servicesA } from "./services-a";
 import { servicesB } from "./services-b";
+import { storiesA } from "./stories-a";
+import { storiesB } from "./stories-b";
 import type { Item, ServiceContent } from "./types";
 
 export const serviceContent: ServiceContent[] = [...servicesA, ...servicesB];
@@ -8,8 +10,9 @@ export const serviceContent: ServiceContent[] = [...servicesA, ...servicesB];
 export function getService(slug: string) {
   const content = serviceContent.find((s) => s.slug === slug);
   const meta = allServices.find((s) => s.slug === slug);
-  if (!content || !meta) return null;
-  return { ...meta, content };
+  const story = storiesA[slug] ?? storiesB[slug];
+  if (!content || !meta || !story) return null;
+  return { ...meta, content, story };
 }
 
 /** Default engagement steps when a service doesn't define its own. */

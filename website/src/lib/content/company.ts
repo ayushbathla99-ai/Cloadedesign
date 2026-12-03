@@ -14,7 +14,7 @@ export const phases: { n: string; name: string; title: string; body: string; aud
     name: "Architect",
     title: "A blueprint built around your problem, not our service menu.",
     body: "We design your growth system: which capabilities, channels, tools and AI workflows you need, in which order. No two clients get the same architecture, and we only include what the diagnosis requires.",
-    audit: ["Target architecture across the six pillars", "Data flows and source of truth", "Plays, routing and human checkpoints", "Build sequence by impact and effort"],
+    audit: ["Target architecture across the five pillars", "Data flows and source of truth", "Plays, routing and human checkpoints", "Build sequence by impact and effort"],
     deliverables: ["Growth system blueprint", "Prioritised roadmap", "Data and integration map", "Success metrics and owners"],
   },
   {

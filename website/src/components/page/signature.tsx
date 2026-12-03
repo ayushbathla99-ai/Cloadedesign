@@ -15,7 +15,7 @@ export function ArtifactWindow({ a, color }: { a: Artifact; color: SplashColor }
   return (
     <div className="relative">
       <div className={`absolute -inset-6 rounded-[2.5rem] opacity-50 blur-3xl ${c.bg}`} aria-hidden="true" />
-      <figure className="artifact-tilt relative overflow-hidden rounded-[1.4rem] border border-ink/10 bg-white shadow-[0_40px_80px_-30px_rgb(15_42_51/0.45)]">
+      <figure className="artifact-tilt relative overflow-hidden text-ink rounded-[1.4rem] border border-ink/10 bg-white shadow-[0_40px_80px_-30px_rgb(15_42_51/0.45)]">
         <div className="flex items-center gap-2 border-b border-line bg-mist/80 px-4 py-3">
           <span className="h-2.5 w-2.5 rounded-full bg-coral/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-sun/80" />

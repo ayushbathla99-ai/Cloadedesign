@@ -56,7 +56,7 @@ export default function Contact() {
         <div className="lg:col-span-7">
           <LeadForm
             question="Where should we start?"
-            options={["Revenue Architecture", "Revenue Operations", "Revenue Assets", "Demand Generation", "Agentic Operations", "Gennie Studio", "Not sure, help me diagnose it"]}
+            options={["Revenue Architecture", "Revenue Operations", "Demand Generation", "Agentic Operations", "Gennie Studio", "Not sure, help me diagnose it"]}
             submit="Book my GTM System Audit"
           />
         </div>

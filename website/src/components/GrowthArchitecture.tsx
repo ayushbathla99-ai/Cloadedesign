@@ -7,7 +7,7 @@ import { architecture, intelligenceLayer } from "@/lib/site";
 import { Arrow, Placeholder } from "./ui";
 
 /**
- * The Growth Architecture: six pillars, each opening to show its services,
+ * The Growth Architecture: five pillars, each opening to show its services,
  * its result, with the Intelligence Layer underneath all six.
  * Scrolling opens the pillars one by one; hovering (desktop) or tapping (touch) a pillar
  * takes over while the pointer is on the list. One pillar is always open.

@@ -343,7 +343,7 @@ export const servicesB: ServiceContent[] = [
     },
   },
 
-  // ───────── 06 Gennie Studio ─────────
+  // ───────── 05 Gennie Studio ─────────
   {
     slug: "ui-ux-product-design",
     title: ["Product design that's ", "easy to use", " and easy to buy."],
@@ -388,70 +388,15 @@ export const servicesB: ServiceContent[] = [
     faqs: [
       { q: "Do you work in Figma?", a: "Yes. All design work, prototypes and design systems are delivered in Figma." },
       { q: "Can you work with our engineers?", a: "Yes. We hand off dev-ready specs and stay involved during build." },
-      { q: "Do you design marketing websites too?", a: "Yes, though website projects usually sit with Website Development in Revenue Assets." },
+      { q: "Do you design marketing websites too?", a: "Yes. Website projects run as Website Development, in the same studio, so product and site share one design system." },
     ],
-    connects: ["application-design", "ux-conversion-optimization", "website-development"],
+    connects: ["ux-conversion-optimization", "website-development", "brand-identity"],
     cta: {
       title: ["Make your product ", "easier to use."],
       body: "Book a design call. We'll review your product and talk through what to improve.",
       covers: ["Your product and users", "UX friction points", "Scope options"],
       question: "What are you designing?",
       options: ["SaaS product", "Dashboard", "Website", "New feature", "Not sure"],
-    },
-  },
-  {
-    slug: "application-design",
-    title: ["Web and mobile apps, designed from ", "first flow", " to final screen."],
-    lede: "End-to-end application design: user flows, prototypes and dev-ready design systems for new web and mobile apps, MVPs and internal tools.",
-    chips: [
-      { t: "MVPs and new apps", d: "From idea to tested prototype." },
-      { t: "Web and mobile", d: "Responsive web, iOS and Android patterns." },
-      { t: "Built to ship", d: "Design systems your developers can implement." },
-    ],
-    marquee: ["User flows", "Clickable prototypes", "iOS · Android · Web", "Design systems", "Developer handoff"],
-    problems: {
-      title: ["Apps fail in the gaps ", "between idea and build."],
-      intro: "Skipping flows and prototypes means expensive rework once development has started.",
-      items: [
-        { t: "Building before validating", d: "Developers start before flows are tested with users.", tag: "Risk" },
-        { t: "Unclear scope", d: "No shared picture of screens, states and edge cases.", tag: "Scope" },
-        { t: "Platform inconsistencies", d: "Web and mobile behave differently for no reason.", tag: "Consistency" },
-        { t: "Design debt", d: "No system, so every new screen is a one-off.", tag: "Scalability" },
-      ],
-    },
-    scope: {
-      title: ["Application design, ", "end to end."],
-      intro: "Everything your team needs before and during development.",
-      items: [
-        { t: "Discovery", d: "Goals, users, requirements and success metrics." },
-        { t: "User flows", d: "Every journey, state and edge case mapped." },
-        { t: "Prototypes", d: "Clickable prototypes for testing and investor demos." },
-        { t: "UI design", d: "Web and native mobile interfaces." },
-        { t: "Design system", d: "Reusable components and tokens." },
-        { t: "Handoff & QA", d: "Specs, assets and design QA during build." },
-      ],
-    },
-    outcomes: [
-      { t: "Less rework", d: "Problems found in prototypes, not production." },
-      { t: "Clear scope", d: "Developers know exactly what to build." },
-      { t: "A scalable foundation", d: "A system that grows with the product." },
-    ],
-    fit: {
-      for: ["You're building a new app or MVP.", "You need design for an internal tool.", "You want prototypes to test or show investors."],
-      notFor: ["You only need small tweaks to an existing app."],
-    },
-    faqs: [
-      { q: "Do you build the app too?", a: "We focus on design and work closely with your developers or development partner." },
-      { q: "Can you design for iOS and Android?", a: "Yes, following each platform's conventions while keeping your brand consistent." },
-      { q: "How fast can we get a prototype?", a: "Scope depends on the app. We agree milestones up front so you see working prototypes early." },
-    ],
-    connects: ["ui-ux-product-design", "marketing-materials", "website-development"],
-    cta: {
-      title: ["Design your ", "app."],
-      body: "Book an application design call. We'll talk through the product, users and scope.",
-      covers: ["Your app idea and users", "Platforms and scope", "Prototype plan"],
-      question: "What are you building?",
-      options: ["MVP", "Mobile app", "Web app", "Internal tool", "Not sure"],
     },
   },
   {

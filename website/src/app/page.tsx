@@ -220,7 +220,7 @@ export default function Home() {
           </div>
           <div data-reveal data-reveal-delay="100" className="lg:col-span-5">
             <p className="text-lg text-ink-soft">
-              Six growth pillars run on one Intelligence Layer: your data, your CRM and AI working underneath everything. It
+              Five growth pillars run on one Intelligence Layer: your data, your CRM and AI working underneath everything. It
               spots signals, researches accounts, enriches data, scores fit, personalises outreach and reports on what worked, so
               every system gets smarter each week.
             </p>
@@ -244,7 +244,7 @@ export default function Home() {
       {/* ───────────── HOW AN ACCOUNT MOVES THROUGH THE SYSTEM ───────────── */}
       <SystemFlow />
 
-      {/* ───────────── THE GROWTH ARCHITECTURE: six systems, services inside ───────────── */}
+      {/* ───────────── THE GROWTH ARCHITECTURE: five systems, services inside ───────────── */}
       <section id="services" className="bg-mist py-24 text-ink sm:py-36">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
@@ -255,7 +255,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="max-w-sm text-lg text-ink-soft">
-              Six integrated pillars on one Intelligence Layer. Not a menu of services: we start where your revenue leaks and build outward.
+              Five integrated pillars on one Intelligence Layer. Not a menu of services: we start where your revenue leaks and build outward.
               <span className="mt-2 block font-mono text-xs uppercase tracking-wider text-aqua-700">Hover or tap a pillar to look inside ↓</span>
             </p>
           </div>

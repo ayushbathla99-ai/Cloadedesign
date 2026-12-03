@@ -20,15 +20,6 @@ export const pillarContent: Record<string, { why: [string, string]; intro: strin
       { t: "Automation scales the mess", d: "Workflows fire on dirty data and create rework." },
     ],
   },
-  "revenue-assets": {
-    why: ["Assets that turn attention ", "into pipeline."],
-    intro: "Buyers judge you long before they speak to sales. Revenue Assets builds the brand, website and experience that make you the credible, obvious choice.",
-    signs: [
-      { t: "The brand looks smaller than the business", d: "Early-days identity on a company that's grown up." },
-      { t: "Traffic without enquiries", d: "Visitors arrive, look around and leave." },
-      { t: "Invisible in AI search", d: "Buyers ask AI assistants. You aren't in the answer." },
-    ],
-  },
   "demand-generation": {
     why: ["Pipeline you can predict, ", "not pipeline you hope for."],
     intro: "Inbound, outbound and account-based engines working one coordinated motion, built on clean data and signals so every touch has a reason.",
@@ -48,11 +39,12 @@ export const pillarContent: Record<string, { why: [string, string]; intro: strin
     ],
   },
   "gennie-studio": {
-    why: ["One studio for every screen, ", "asset and video."],
-    intro: "Product design, marketing materials and video, from first frame to a personalised video for every target account, designed around your positioning and built to sell.",
+    why: ["Everything a buyer sees, ", "designed as one story."],
+    intro: "Buyers judge you on your brand, website, product and content long before they talk to sales. Most companies hire a different shop for each, and the story breaks at every handoff. Gennie Studio designs all of it from one positioning and one design system.",
     signs: [
-      { t: "Product feels hard to use", d: "Users and buyers struggle to see the value." },
-      { t: "Collateral is inconsistent", d: "Every rep has their own deck." },
+      { t: "The brand looks smaller than the business", d: "Early-days identity on a company that has grown up." },
+      { t: "Traffic without enquiries", d: "Visitors arrive, look around and leave." },
+      { t: "Every asset tells a different story", d: "Site, deck, product and ads were made by different people at different times." },
       { t: "Video never gets made", d: "It stays on the wishlist because nobody owns it." },
     ],
   },
