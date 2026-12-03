@@ -52,6 +52,13 @@ const process = [
   ["Enable & improve", "Ongoing", "Train your team, hand over ownership, and tune the system with real results."],
 ];
 
+const scorecard = [
+  { pillar: "Demand", name: "Pipeline created", body: "Qualified opportunities from your ICP, attributed to the play that sourced them.", color: "coral", path: "M0,52 C30,50 45,44 70,40 S120,30 140,22 S180,10 200,6" },
+  { pillar: "Engagement", name: "Meetings with target accounts", body: "Booked conversations with the right buying committee, not just anyone who replies.", color: "violet", path: "M0,48 C25,46 40,50 60,40 S100,34 120,26 S170,20 200,10" },
+  { pillar: "Operations", name: "Speed to lead", body: "How fast a signal or inbound lead reaches the right owner, with clean CRM data behind it.", color: "lime", path: "M0,10 C30,14 50,22 80,30 S130,40 150,46 S185,50 200,52" },
+  { pillar: "Efficiency", name: "Cost per opportunity", body: "What each opportunity costs as automation and AI take over the repetitive work.", color: "sun", path: "M0,12 C35,16 55,20 80,28 S120,34 145,42 S180,48 200,50" },
+] as const;
+
 const fitFor = [
   "B2B companies with product-market fit and a real sales motion",
   "Founders or revenue leaders who want pipeline they can predict",
@@ -203,13 +210,15 @@ export default function Home() {
       {/* ───────────── AI IN THE BLOODSTREAM: animated system map ───────────── */}
       <section id="system" className="relative overflow-hidden bg-abyss py-24 text-white sm:py-32">
         <div className="grid-bg mask-fade pointer-events-none absolute inset-0 opacity-60" />
-        <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 px-5 sm:px-10 lg:grid-cols-12">
-          <div data-reveal className="lg:col-span-5">
+        <div className="relative mx-auto grid max-w-[1400px] items-end gap-12 px-5 sm:px-10 lg:grid-cols-12">
+          <div data-reveal className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/50">§ 03 — The system</p>
             <h2 className="mt-4 text-[clamp(2.6rem,5.4vw,5.4rem)] font-semibold leading-[0.92] tracking-[-0.05em]">
               AI isn&apos;t a tool we add. It&apos;s in the <span className="accent text-gradient pr-2">bloodstream.</span>
             </h2>
-            <p className="mt-6 max-w-md text-lg text-white/65">
+          </div>
+          <div data-reveal data-reveal-delay="100" className="lg:col-span-5">
+            <p className="text-lg text-white/65">
               Five growth pillars run on one Intelligence Layer: your data, your CRM and AI working underneath everything. It
               spots signals, researches accounts, enriches data, scores fit, personalises outreach and reports on what worked, so
               every system gets smarter each week.
@@ -225,7 +234,7 @@ export default function Home() {
               )}
             </ul>
           </div>
-          <div data-reveal data-reveal-delay="150" className="lg:col-span-7">
+          <div data-reveal data-reveal-delay="150" className="mt-4 lg:col-span-12">
             <SystemMap />
           </div>
         </div>
@@ -327,35 +336,63 @@ export default function Home() {
         ))}
       </section>
 
-      {/* ───────────── PROOF (real results to be supplied) ───────────── */}
-      <section className="bg-mist py-24 text-ink sm:py-36">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700 lg:col-span-2">§ 05 — Results</p>
-            <h2 data-reveal className="text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.05em] lg:col-span-10">
-              Measured in <span className="accent text-aqua-700">pipeline,</span> not activity.
-            </h2>
+      {/* ───────────── WHAT WE MEASURE (no invented results) ───────────── */}
+      <section className="relative overflow-hidden bg-light-aqua py-24 text-ink sm:py-36">
+        <div className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-violet/25 blur-3xl" />
+        <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10">
+          <div className="grid items-end gap-10 lg:grid-cols-12">
+            <div data-reveal className="lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 05 — What we measure</p>
+              <h2 className="mt-4 text-[clamp(2.6rem,6vw,6rem)] leading-[0.92]">
+                Measured in <span className="accent text-aqua-700">pipeline,</span> not activity.
+              </h2>
+            </div>
+            <p data-reveal data-reveal-delay="100" className="text-lg text-ink-soft lg:col-span-5">
+              Every system ships with one shared scorecard. These are the numbers we&apos;re accountable for from week one, traced back to
+              the signal and play that moved them.
+            </p>
           </div>
 
-          <div className="mt-16 grid border-t-2 border-ink sm:grid-cols-3">
-            {["Pipeline generated", "Meetings booked", "Time to live system"].map((label, i) => (
-              <div key={label} data-reveal data-reveal-delay={i * 120} className={`border-b-2 border-ink py-10 sm:px-6 ${i > 0 ? "sm:border-l-2" : ""}`}>
-                <p className="text-[clamp(3.4rem,7vw,6.5rem)] font-display leading-none tracking-[-0.03em]">
-                  <Placeholder label="Add real number">$—</Placeholder>
-                </p>
-                <p className="mt-4 font-mono text-xs uppercase tracking-wider text-ink-soft">{label}</p>
+          <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {scorecard.map((m, i) => (
+              <div
+                key={m.name}
+                data-reveal
+                data-reveal-delay={i * 100}
+                className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white/70 p-6 backdrop-blur transition duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_30px_60px_-30px_rgb(11_34_38/0.45)]"
+              >
+                <span className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">{m.pillar}</span>
+                  <span className={`h-2 w-2 animate-pulse rounded-full ${splash[m.color].dot}`} />
+                </span>
+                <p className="font-display mt-6 text-[1.9rem] leading-tight">{m.name}</p>
+                <p className="mt-2 text-sm text-ink-soft">{m.body}</p>
+                {/* decorative trend line, intentionally without values */}
+                <svg viewBox="0 0 200 60" className="mt-auto h-16 w-full" aria-hidden="true">
+                  <path d={m.path} fill="none" stroke={splash[m.color].hex} strokeWidth="2.5" strokeLinecap="round" pathLength={1} className="draw-line" />
+                  <path d={`${m.path} L200,60 L0,60 Z`} fill={splash[m.color].hex} opacity="0.12" />
+                </svg>
               </div>
             ))}
           </div>
 
-          <figure data-reveal className="mx-auto mt-20 max-w-4xl text-center">
-            <blockquote className="accent text-[clamp(1.8rem,3.4vw,3rem)] leading-tight">
-              <Placeholder label="Add real testimonial">&ldquo;A sentence from a real client about the system and its result.&rdquo;</Placeholder>
-            </blockquote>
-            <figcaption className="mt-6 font-mono text-xs uppercase tracking-widest text-ink-soft">
-              <Placeholder label="Add name">Name, Title, Company</Placeholder>
-            </figcaption>
-          </figure>
+          <div data-reveal className="mt-4 grid items-center gap-6 rounded-3xl bg-abyss p-8 text-white sm:p-10 lg:grid-cols-12">
+            <p className="font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-tight lg:col-span-8">
+              We&apos;re selecting our first <span className="accent text-gradient">founding partners.</span>
+              <span className="mt-2 block font-sans text-base text-white/60">
+                A small number of B2B teams get the full system build at founding terms, in return for a public case study once the numbers
+                are in.
+              </span>
+            </p>
+            <div className="lg:col-span-4 lg:justify-self-end">
+              <Link
+                href={site.bookingHref}
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-semibold text-abyss transition hover:bg-glow"
+              >
+                Apply to be a founding partner <Arrow />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -1,22 +1,56 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { splash } from "@/lib/colors";
 import { architecture, intelligenceLayer } from "@/lib/site";
 import { Arrow, Placeholder } from "./ui";
 
 /**
  * The Growth Architecture: five pillars, each opening to show its services,
- * the tools it runs on and its results, with the Intelligence Layer underneath all five.
- * Hover (desktop) or tap (touch) a pillar to look inside. One pillar is always open.
+ * its result, with the Intelligence Layer underneath all five.
+ * Scrolling opens the pillars one by one; hovering (desktop) or tapping (touch) a pillar
+ * takes over while the pointer is on the list. One pillar is always open.
  */
+const SCROLL_STEP = 300; // px of scroll per pillar
+
 export function GrowthArchitecture() {
   const [open, setOpen] = useState(0);
+  const listRef = useRef<HTMLUListElement>(null);
+  const hovering = useRef(false);
+
+  // Scroll-driven opening. Measured from the list's own top, which doesn't move when
+  // rows expand or collapse, so there is no layout feedback loop.
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const el = listRef.current;
+      if (!el || hovering.current) return;
+      const top = el.getBoundingClientRect().top;
+      const progress = (window.innerHeight * 0.55 - top) / SCROLL_STEP;
+      const i = Math.max(0, Math.min(architecture.length - 1, Math.floor(progress)));
+      setOpen(i);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
     <div className="mt-16">
-      <ul className="border-b border-ink/20">
+      <ul
+        ref={listRef}
+        className="border-b border-ink/20"
+        onMouseEnter={() => (hovering.current = true)}
+        onMouseLeave={() => (hovering.current = false)}
+      >
         {architecture.map((sys, i) => {
           const c = splash[sys.color];
           const isOpen = open === i;
@@ -68,15 +102,6 @@ export function GrowthArchitecture() {
                         <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${c.dot}`} />
                         AI inside: {sys.aiInside}
                       </p>
-
-                      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">Tools we implement</p>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {sys.tools.map((t) => (
-                          <span key={t} className="rounded-md border border-ink/15 bg-white px-2 py-1 text-xs font-medium">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
 
                       <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">Result</p>
                       <p className="mt-2 text-sm">

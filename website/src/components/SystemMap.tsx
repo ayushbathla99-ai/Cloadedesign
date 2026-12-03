@@ -1,114 +1,289 @@
+"use client";
+
+import { useState } from "react";
 import { splash } from "@/lib/colors";
 import { architecture, intelligenceLayer } from "@/lib/site";
 
-// Animated map of the Growth Architecture, mirroring the services design: five numbered
-// pillars around "Growth Architects / End-to-end growth", the Intelligence Layer underneath.
-// Pure SVG + SMIL so it animates without JavaScript.
+// The Growth Architecture as a live system: five pillar cards wired into the
+// "Growth Architects / End-to-end growth" core, with the Intelligence Layer as a
+// platform underneath feeding data up into everything. Hover a pillar to trace it.
+// Desktop uses one coordinate space (1200 × 820) shared by the SVG and the HTML cards.
 
-const positions = [
-  { x: 140, y: 120 },
-  { x: 500, y: 40 },
-  { x: 860, y: 120 },
-  { x: 800, y: 470 },
-  { x: 200, y: 470 },
-];
-const nodes = architecture.map((sys, i) => ({ n: sys.n, label: sys.name, sub: sys.tagline.toLowerCase(), color: sys.color, ...positions[i] }));
+const W = 1200;
+const H = 820;
+const HUB = { x: 600, y: 400 };
+const HUB_R = 150;
 
-const HUB = { x: 500, y: 280 };
+const pos = [
+  { x: 170, y: 230, side: "left" },
+  { x: 600, y: 105, side: "top" },
+  { x: 1030, y: 230, side: "right" },
+  { x: 1030, y: 565, side: "right" },
+  { x: 170, y: 565, side: "left" },
+] as const;
+
+const PLATFORM = { left: 96, right: 1104, y: 742 };
+const stepX = (i: number) => PLATFORM.left + ((i + 0.5) * (PLATFORM.right - PLATFORM.left)) / intelligenceLayer.steps.length;
+
+function connector(i: number) {
+  const p = pos[i];
+  const start = p.side === "top" ? { x: p.x, y: p.y + 92 } : { x: p.x + (p.side === "left" ? 142 : -142), y: p.y };
+  const dx = start.x - HUB.x;
+  const dy = start.y - HUB.y;
+  const len = Math.hypot(dx, dy);
+  const end = { x: HUB.x + (dx / len) * (HUB_R + 6), y: HUB.y + (dy / len) * (HUB_R + 6) };
+  if (p.side === "top") return `M${start.x},${start.y} L${end.x},${end.y}`;
+  const mx = (start.x + end.x) / 2;
+  return `M${start.x},${start.y} C${mx},${start.y} ${mx},${end.y} ${end.x},${end.y}`;
+}
+
+const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+const shortName = (name: string) => name.replace("Account-Based Marketing: ", "ABM: ").replace(" Optimization Design", " Optimization");
 
 export function SystemMap() {
+  const [active, setActive] = useState<number | null>(null);
+
   return (
     <div className="relative">
-      <svg viewBox="0 -40 1000 660" className="h-auto w-full" role="img" aria-label="Diagram: five growth pillars connected around end-to-end growth, on top of the Intelligence Layer">
-        <defs>
-          <radialGradient id="hubGlow">
-            <stop offset="0%" stopColor="#5EF2E3" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#5EF2E3" stopOpacity="0" />
-          </radialGradient>
-        </defs>
+      {/* ── Desktop: wired system ── */}
+      <div className="relative hidden lg:block" style={{ aspectRatio: `${W} / ${H}` }}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
+          <defs>
+            <radialGradient id="sm-core" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stopColor="#0E3A40" />
+              <stop offset="70%" stopColor="#061F23" />
+              <stop offset="100%" stopColor="#04161A" />
+            </radialGradient>
+            <radialGradient id="sm-halo">
+              <stop offset="0%" stopColor="#5EF2E3" stopOpacity="0.35" />
+              <stop offset="60%" stopColor="#8B7CFF" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#5EF2E3" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="sm-ring" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#5EF2E3" />
+              <stop offset="35%" stopColor="#8B7CFF" />
+              <stop offset="65%" stopColor="#FF6F61" />
+              <stop offset="100%" stopColor="#FFC857" />
+            </linearGradient>
+            <linearGradient id="sm-rise" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stopColor="#5EF2E3" stopOpacity="0.05" />
+              <stop offset="100%" stopColor="#5EF2E3" stopOpacity="0.55" />
+            </linearGradient>
+            <path id="sm-textring" d={`M${HUB.x},${HUB.y} m-188,0 a188,188 0 1,1 376,0 a188,188 0 1,1 -376,0`} />
+            {architecture.map((sys, i) => (
+              <linearGradient key={sys.slug} id={`sm-g${i}`} gradientUnits="userSpaceOnUse" x1={pos[i].x} y1={pos[i].y} x2={HUB.x} y2={HUB.y}>
+                <stop offset="0%" stopColor={splash[sys.color].hex} />
+                <stop offset="100%" stopColor="#5EF2E3" />
+              </linearGradient>
+            ))}
+          </defs>
 
-        {/* rotating orbit rings */}
-        <g style={{ transformOrigin: `${HUB.x}px ${HUB.y}px` }} className="animate-spin-slow">
-          <circle cx={HUB.x} cy={HUB.y} r="170" fill="none" stroke="#5EF2E3" strokeOpacity="0.18" strokeDasharray="2 10" />
-        </g>
-        <g style={{ transformOrigin: `${HUB.x}px ${HUB.y}px` }} className="animate-spin-slower">
-          <circle cx={HUB.x} cy={HUB.y} r="230" fill="none" stroke="#8B7CFF" strokeOpacity="0.16" strokeDasharray="1 14" />
-        </g>
+          {/* halo + ripples */}
+          <circle cx={HUB.x} cy={HUB.y} r="290" fill="url(#sm-halo)" />
+          {[0, 1.6, 3.2].map((d) => (
+            <circle key={d} cx={HUB.x} cy={HUB.y} r={HUB_R} fill="none" stroke="#5EF2E3" strokeWidth="1">
+              <animate attributeName="r" values={`${HUB_R};${HUB_R + 110}`} dur="4.8s" begin={`${d}s`} repeatCount="indefinite" />
+              <animate attributeName="stroke-opacity" values="0.45;0" dur="4.8s" begin={`${d}s`} repeatCount="indefinite" />
+            </circle>
+          ))}
 
-        {nodes.map((n, i) => {
-          const id = `p${i}`;
-          const d = `M${n.x},${n.y} C${(n.x + HUB.x) / 2},${n.y} ${(n.x + HUB.x) / 2},${HUB.y} ${HUB.x},${HUB.y}`;
-          const hex = splash[n.color].hex;
-          return (
-            <g key={n.label}>
-              <path id={id} d={d} fill="none" stroke={hex} strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="4 8" className="animate-flow" />
-              {/* traveling signals: inbound to the hub and back out */}
-              {[0, 1.3].map((delay) => (
-                <circle key={delay} r="4.5" fill={hex}>
-                  <animateMotion dur="2.6s" begin={`${delay + i * 0.35}s`} repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+          {/* intelligence beams rising from the platform into the core */}
+          {intelligenceLayer.steps.map((s, i) => {
+            const x = stepX(i);
+            const id = `sm-up${i}`;
+            const d = `M${x},${PLATFORM.y - 30} C${x},${PLATFORM.y - 130} ${HUB.x + (x - HUB.x) * 0.25},${HUB.y + HUB_R + 60} ${HUB.x + (x - HUB.x) * 0.18},${HUB.y + HUB_R - 4}`;
+            return (
+              <g key={s.name}>
+                <path id={id} d={d} fill="none" stroke="url(#sm-rise)" strokeWidth="1.2" />
+                <circle r="2.6" fill="#5EF2E3">
+                  <animateMotion dur="2.8s" begin={`${i * 0.45}s`} repeatCount="indefinite">
                     <mpath href={`#${id}`} />
                   </animateMotion>
-                  <animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin={`${delay + i * 0.35}s`} repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0;1;1;0" dur="2.8s" begin={`${i * 0.45}s`} repeatCount="indefinite" />
                 </circle>
-              ))}
-              <circle r="3" fill="#fff" opacity="0.8">
-                <animateMotion dur="3.4s" begin={`${i * 0.5}s`} repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
-                  <mpath href={`#${id}`} />
-                </animateMotion>
-              </circle>
-
-              {/* node */}
-              <g>
-                <circle cx={n.x} cy={n.y} r="34" fill={hex} opacity="0.12">
-                  <animate attributeName="r" values="30;40;30" dur="3s" begin={`${i * 0.4}s`} repeatCount="indefinite" />
-                </circle>
-                <circle cx={n.x} cy={n.y} r="15" fill={hex} />
-                <text x={n.x} y={n.y + 4.5} textAnchor="middle" fill="#04161A" fontSize="12" fontWeight="700">
-                  {n.n}
-                </text>
-                <text x={n.x} y={n.y < HUB.y ? n.y - 46 : n.y + 58} textAnchor="middle" fill="#fff" fontSize="22" fontFamily="var(--font-display), serif">
-                  {n.label}
-                </text>
-                <text
-                  x={n.x}
-                  y={n.y < HUB.y ? n.y - 26 : n.y + 78}
-                  textAnchor="middle"
-                  fill="#fff"
-                  fillOpacity="0.5"
-                  fontSize="13"
-                  fontFamily="var(--font-mono), monospace"
-                >
-                  {n.sub}
-                </text>
               </g>
-            </g>
+            );
+          })}
+
+          {/* pillar connectors */}
+          {architecture.map((sys, i) => {
+            const id = `sm-c${i}`;
+            const hex = splash[sys.color].hex;
+            const dim = active !== null && active !== i;
+            const on = active === i;
+            return (
+              <g key={sys.slug} style={{ opacity: dim ? 0.18 : 1, transition: "opacity 400ms" }}>
+                <path
+                  d={connector(i)}
+                  fill="none"
+                  stroke={`url(#sm-g${i})`}
+                  strokeOpacity={on ? 0.5 : 0.18}
+                  strokeWidth={on ? 10 : 6}
+                  strokeLinecap="round"
+                  style={{ transition: "all 400ms" }}
+                />
+                <path id={id} d={connector(i)} fill="none" stroke={`url(#sm-g${i})`} strokeWidth="1.6" strokeDasharray="3 7" className="animate-flow" />
+                {[0, 0.9, 1.8].map((d) => (
+                  <circle key={d} r={on ? 5 : 3.6} fill={hex}>
+                    <animateMotion dur="2.7s" begin={`${d + i * 0.3}s`} repeatCount="indefinite">
+                      <mpath href={`#${id}`} />
+                    </animateMotion>
+                    <animate attributeName="opacity" values="0;1;1;0" dur="2.7s" begin={`${d + i * 0.3}s`} repeatCount="indefinite" />
+                  </circle>
+                ))}
+                <circle r="2.4" fill="#fff">
+                  <animateMotion dur="3.6s" begin={`${i * 0.5}s`} repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
+                    <mpath href={`#${id}`} />
+                  </animateMotion>
+                </circle>
+              </g>
+            );
+          })}
+
+          {/* core */}
+          <g style={{ transformOrigin: `${HUB.x}px ${HUB.y}px` }} className="animate-spin-slow">
+            <text fill="#5EF2E3" fillOpacity="0.55" fontSize="12.5" letterSpacing="5.2" fontFamily="var(--font-mono), monospace">
+              <textPath href="#sm-textring">
+                STRATEGY · EXECUTION · INTELLIGENCE · STRATEGY · EXECUTION · INTELLIGENCE · STRATEGY · EXECUTION · INTELLIGENCE ·
+              </textPath>
+            </text>
+          </g>
+          <g style={{ transformOrigin: `${HUB.x}px ${HUB.y}px` }} className="animate-spin-slower">
+            <circle cx={HUB.x} cy={HUB.y} r={HUB_R + 18} fill="none" stroke="#fff" strokeOpacity="0.22" strokeDasharray="1 7" />
+          </g>
+          <circle cx={HUB.x} cy={HUB.y} r={HUB_R} fill="url(#sm-core)" stroke="url(#sm-ring)" strokeWidth="2" />
+          <g style={{ transformOrigin: `${HUB.x}px ${HUB.y}px` }} className="animate-spin-slow">
+            <circle cx={HUB.x} cy={HUB.y} r={HUB_R - 16} fill="none" stroke="url(#sm-ring)" strokeOpacity="0.6" strokeWidth="1" strokeDasharray="60 22 6 22" />
+          </g>
+          {architecture.map((sys, i) => {
+            const a = (-90 + i * 72) * (Math.PI / 180);
+            return (
+              <circle key={sys.slug} cx={HUB.x + Math.cos(a) * (HUB_R - 36)} cy={HUB.y + Math.sin(a) * (HUB_R - 36)} r={active === i ? 6 : 4} fill={splash[sys.color].hex}>
+                <animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" begin={`${i * 0.48}s`} repeatCount="indefinite" />
+              </circle>
+            );
+          })}
+          <text x={HUB.x} y={HUB.y - 22} textAnchor="middle" fill="#5EF2E3" fontSize="11.5" letterSpacing="3" fontFamily="var(--font-mono), monospace">
+            GROWTH ARCHITECTS
+          </text>
+          <text x={HUB.x} y={HUB.y + 14} textAnchor="middle" fill="#fff" fontSize="30" fontStyle="italic" fontFamily="var(--font-display), serif">
+            End-to-end
+          </text>
+          <text x={HUB.x} y={HUB.y + 46} textAnchor="middle" fill="#fff" fontSize="30" fontStyle="italic" fontFamily="var(--font-display), serif">
+            growth
+          </text>
+        </svg>
+
+        {/* pillar cards */}
+        {architecture.map((sys, i) => {
+          const c = splash[sys.color];
+          const on = active === i;
+          const dim = active !== null && !on;
+          return (
+            <a
+              key={sys.slug}
+              href="#services"
+              onMouseEnter={() => setActive(i)}
+              onMouseLeave={() => setActive(null)}
+              onFocus={() => setActive(i)}
+              onBlur={() => setActive(null)}
+              className="absolute w-[23.5%] rounded-2xl border border-white/10 bg-abyss-2/85 p-4 backdrop-blur-md transition-all duration-500"
+              style={{
+                left: pct(pos[i].x, W),
+                top: pct(pos[i].y, H),
+                transform: `translate(-50%, ${on ? "-54%" : "-50%"})`,
+                opacity: dim ? 0.45 : 1,
+                borderColor: on ? c.hex : undefined,
+                boxShadow: on ? `0 0 0 1px ${c.hex}55, 0 24px 60px -20px ${c.hex}aa` : undefined,
+              }}
+            >
+              <span className="absolute inset-x-4 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${c.hex}, transparent)` }} />
+              <span className="flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-abyss" style={{ background: c.hex }}>
+                    {sys.n}
+                  </span>
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/50">{sys.tagline}</span>
+                </span>
+                <span className="flex items-center gap-1.5 font-mono text-[10px] text-white/40">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: c.hex }} />
+                  live
+                </span>
+              </span>
+              <span className="font-display mt-2 block text-[1.45rem] leading-tight text-white">{sys.name}</span>
+              <span className="mt-2.5 flex flex-wrap gap-1">
+                {sys.services.map((svc) => (
+                  <span key={svc.slug} className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[11px] leading-snug text-white/70">
+                    {shortName(svc.name)}
+                  </span>
+                ))}
+              </span>
+            </a>
           );
         })}
 
-        {/* hub */}
-        <circle cx={HUB.x} cy={HUB.y} r="150" fill="url(#hubGlow)">
-          <animate attributeName="r" values="130;160;130" dur="4s" repeatCount="indefinite" />
-        </circle>
-        <circle cx={HUB.x} cy={HUB.y} r="92" fill="#061F23" stroke="#5EF2E3" strokeWidth="2" />
-        <text x={HUB.x} y={HUB.y - 6} textAnchor="middle" fill="#5EF2E3" fontSize="11.5" fontFamily="var(--font-mono), monospace" letterSpacing="1.2">
-          GROWTH ARCHITECTS
-        </text>
-        <text x={HUB.x} y={HUB.y + 20} textAnchor="middle" fill="#fff" fontSize="21" fontFamily="var(--font-display), serif" fontStyle="italic">
-          End-to-end growth
-        </text>
-      </svg>
-      <div className="mt-4 rounded-2xl border border-glow/25 bg-abyss-2/80 p-4 sm:p-5">
-        <p className="text-center font-mono text-[11px] uppercase tracking-[0.2em] text-glow">
-          {intelligenceLayer.name} · {intelligenceLayer.tagline}
-        </p>
-        <ol className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-sm text-white/80">
-          {intelligenceLayer.steps.map((step, i) => (
-            <li key={step.name} className="flex items-center gap-2">
-              {i > 0 && <span aria-hidden="true" className="text-glow/60">→</span>}
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">{step.name}</span>
-            </li>
-          ))}
-        </ol>
+        {/* intelligence platform */}
+        <div
+          className="absolute -translate-y-1/2 rounded-2xl border border-glow/30 bg-abyss-2/85 px-5 pb-3 pt-4 shadow-[0_0_60px_-20px_rgb(94_242_227/0.6)] backdrop-blur-md"
+          style={{ left: pct(PLATFORM.left, W), right: pct(W - PLATFORM.right, W), top: pct(PLATFORM.y, H) }}
+        >
+          <p className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-glow/30 bg-abyss px-3 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-glow">
+            {intelligenceLayer.name} · {intelligenceLayer.tagline}
+          </p>
+          <ol className="grid grid-cols-5">
+            {intelligenceLayer.steps.map((s, i) => (
+              <li key={s.name} className="flex flex-col items-center px-2 text-center">
+                <span className="flex items-center gap-2 text-sm font-semibold text-white">
+                  <span className="h-1.5 w-1.5 rounded-full bg-glow" style={{ animation: `pulse-glow 2.8s ease-in-out ${i * 0.45}s infinite` }} />
+                  {s.name}
+                </span>
+                <span className="mt-0.5 text-[11px] text-white/45">{s.short}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      {/* ── Mobile / tablet: stacked ── */}
+      <div className="lg:hidden">
+        <div className="relative mx-auto flex aspect-square w-56 items-center justify-center">
+          <span className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-glow/40" />
+          <span className="absolute inset-4 rounded-full bg-[radial-gradient(circle,#0E3A40,#04161A)] ring-2 ring-glow/50" />
+          <span className="relative text-center">
+            <span className="block font-mono text-[10px] tracking-[0.2em] text-glow">GROWTH ARCHITECTS</span>
+            <span className="font-display mt-1 block text-2xl italic">End-to-end growth</span>
+          </span>
+        </div>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          {architecture.map((sys) => {
+            const c = splash[sys.color];
+            return (
+              <div key={sys.slug} className="relative rounded-2xl border border-white/10 bg-abyss-2/85 p-4">
+                <span className="absolute inset-x-4 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${c.hex}, transparent)` }} />
+                <span className="flex items-center gap-2">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-abyss" style={{ background: c.hex }}>
+                    {sys.n}
+                  </span>
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/50">{sys.tagline}</span>
+                </span>
+                <span className="font-display mt-2 block text-xl">{sys.name}</span>
+                <span className="mt-2 flex flex-wrap gap-1">
+                  {sys.services.map((svc) => (
+                    <span key={svc.slug} className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[11px] text-white/70">
+                      {shortName(svc.name)}
+                    </span>
+                  ))}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-3 rounded-2xl border border-glow/30 bg-abyss-2/85 p-4">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-glow">
+            {intelligenceLayer.name} · {intelligenceLayer.tagline}
+          </p>
+          <p className="mt-2 text-sm text-white/75">{intelligenceLayer.steps.map((s) => s.name).join(" → ")}</p>
+        </div>
       </div>
     </div>
   );

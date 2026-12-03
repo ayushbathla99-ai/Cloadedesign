@@ -187,3 +187,7 @@ h3 {
 }
 @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 @keyframes spin-angle { to { --angle: 360deg; } }
+
+/* Scorecard trend lines draw in when their card is revealed */
+.draw-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1) 0.3s; }
+.revealed .draw-line, html:not(.reveal-ready) .draw-line { stroke-dashoffset: 0; }

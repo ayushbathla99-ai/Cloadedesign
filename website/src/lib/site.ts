@@ -55,7 +55,7 @@ export const architecture: GrowthSystem[] = [
     services: [
       { slug: "founder-led-growth", name: "Founder-Led Growth", short: "Turn the founder's voice and instinct into a repeatable pipeline engine." },
       { slug: "revenue-diagnostic", name: "Revenue Diagnostic", short: "Find where revenue actually leaks: market, funnel, data, stack and team." },
-      { slug: "go-to-market-strategy", name: "Go-To-Market Strategy", short: "ICP, positioning, pricing and channel plan built for how your buyers buy." },
+      { slug: "gtm-engineering", name: "GTM Engineering", short: "ICP, positioning and the signal, data and workflow engine that turns your GTM plan into a running system." },
     ],
   },
   {
