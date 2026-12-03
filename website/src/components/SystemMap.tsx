@@ -143,9 +143,9 @@ export function SystemMap() {
 
           {/* core */}
           <g style={{ transformOrigin: `${HUB.x}px ${HUB.y}px` }} className="animate-spin-slow">
-            <text fill="#0E5E66" fillOpacity="0.6" fontSize="12.5" letterSpacing="5.2" fontFamily="var(--font-mono), monospace">
+            <text fill="#0E5E66" fillOpacity="0.6" fontSize="15" letterSpacing="1.2" fontStyle="italic" fontFamily="var(--font-display), serif">
               <textPath href="#sm-textring">
-                STRATEGY · EXECUTION · INTELLIGENCE · STRATEGY · EXECUTION · INTELLIGENCE · STRATEGY · EXECUTION · INTELLIGENCE ·
+                Strategy · Execution · Intelligence · Strategy · Execution · Intelligence · Strategy · Execution · Intelligence · Strategy ·
               </textPath>
             </text>
           </g>
@@ -164,8 +164,8 @@ export function SystemMap() {
               </circle>
             );
           })}
-          <text x={HUB.x} y={HUB.y - 22} textAnchor="middle" fill="#85CED1" fontSize="11.5" letterSpacing="3" fontFamily="var(--font-mono), monospace">
-            GROWTH ARCHITECTS
+          <text x={HUB.x} y={HUB.y - 22} textAnchor="middle" fill="#85CED1" fontSize="15" letterSpacing="0.3" fontStyle="italic" fontFamily="var(--font-display), serif">
+            Growth Architects
           </text>
           <text x={HUB.x} y={HUB.y + 14} textAnchor="middle" fill="#fff" fontSize="30" fontStyle="italic" fontFamily="var(--font-display), serif">
             End-to-end
@@ -251,7 +251,7 @@ export function SystemMap() {
           <span className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-aqua-700/40" />
           <span className="absolute inset-4 rounded-full bg-[radial-gradient(circle,#12707A,#0B3F47)] ring-2 ring-aqua" />
           <span className="relative text-center">
-            <span className="block font-mono text-[10px] tracking-[0.2em] text-glow">GROWTH ARCHITECTS</span>
+            <span className="block font-display text-sm italic text-glow">Growth Architects</span>
             <span className="font-display mt-1 block text-2xl italic text-white">End-to-end growth</span>
           </span>
         </div>

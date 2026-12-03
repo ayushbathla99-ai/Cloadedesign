@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Newsreader, Plus_Jakarta_Sans, Schibsted_Grotesk } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans, Schibsted_Grotesk } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { RevealObserver } from "@/components/Reveal";
@@ -13,8 +13,7 @@ const display = Newsreader({
   style: ["normal", "italic"],
   axes: ["opsz"],
 });
-const logoFont = Plus_Jakarta_Sans({ variable: "--font-logo", subsets: ["latin"], weight: ["600"] });
-const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"] });
+const logoFont = Plus_Jakarta_Sans({ variable: "--font-logo", subsets: ["latin"], weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: {
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable} ${mono.variable} ${logoFont.variable} antialiased`}>
+    <html lang="en" className={`${body.variable} ${display.variable} ${logoFont.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <Nav />
         <main className="flex-1">{children}</main>

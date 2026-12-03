@@ -100,7 +100,7 @@ export function SystemFlow() {
                           : "border-white/10 bg-abyss-2/40 opacity-35"
                     }`}
                   >
-                    <p className={`font-mono text-[11px] ${sc.textOnDark}`}>LAYER {s.n}</p>
+                    <p className={`font-display italic text-sm ${sc.textOnDark}`}>Layer {s.n}</p>
                     <p className="mt-1 text-lg font-semibold text-white">{s.name}</p>
                     <p className="mt-1 text-sm text-white/60">{s.what}</p>
                     <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1 font-mono text-[10px] text-white/60">
@@ -179,7 +179,7 @@ export function SystemFlow() {
           {systemLayers.map((s) => (
             <li key={s.n} data-reveal className="relative pb-7">
               <span className={`absolute -left-[31px] top-1.5 h-3 w-3 rounded-full ${splash[s.color].dot}`} />
-              <p className={`font-mono text-[11px] ${splash[s.color].textOnDark}`}>LAYER {s.n}</p>
+              <p className={`font-display italic text-sm ${splash[s.color].textOnDark}`}>Layer {s.n}</p>
               <p className="font-semibold text-white">{s.name}</p>
               <p className="mt-1 text-sm text-white/60">{s.what}</p>
               <p className="mt-1 font-mono text-xs text-white/45">{s.log}</p>

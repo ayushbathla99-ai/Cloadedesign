@@ -17,8 +17,8 @@ export function Wrap({ children, className = "" }: { children: ReactNode; classN
 
 export function Label({ children, color = "aqua" }: { children: ReactNode; color?: SplashColor }) {
   return (
-    <p className={`inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] ${splash[color].text}`}>
-      <span className={`h-1.5 w-1.5 rounded-full ${splash[color].dot}`} />
+    <p className={`inline-flex items-center gap-3 font-display text-lg italic leading-snug ${splash[color].text}`}>
+      <span className="h-px w-8 bg-current" />
       {children}
     </p>
   );
@@ -36,7 +36,7 @@ export function H2({ title, className = "" }: { title: [string, string, string?]
 
 export function Crumbs({ items }: { items: { href?: string; label: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-8 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">
+    <nav aria-label="Breadcrumb" className="mb-8 text-sm text-ink-soft">
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((it, i) => (
           <li key={it.label} className="flex items-center gap-2">
@@ -65,6 +65,7 @@ export function PageHero({
   secondary,
   chips,
   children,
+  aside,
 }: {
   crumbs?: { href?: string; label: string }[];
   kicker: string;
@@ -75,7 +76,70 @@ export function PageHero({
   secondary?: { href: string; label: string };
   chips?: Item[];
   children?: ReactNode;
+  aside?: ReactNode;
 }) {
+  const titleEl = (
+    <h1
+      className={`rise mt-6 font-semibold leading-[0.95] tracking-[-0.045em] ${
+        aside ? "text-[clamp(2.6rem,5vw,5rem)]" : "max-w-6xl text-[clamp(2.8rem,6.6vw,6.4rem)]"
+      }`}
+    >
+      {title[0]}
+      <span className="accent text-gradient pr-3">{title[1]}</span>
+      {title[2]}
+    </h1>
+  );
+  const ctas = (
+    <div className="flex flex-wrap gap-3">
+      <Link href={primary.href} className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-sm font-semibold text-white transition hover:bg-aqua-700">
+        {primary.label} <Arrow />
+      </Link>
+      {secondary && (
+        <a
+          href={secondary.href}
+          className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-white/60 px-7 py-4 text-sm font-semibold backdrop-blur transition hover:border-aqua-700 hover:text-aqua-700"
+        >
+          {secondary.label}
+        </a>
+      )}
+    </div>
+  );
+  const chipRow = chips && (
+    <dl className="fade-in mt-16 grid gap-8 border-t border-ink/15 pt-8 sm:grid-cols-3 sm:gap-0">
+      {chips.map((c, i) => (
+        <div key={c.t} className={`sm:px-8 ${i === 0 ? "sm:pl-0" : "sm:border-l sm:border-ink/15"}`}>
+          <dt className="font-display text-xl italic">{c.t}</dt>
+          <dd className="mt-1.5 text-sm leading-relaxed text-ink-soft">{c.d}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  if (aside)
+    return (
+      <section className="relative overflow-hidden bg-mist pb-16 pt-32 text-ink sm:pb-20 sm:pt-40">
+        <div className="aurora" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="grid-bg-light mask-fade pointer-events-none absolute inset-0 opacity-70" />
+        <Wrap className="relative">
+          {crumbs && <Crumbs items={crumbs} />}
+          <div className="grid items-center gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Label color={color}>{kicker}</Label>
+              {titleEl}
+              <p className="fade-in mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft">{lede}</p>
+              <div className="fade-in mt-9">{ctas}</div>
+            </div>
+            <div className="fade-in lg:col-span-5">{aside}</div>
+          </div>
+          {chipRow}
+          {children}
+        </Wrap>
+      </section>
+    );
   return (
     <section className="relative overflow-hidden bg-mist pb-16 pt-32 text-ink sm:pb-24 sm:pt-40">
       <div className="aurora" aria-hidden="true">
@@ -88,42 +152,12 @@ export function PageHero({
       <Wrap className="relative">
         {crumbs && <Crumbs items={crumbs} />}
         <Label color={color}>{kicker}</Label>
-        <h1 className="rise mt-6 max-w-6xl text-[clamp(2.8rem,6.6vw,6.4rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
-          <span>
-            {title[0]}
-            <span className="accent text-gradient pr-3">{title[1]}</span>
-            {title[2]}
-          </span>
-        </h1>
+        {titleEl}
         <div className="fade-in mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
           <p className="max-w-2xl text-lg leading-relaxed text-ink-soft lg:col-span-7">{lede}</p>
-          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <Link
-              href={primary.href}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-sm font-semibold text-white transition hover:bg-aqua-700"
-            >
-              {primary.label} <Arrow />
-            </Link>
-            {secondary && (
-              <a
-                href={secondary.href}
-                className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-white/60 px-7 py-4 text-sm font-semibold backdrop-blur transition hover:border-aqua-700 hover:text-aqua-700"
-              >
-                {secondary.label}
-              </a>
-            )}
-          </div>
+          <div className="lg:col-span-5 lg:flex lg:justify-end">{ctas}</div>
         </div>
-        {chips && (
-          <div className="fade-in mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-            {chips.map((c) => (
-              <div key={c.t} className="bg-white/80 p-6 backdrop-blur">
-                <p className={`text-sm font-semibold ${splash[color].text}`}>{c.t}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{c.d}</p>
-              </div>
-            ))}
-          </div>
-        )}
+        {chipRow}
         {children}
       </Wrap>
     </section>
@@ -160,23 +194,21 @@ export function ProblemList({
   color?: SplashColor;
 }) {
   return (
-    <section className="bg-white py-24 text-ink sm:py-32">
-      <Wrap>
-        <div data-reveal className="mx-auto max-w-4xl text-center">
+    <section className="bg-mist py-24 text-ink sm:py-32">
+      <Wrap className="grid gap-14 lg:grid-cols-12">
+        <div data-reveal className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <Label color={color}>{label}</Label>
-          <H2 title={title} className="mt-5" />
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{intro}</p>
+          <H2 title={title} className="mt-5 !text-4xl sm:!text-5xl" />
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">{intro}</p>
         </div>
-        <ol className="mx-auto mt-16 max-w-5xl divide-y divide-line overflow-hidden rounded-3xl border border-line bg-mist">
+        <ol className="lg:col-span-7">
           {items.map((p, i) => (
-            <li key={p.t} data-reveal data-reveal-delay={String(i * 60)} className="grid gap-4 p-7 sm:grid-cols-[0.9fr_1.6fr] sm:gap-10 sm:p-9">
+            <li key={p.t} data-reveal data-reveal-delay={String(i * 60)} className="grid grid-cols-[4.5rem_1fr] gap-5 border-t border-ink/15 py-9 sm:grid-cols-[6rem_1fr]">
+              <span className={`num-outline text-6xl leading-none sm:text-7xl ${splash[color].text}`}>{i + 1}</span>
               <div>
-                <p className={`font-mono text-xs ${splash[color].text}`}>{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 text-xl font-semibold tracking-tight">{p.t}</h3>
-              </div>
-              <div>
-                <p className="leading-relaxed text-ink-soft">{p.d}</p>
-                <span className={`mt-3 inline-block rounded-full px-3 py-1 text-xs font-semibold ${splash[color].bgSoft} ${splash[color].text}`}>{p.tag}</span>
+                <p className={`text-sm font-semibold ${splash[color].text}`}>{p.tag}</p>
+                <h3 className="mt-1 text-2xl leading-tight sm:text-3xl">{p.t}</h3>
+                <p className="mt-3 max-w-xl leading-relaxed text-ink-soft">{p.d}</p>
               </div>
             </li>
           ))}
@@ -208,22 +240,20 @@ export function ScopeGrid({
             <H2 title={title} className="mt-5 !text-4xl sm:!text-5xl" />
             <p className="mt-6 leading-relaxed text-ink-soft">{intro}</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+          <ol className="lg:col-span-8">
             {items.map((it, i) => (
-              <article
+              <li
                 key={it.t}
                 data-reveal
-                data-reveal-delay={String((i % 2) * 80)}
-                className={`group rounded-3xl border border-line bg-white p-7 transition hover:-translate-y-1 sm:[&:last-child:nth-child(odd)]:col-span-2 ${splash[color].ring}`}
+                data-reveal-delay={String((i % 3) * 60)}
+                className="group grid gap-3 border-t border-ink/15 py-8 transition sm:grid-cols-[3.5rem_1fr_1.3fr] sm:gap-8 last:border-b"
               >
-                <span className={`flex h-10 w-10 items-center justify-center rounded-xl font-mono text-xs font-semibold text-ink ${splash[color].bg}`}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-6 text-xl font-semibold tracking-tight">{it.t}</h3>
-                <p className="mt-2 leading-relaxed text-ink-soft">{it.d}</p>
-              </article>
+                <span className={`font-display text-2xl italic ${splash[color].text}`}>{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-2xl leading-tight transition group-hover:translate-x-1">{it.t}</h3>
+                <p className="leading-relaxed text-ink-soft">{it.d}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </Wrap>
     </section>
@@ -248,7 +278,10 @@ export function ProcessSteps({
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" />
       <Wrap className="relative">
         <div data-reveal className="max-w-3xl">
-          <p className={`font-mono text-xs uppercase tracking-[0.25em] ${splash[color].textOnDark}`}>{label}</p>
+          <p className={`flex items-center gap-3 font-display text-lg italic ${splash[color].textOnDark}`}>
+            <span className="h-px w-8 bg-current" />
+            {label}
+          </p>
           <h2 className="mt-5 text-4xl font-semibold leading-[0.98] tracking-[-0.04em] sm:text-5xl">
             {title[0]}
             <span className="accent text-gradient-dark pr-2">{title[1]}</span>
@@ -257,7 +290,7 @@ export function ProcessSteps({
         </div>
         <ol className={`mt-16 grid gap-4 sm:grid-cols-2 ${steps.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
           {steps.map((s, i) => (
-            <li key={s.t} data-reveal data-reveal-delay={String(i * 80)} className="relative rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur">
+            <li key={s.t} data-reveal data-reveal-delay={String(i * 80)} className="relative border-t border-white/15 pt-6 lg:pr-6">
               <div className="flex items-center gap-3">
                 <span className={`flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-semibold text-ink ${splash[color].bg}`}>
                   {String(i + 1).padStart(2, "0")}
@@ -287,13 +320,12 @@ export function Outcomes({ items, color = "aqua", title = ["What changes ", "for
             We report on pipeline and revenue, not activity. Client results will be published here once engagements complete.
           </p>
         </div>
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-0">
           {items.map((o, i) => (
-            <div key={o.t} data-reveal data-reveal-delay={String(i * 80)} className={`relative overflow-hidden rounded-3xl p-8 ${splash[color].bgSoft}`}>
-              <div className={`absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-60 blur-2xl ${splash[color].bg}`} />
-              <p className={`relative font-mono text-xs ${splash[color].text}`}>0{i + 1}</p>
-              <h3 className="relative mt-10 text-2xl font-semibold tracking-tight">{o.t}</h3>
-              <p className="relative mt-2 leading-relaxed text-ink-soft">{o.d}</p>
+            <div key={o.t} data-reveal data-reveal-delay={String(i * 80)} className={`md:px-10 ${i === 0 ? "md:pl-0" : "md:border-l md:border-ink/15"}`}>
+              <div className={`h-1.5 w-16 rounded-full ${splash[color].bg}`} />
+              <h3 className="mt-8 text-[2.1rem] leading-[1.05] tracking-tight">{o.t}</h3>
+              <p className="mt-4 leading-relaxed text-ink-soft">{o.d}</p>
             </div>
           ))}
         </div>
@@ -310,9 +342,9 @@ export function FitSplit({ fitFor, notFor, color = "aqua" }: { fitFor: string[];
           <Label color={color}>Who it&apos;s for</Label>
           <H2 title={["Built for teams ready for ", "a system."]} className="mt-5" />
         </div>
-        <div className="mt-14 grid gap-4 lg:grid-cols-2">
-          <div data-reveal className="rounded-3xl border border-line bg-white p-8 sm:p-10">
-            <p className="text-lg font-semibold">This is for you if…</p>
+        <div className="mt-14 grid gap-12 lg:grid-cols-2">
+          <div data-reveal className={`border-t-4 pt-8 ${splash[color].border}`}>
+            <p className="font-display text-2xl italic">This is for you if…</p>
             <ul className="mt-6 grid gap-4">
               {fitFor.map((f) => (
                 <li key={f} className="flex gap-3 leading-relaxed text-ink-soft">
@@ -322,8 +354,8 @@ export function FitSplit({ fitFor, notFor, color = "aqua" }: { fitFor: string[];
               ))}
             </ul>
           </div>
-          <div data-reveal data-reveal-delay="100" className="rounded-3xl border border-dashed border-ink/20 p-8 sm:p-10">
-            <p className="text-lg font-semibold">It&apos;s not for you if…</p>
+          <div data-reveal data-reveal-delay="100" className="border-t-4 border-dashed border-ink/20 pt-8">
+            <p className="font-display text-2xl italic text-ink-soft">It&apos;s not for you if…</p>
             <ul className="mt-6 grid gap-4">
               {notFor.map((f) => (
                 <li key={f} className="flex gap-3 leading-relaxed text-ink-soft">
@@ -450,7 +482,7 @@ export function FormCta({
             <span className="accent text-gradient pr-2">{title[1]}</span>
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{body}</p>
-          <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-ink-soft">On the call we&apos;ll cover</p>
+          <p className="mt-10 font-display text-xl italic text-ink-soft">On the call we&apos;ll cover</p>
           <ul className="mt-4 grid gap-3">
             {covers.map((c) => (
               <li key={c} className="flex gap-3 text-ink">

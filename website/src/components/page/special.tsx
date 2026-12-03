@@ -89,7 +89,7 @@ function RevInfinity() {
       <text x="500" y="195" textAnchor="middle" fill="#4A6670" fontSize="9.5">Technology layer</text>
       {revNodes.map((nd) => (
         <g key={nd.n} className="max-md:hidden">
-          <text x={nd.x} y={nd.y} textAnchor={nd.a} fontSize="10" fill="#5A48C8" fontFamily="monospace">
+          <text x={nd.x} y={nd.y} textAnchor={nd.a} fontSize="10" fill="#5A48C8" fontFamily="var(--font-sans), sans-serif">
             {nd.n}
           </text>
           <text x={nd.x} y={nd.y + 15} textAnchor={nd.a} fontSize="12.5" fontWeight="700" fill="#0F2A33">
@@ -303,147 +303,179 @@ export function HubspotBlocks({ part }: { part: Part }) {
 
 /* ───────────────────────── Founder-Led Growth ───────────────────────── */
 
-const forces = [
-  { k: "Clarity", t: "Strategic Clarity", s: "Know where to win", d: "Where to compete, how to position and what to prioritise, so your instinct points the whole engine in one direction.", color: "lime" },
-  { k: "Execution", t: "Execution Alignment", s: "Move as one", d: "Strategy, teams, systems and operations connected into one motion, so nothing gets lost between intent and action.", color: "violet" },
-  { k: "Pipeline", t: "Predictable Pipeline", s: "Build the engine", d: "A revenue engine that produces pipeline with quality and consistency instead of spiky, founder-dependent months.", color: "coral" },
-  { k: "Data", t: "Data-Backed Decisions", s: "Lead from signal", d: "Visibility that drives smarter choices, so you decide on data and see exactly what to change next.", color: "aqua" },
+// The transfer: what lives in the founder's head today, and where it lives once we're done.
+const transfer = [
+  { head: "\u201cI can tell in five minutes if they're a fit.\u201d", sys: "ICP scoring model", where: "CRM · every new account scored on arrival", own: "System" },
+  { head: "\u201cWhen they say it's too expensive, I tell them about…\u201d", sys: "Objection library", where: "Battlecards + call notes your reps search in seconds", own: "Team" },
+  { head: "\u201cIf a deal goes quiet, I nudge the CFO.\u201d", sys: "Stall trigger + recap agent", where: "Fires after 14 days, drafts the note, you approve", own: "System" },
+  { head: "\u201cI know who to intro them to.\u201d", sys: "Warm-path map", where: "Network, investors and customers mapped to target accounts", own: "Team" },
+  { head: "\u201cThat big one? I'll close it myself.\u201d", sys: "Founder-only plays", where: "A short, explicit list of moments that need you", own: "You" },
 ] as const;
 
-const deepDive = [
-  { n: "01", f: "Strategic Clarity", t: "We get what's in your head onto the table.", d: "Through working sessions and a look at your real deals, we reconstruct how you actually win: the signals you act on, the objections you defuse, the sequence you instinctively follow.", pts: ["Win-pattern interviews with you and your closers", "Deal teardowns: what actually moved them", "Sharpened ICP, positioning and priorities"] },
-  { n: "02", f: "Execution Alignment", t: "We turn instinct into a repeatable motion.", d: "That clarity becomes a documented revenue motion your team can follow, mapped to ICP and funnel stage, with strategy, teams, systems and operations connected into one engine.", pts: ["End-to-end motion map, stage by stage", "Teams, tools and operations aligned to it", "Your winning plays, codified to re-run"] },
-  { n: "03", f: "Predictable Pipeline", t: "We build the engine that runs itself.", d: "The motion gets wired into infrastructure: CRM, automations and AI agents that handle qualification, routing and follow-up, while your judgment stays on the high-value calls.", pts: ["Agents that qualify and route in real time", "Automations that kill manual follow-up", "A pipeline engine that compounds, not spikes"] },
-  { n: "04", f: "Data-Backed Decisions", t: "You lead from signal, not gut.", d: "One connected dashboard shows pipeline, velocity and revenue, and the system keeps learning. Data flows back into clarity, closing the loop.", pts: ["Live pipeline, velocity and revenue in one view", "What's working and what to change, surfaced", "Quarterly re-diagnosis as you scale"] },
-];
+const ownTone = { System: "bg-lime text-ink", Team: "bg-violet text-ink", You: "bg-coral text-ink" } as const;
 
-const included = [
-  ["Sharpened ICP & positioning", "Where to compete and the message that lands."],
-  ["Founder GTM blueprint", "Your winning motion, documented and stage-mapped."],
-  ["Configured CRM & pipeline", "Clean stages and reporting that reflect reality."],
-  ["Decision dashboard", "Pipeline, velocity and revenue in one live view."],
-  ["AI agents & automations", "Qualification, routing and follow-up on autopilot."],
-  ["Play library", "Your repeatable plays, ready for the team to re-run."],
-  ["Team enablement & handover", "Training and docs so it runs without us, or you."],
-  ["90-day optimisation window", "We tune the system live as the first results land."],
-];
-
-function FounderForces() {
+function FounderTransfer() {
   return (
-      <section className="bg-white py-24 text-ink sm:py-32">
-        <Wrap className="grid items-center gap-14 lg:grid-cols-2">
-          <div data-reveal>
-            <Label color="lime">The Founder-Led Growth system</Label>
-            <H2 title={["Four forces, ", "one connected engine."]} className="mt-5" />
-            <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-              Founder-led growth works when four things reinforce each other, and breaks when any one runs in isolation. We connect all four into a single system, with your insight at the centre.
+    <section className="relative overflow-hidden bg-abyss py-24 text-white sm:py-32">
+      <div className="grid-bg pointer-events-none absolute inset-0 opacity-40" />
+      <div className="absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-lime/20 blur-[120px]" aria-hidden="true" />
+      <Wrap className="relative">
+        <div data-reveal className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="flex items-center gap-3 font-display text-lg italic text-lime">
+              <span className="h-px w-8 bg-current" />
+              The Founder Transfer
             </p>
-            <div className="mt-10 grid gap-3 sm:grid-cols-2">
-              {forces.map((f) => (
-                <div key={f.k} className={`rounded-2xl p-5 ${splash[f.color].bgSoft}`}>
-                  <p className={`font-mono text-[11px] uppercase tracking-[0.2em] ${splash[f.color].text}`}>{f.s}</p>
-                  <p className="mt-2 font-semibold">{f.t}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{f.d}</p>
-                </div>
-              ))}
-            </div>
+            <h2 className="mt-5 text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.98] tracking-[-0.035em]">
+              Your best sales thinking is in your head. <span className="accent text-lime">We move it out.</span>
+            </h2>
           </div>
-          <div data-reveal data-reveal-delay="120">
-            <ForcesLoop />
-            <p className="mx-auto mt-6 max-w-md text-center text-sm leading-relaxed text-ink-soft">
-              Clarity sharpens execution, execution creates pipeline, pipeline generates data, and data sharpens clarity again: a loop that gets stronger every cycle.
-            </p>
-          </div>
-        </Wrap>
-      </section>
+          <p className="text-lg leading-relaxed text-white/65 lg:col-span-5">
+            Every line below starts as something a founder says on our first call, and ends as a working part of the system, owned by the system, your team, or (deliberately) still you.
+          </p>
+        </div>
+
+        <div className="mt-16 hidden grid-cols-[1.1fr_3rem_1fr_auto] gap-x-8 border-b border-white/15 pb-4 text-sm text-white/50 lg:grid">
+          <span className="font-display text-lg italic">In your head today</span>
+          <span />
+          <span className="font-display text-lg italic">In the system after</span>
+          <span className="font-display text-lg italic">Owner</span>
+        </div>
+        <ol>
+          {transfer.map((t, i) => (
+            <li
+              key={t.sys}
+              data-reveal
+              data-reveal-delay={String(i * 90)}
+              className="grid gap-4 border-b border-white/10 py-8 lg:grid-cols-[1.1fr_3rem_1fr_auto] lg:items-center lg:gap-x-8"
+            >
+              <p className="font-display text-2xl italic leading-snug text-white/80 sm:text-[1.75rem]">{t.head}</p>
+              <span className="relative hidden h-px w-full overflow-hidden bg-white/15 lg:block" aria-hidden="true">
+                <span className="flow-beam absolute top-0 h-px w-1/2" />
+              </span>
+              <div>
+                <p className="text-xl font-semibold">{t.sys}</p>
+                <p className="mt-1 text-sm text-white/55">{t.where}</p>
+              </div>
+              <span className={`w-fit rounded-full px-3.5 py-1.5 text-xs font-bold ${ownTone[t.own]}`}>{t.own}</span>
+            </li>
+          ))}
+        </ol>
+        <p data-reveal className="mt-10 max-w-2xl text-sm leading-relaxed text-white/50">
+          Illustrative examples of what we capture. Your rules come from your own deals, calls and working sessions.
+        </p>
+      </Wrap>
+    </section>
   );
 }
 
-function ForcesLoop() {
-  const pts = [
-    { x: 200, y: 50 },
-    { x: 350, y: 200 },
-    { x: 200, y: 350 },
-    { x: 50, y: 200 },
-  ];
-  return (
-    <svg viewBox="0 0 400 400" className="mx-auto h-auto w-full max-w-md" role="img" aria-label="Clarity, Execution, Pipeline and Data feeding each other in a loop">
-      <circle cx="200" cy="200" r="150" fill="none" stroke="#CFE7E8" strokeWidth="2" />
-      <circle cx="200" cy="200" r="150" fill="none" stroke="url(#fl)" strokeWidth="6" strokeLinecap="round" className="draw-line" pathLength={1} />
-      <defs>
-        <linearGradient id="fl" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#C6EB8A" />
-          <stop offset="0.35" stopColor="#B8A9F5" />
-          <stop offset="0.7" stopColor="#FF8A7A" />
-          <stop offset="1" stopColor="#85CED1" />
-        </linearGradient>
-      </defs>
-      <circle cx="200" cy="200" r="74" fill="#0F2A33" />
-      <text x="200" y="192" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700">Founder</text>
-      <text x="200" y="212" textAnchor="middle" fill="#85CED1" fontSize="15" fontWeight="700">insight</text>
-      {forces.map((f, i) => (
-        <g key={f.k}>
-          <circle cx={pts[i].x} cy={pts[i].y} r="40" fill={splash[f.color].hex} stroke="#fff" strokeWidth="4" />
-          <text x={pts[i].x} y={pts[i].y + 5} textAnchor="middle" fill="#0F2A33" fontSize="13" fontWeight="700">
-            {f.k}
-          </text>
-        </g>
-      ))}
-    </svg>
-  );
-}
+// Where every recurring founder task ends up once the system is live.
+const sortBoard = [
+  {
+    k: "Stays with you",
+    tone: "coral",
+    note: "The calls only a founder can make.",
+    items: ["Strategic and lighthouse deals", "Pricing and packaging calls", "Key partnerships", "Hiring your first sales leaders"],
+  },
+  {
+    k: "Goes to your team",
+    tone: "violet",
+    note: "With a playbook, not a guess.",
+    items: ["Discovery and demos", "Objection handling", "Warm intros from the path map", "Weekly pipeline review"],
+  },
+  {
+    k: "Goes to the system",
+    tone: "lime",
+    note: "Agents and automations, with approvals.",
+    items: ["Account research before calls", "Scoring and routing new leads", "Follow-ups and stall nudges", "CRM updates and call notes"],
+  },
+] as const;
+
+const founderOs = [
+  ["Your win patterns", "What your best deals had in common, from teardowns of real deals"],
+  ["ICP & disqualifiers", "Who to chase, who to walk away from, written as scoring rules"],
+  ["Decision rules", "The if-this-then-that behind your instinct, running in the CRM"],
+  ["Play library", "Each motion you run, step by step, ready for a new rep"],
+  ["Objection & proof bank", "Your answers, in your words, searchable by the team"],
+  ["Agent playbook", "What the agents do, what they never do, where you approve"],
+  ["Founder dashboard", "Pipeline, velocity and the few numbers you check weekly"],
+  ["Founder-only list", "The short list of moments the system hands back to you"],
+] as const;
 
 export function FounderBlocks({ part }: { part: Part }) {
-  if (part === "pre") return <FounderForces />;
+  if (part === "pre") return <FounderTransfer />;
   return (
     <>
-      <section className="bg-mist py-24 text-ink sm:py-32">
+      <section className="bg-white py-24 text-ink sm:py-32">
         <Wrap>
-          <div data-reveal className="max-w-3xl">
-            <Label color="lime">Inside the system</Label>
-            <H2 title={["How the four forces get ", "built and connected."]} className="mt-5" />
+          <div data-reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <Label color="lime">Your week, re-sorted</Label>
+              <H2 title={["Not \u201cdo less\u201d. ", "Do only what needs you."]} className="mt-5" />
+            </div>
+            <p className="text-lg leading-relaxed text-ink-soft lg:col-span-5">
+              We list every recurring thing you do for growth, then sort each one into three lanes. The system is built around that sort, so nothing quietly drifts back onto your desk.
+            </p>
           </div>
-          <div className="mt-14 grid gap-4 lg:grid-cols-2">
-            {deepDive.map((d, i) => {
-              const c = splash[forces[i].color];
+          <div className="mt-16 grid gap-px overflow-hidden rounded-[2rem] bg-ink/10 lg:grid-cols-3">
+            {sortBoard.map((col, ci) => {
+              const c = splash[col.tone];
               return (
-                <article key={d.n} data-reveal data-reveal-delay={String((i % 2) * 80)} className="rounded-3xl border border-line bg-white p-8 sm:p-10">
-                  <p className={`font-mono text-xs uppercase tracking-[0.2em] ${c.text}`}>
-                    {d.n} · {d.f}
-                  </p>
-                  <h3 className="mt-4 text-2xl font-semibold tracking-tight">{d.t}</h3>
-                  <p className="mt-3 leading-relaxed text-ink-soft">{d.d}</p>
-                  <ul className="mt-6 grid gap-2">
-                    {d.pts.map((p) => (
-                      <li key={p} className="flex gap-3 text-sm">
-                        <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${c.bg}`} />
-                        {p}
+                <div key={col.k} data-reveal data-reveal-delay={String(ci * 100)} className={`relative p-8 sm:p-10 ${ci === 0 ? "bg-coral-soft" : ci === 1 ? "bg-violet-soft" : "bg-lime-soft"}`}>
+                  <p className="font-display text-3xl">{col.k}</p>
+                  <p className={`mt-1 font-display text-lg italic ${c.text}`}>{col.note}</p>
+                  <ul className="mt-8 grid gap-2.5">
+                    {col.items.map((it, i) => (
+                      <li
+                        key={it}
+                        className="sort-card flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm font-medium shadow-[0_8px_20px_-14px_rgb(15_42_51/0.5)]"
+                        style={{ transform: `rotate(${((i + ci) % 3) - 1}deg)` }}
+                      >
+                        <span className={`h-2 w-2 shrink-0 rounded-full ${c.bg}`} />
+                        {it}
                       </li>
                     ))}
                   </ul>
-                </article>
+                </div>
               );
             })}
           </div>
         </Wrap>
       </section>
 
-      <section className="bg-white py-24 text-ink sm:py-28">
-        <Wrap>
-          <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Label color="lime">What&apos;s included</Label>
-              <H2 title={["Everything the engine ", "needs to run."]} className="mt-5" />
-            </div>
+      <section className="bg-mist py-24 text-ink sm:py-32">
+        <Wrap className="grid gap-14 lg:grid-cols-12">
+          <div data-reveal className="lg:col-span-5">
+            <Label color="lime">What you get</Label>
+            <H2 title={["The ", "Founder OS."]} className="mt-5" />
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
+              Not a deck. A living operating manual for how your company wins, with every chapter wired into the CRM, agents and dashboards that run it.
+            </p>
+            <p className="mt-6 max-w-md leading-relaxed text-ink-soft">
+              You own all of it. A future head of sales joins a running system instead of a blank page.
+            </p>
           </div>
-          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {included.map(([t, d], i) => (
-              <div key={t} data-reveal data-reveal-delay={String((i % 4) * 60)} className="rounded-2xl border border-line bg-mist p-6">
-                <span className="text-lime-ink">✦</span>
-                <p className="mt-3 font-semibold">{t}</p>
-                <p className="mt-1 text-sm leading-relaxed text-ink-soft">{d}</p>
-              </div>
-            ))}
+          <div data-reveal data-reveal-delay="120" className="lg:col-span-7">
+            <div className="relative rotate-[0.6deg] rounded-[1.6rem] border border-ink/10 bg-white p-8 shadow-[0_40px_80px_-40px_rgb(15_42_51/0.5)] sm:p-12">
+              <div className="absolute -top-3 left-10 rounded-full bg-lime px-4 py-1 text-xs font-bold text-ink">Contents</div>
+              <p className="font-display text-3xl italic">Founder OS</p>
+              <p className="text-sm text-ink-soft">How we win, written down and wired in</p>
+              <ol className="mt-8">
+                {founderOs.map(([t, d], i) => (
+                  <li key={t} className="group grid grid-cols-[2.5rem_1fr] gap-3 border-t border-dashed border-ink/15 py-4">
+                    <span className="font-display text-lg italic text-lime-ink">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <p className="flex items-baseline gap-3 font-semibold">
+                        {t}
+                        <span className="h-px flex-1 translate-y-[-3px] border-b border-dotted border-ink/25" />
+                        <span className="text-xs font-medium text-ink-soft">ch. {i + 1}</span>
+                      </p>
+                      <p className="mt-0.5 text-sm text-ink-soft">{d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </Wrap>
       </section>

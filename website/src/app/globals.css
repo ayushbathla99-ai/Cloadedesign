@@ -39,7 +39,7 @@
   --color-luminous-ink: #2e4fd8;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-mono: var(--font-logo), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-display-face), Georgia, serif;
   --font-display: var(--font-display-face), Georgia, serif;
 
@@ -90,6 +90,21 @@ h3 {
   font-weight: 500;
   letter-spacing: -0.01em;
 }
+
+/* Eyebrow kickers: editorial serif italic instead of mono caps (unlayered, beats utilities). */
+.font-mono.uppercase {
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-weight: 400;
+}
+/* Small numeric/label text keeps the clean geometric sans */
+.font-mono { font-feature-settings: "tnum" 1; }
+svg text { font-family: var(--font-sans); }
+svg text[font-weight="700"], svg text[font-weight="600"] { font-family: var(--font-display); font-weight: 500; }
 
 /* Italic accent word used in headlines */
 .accent {
@@ -213,3 +228,15 @@ h3 {
 /* Mega menu panel content swaps with a short fade-up */
 .mega-fade { animation: mega-fade 0.35s ease-out both; }
 @keyframes mega-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Artifact window: slight tilt that settles on hover */
+.artifact-tilt { transform: rotate(-1.4deg); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.artifact-tilt:hover { transform: rotate(0deg) translateY(-4px); }
+.bar-grow { transform-origin: left; animation: bar-grow 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* Outlined serif numerals for editorial lists */
+.num-outline { font-family: var(--font-display); font-style: italic; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.2px currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  .bar-grow { animation: none; }
+  .artifact-tilt { transform: none; }
+}

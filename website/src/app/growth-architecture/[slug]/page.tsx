@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaqSection, FormCta, H2, Label, Marquee, PageHero, ProcessSteps, Wrap } from "@/components/page/blocks";
+import { ArtifactWindow } from "@/components/page/signature";
 import { Arrow } from "@/components/ui";
+import { signatures } from "@/lib/content/signature";
 import { splash } from "@/lib/colors";
 import { pillarContent } from "@/lib/content/pillars";
 import { defaultProcess, serviceContent } from "@/lib/content/services";
@@ -40,8 +42,20 @@ export default async function PillarPage({ params }: PageProps<"/growth-architec
         lede={`${sys.summary} ${sys.subtitle ? sys.subtitle + "." : ""}`}
         color={sys.color}
         secondary={{ href: "#services", label: `${sys.services.length} services inside ↓` }}
+        aside={
+          <ArtifactWindow
+            color={sys.color}
+            a={{
+              title: `${sys.name} · what ships`,
+              meta: "One deliverable from every service in this pillar",
+              kind: "checklist",
+              rows: sys.services.map((svc) => ({ a: svc.name, b: signatures[svc.slug]?.artifact.title.split(" · ")[0] ?? "", tone: "ok" as const })),
+              foot: `AI inside: ${sys.aiInside}`,
+            }}
+          />
+        }
       >
-        <div className="fade-in mt-14 grid gap-4 rounded-3xl border border-line bg-white/80 p-6 backdrop-blur sm:grid-cols-[1.4fr_1fr_1fr] sm:p-8">
+        <div className="fade-in mt-14 grid gap-8 border-t border-ink/15 pt-8 sm:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">What it delivers</p>
             <p className="mt-2 text-xl font-semibold leading-snug">{sys.delivers.line}</p>

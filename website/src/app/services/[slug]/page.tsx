@@ -14,6 +14,8 @@ import {
   ScopeGrid,
 } from "@/components/page/blocks";
 import { AbmBlocks, FounderBlocks, GtmBlocks, HubspotBlocks, OutboundBlocks } from "@/components/page/special";
+import { ArtifactWindow, DifferenceSection } from "@/components/page/signature";
+import { signatures } from "@/lib/content/signature";
 import { defaultProcess, getService, serviceContent } from "@/lib/content/services";
 import type { SpecialBlock } from "@/lib/content/types";
 
@@ -45,6 +47,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const { content: c, system } = svc;
   const color = system.color;
   const special = c.special ? specials[c.special] : {};
+  const sig = signatures[slug];
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -63,15 +66,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           { href: `/growth-architecture/${system.slug}`, label: system.name },
           { label: svc.name },
         ]}
-        kicker={`${system.n} · ${system.name} · ${svc.name}`}
+        kicker={system.name}
         title={c.title}
         lede={c.lede}
         color={color}
         primary={{ href: "#book", label: "Book a diagnostic" }}
         secondary={{ href: "#scope", label: "See what we build ↓" }}
         chips={c.chips}
+        aside={sig ? <ArtifactWindow a={sig.artifact} color={color} /> : undefined}
       />
       <Marquee items={c.marquee} color={color} />
+
+      {sig && <DifferenceSection d={sig.difference} color={color} />}
 
       {special.pre}
 

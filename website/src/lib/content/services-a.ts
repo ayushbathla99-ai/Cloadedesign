@@ -8,14 +8,14 @@ export const servicesA: ServiceContent[] = [
   {
     slug: "founder-led-growth",
     special: "founder-led-growth",
-    title: ["A connected system that turns ", "founder insight", " into compounding growth."],
-    lede: "Strategy, execution, pipeline and data aligned into one revenue engine that runs on your instinct, not your hours, and compounds over time.",
+    title: ["Your instinct closes deals. Now make it ", "work without you", " in the room."],
+    lede: "We pull the judgment behind your wins out of your head, write it down as rules, and wire it into the CRM, agents and plays your team runs. You keep the calls only a founder can make. The system takes the rest.",
     chips: [
-      { t: "Built for B2B founders", d: "For founders who are still the main growth engine." },
-      { t: "Founder-first GTM systems", d: "Your judgment, documented and made repeatable." },
-      { t: "AI-native infrastructure", d: "Agents take the repeatable work, you keep the big calls." },
+      { t: "Extract, don't invent", d: "We start from your real won deals, not a generic playbook." },
+      { t: "Rules, not slides", d: "Your judgment becomes triggers and plays that run in the CRM." },
+      { t: "You stay in the loop", d: "Agents draft and prepare. Anything that reaches a buyer, you or your team approve." },
     ],
-    marquee: ["Founder instinct, documented", "Predictable pipeline", "Growth that compounds past you", "Diagnosis before build"],
+    marquee: ["Deal teardowns", "Decision rules", "Founder-only list", "Play library", "Agents with approvals", "A system your next sales hire inherits"],
     problems: {
       title: ["Founder instinct is powerful, until it's ", "the only thing holding growth together."],
       intro: "Founder-led sales gets most B2B companies to their first customers. Past that point the same strength becomes the ceiling.",
@@ -27,15 +27,15 @@ export const servicesA: ServiceContent[] = [
       ],
     },
     scope: {
-      title: ["We turn how you grow into ", "a system anyone can run."],
-      intro: "Founder-Led Growth is the entry system in our Revenue Architecture practice. We extract the instinct behind your wins, then build the connected engine (strategy, pipeline and data) that runs it without you in every loop.",
+      title: ["Six builds, ", "one handover."],
+      intro: "Each build turns a part of your instinct into something the company owns. Together they become the Founder OS: the system your team, your agents and your next sales leader run from.",
       items: [
-        { t: "Founder GTM extraction", d: "We map the instinct, judgment and plays behind your wins today: the strategic clarity that's currently locked in your head." },
-        { t: "Revenue motion design", d: "That instinct becomes a documented, repeatable motion. ICP, message, channel and play aligned across teams and tools." },
-        { t: "Pipeline engine build", d: "The demand and pipeline engine that produces steady, quality pipeline instead of spiky founder-driven months." },
-        { t: "AI operating layer", d: "Agents and automations run the repeatable work (qualifying, routing, following up) so your judgment stays on the big calls." },
-        { t: "Decision dashboard", d: "One connected view of pipeline, velocity and revenue so you lead from signal and see exactly what to change next." },
-        { t: "Handover & enablement", d: "Documented, owned in-house and built to compound. Your team runs it, and it gets smarter over time." },
+        { t: "Deal teardowns", d: "We take apart your last 10 to 20 won and lost deals with you: the first signal, the moment it turned, what you said, who else was in the room." },
+        { t: "Decision rules", d: "The patterns become explicit if-this-then-that rules: who's a fit, when to step in, when to walk away. Written in plain English, then built into the CRM." },
+        { t: "Play library", d: "Every motion you run (the warm intro, the stalled-deal rescue, the expansion ask) written step by step so a new rep can run it on day one." },
+        { t: "Agents with guardrails", d: "Agents research accounts, draft follow-ups and update the CRM. Each has a written brief, a log, and an approval step before anything reaches a buyer." },
+        { t: "Founder dashboard", d: "The handful of numbers you actually check each week (pipeline created, velocity, win rate by play) in one view, not twenty reports." },
+        { t: "The founder-only list", d: "A short, explicit list of moments that still need you, with the system handing them back automatically. Everything else stays off your desk." },
       ],
     },
     process: [
@@ -46,8 +46,8 @@ export const servicesA: ServiceContent[] = [
     ],
     outcomes: [
       { t: "Predictable pipeline", d: "A connected motion that produces steady pipeline, not spiky, founder-dependent months." },
-      { t: "Founder hours reclaimed", d: "The repeatable work runs on the system, so your time goes to the calls only you can make." },
-      { t: "Compounds past you", d: "Documented, owned in-house, and built to get smarter whether or not you're in the room." },
+      { t: "Your calendar back", d: "Research, follow-ups and admin move to the system, so your hours go to the deals and decisions that need a founder." },
+      { t: "A hire-ready company", d: "Your first sales leader inherits written rules, plays and a working CRM, instead of a job description and your memory." },
     ],
     fit: {
       for: [
