@@ -4,7 +4,7 @@ import { GrowthArchitecture } from "@/components/GrowthArchitecture";
 import { LiquidCanvas } from "@/components/LiquidCanvas";
 import { SystemFlow } from "@/components/SystemFlow";
 import { SystemMap } from "@/components/SystemMap";
-import { Arrow, Placeholder } from "@/components/ui";
+import { Arrow } from "@/components/ui";
 import { splash } from "@/lib/colors";
 import { faqs, site, tools } from "@/lib/site";
 
@@ -74,9 +74,9 @@ const notFor = [
 ];
 
 const models = [
-  { kicker: "Start here", name: "Revenue Diagnostic", body: "A fixed-scope audit of your market, funnel, data, CRM and stack, with a prioritised system blueprint.", time: "2–3 weeks", color: "lime" },
-  { kicker: "Most teams", name: "System Build", body: "We implement the pillars you need inside your own tools, then train your team and hand over ownership.", time: "6–12 weeks", color: "aqua" },
-  { kicker: "Ongoing", name: "Run & Improve", body: "A fractional growth-architect team that runs, tunes and extends the system with you every week.", time: "Monthly", color: "violet" },
+  { kicker: "Start here", name: "Revenue Diagnostic", body: "A fixed-scope audit of your market, funnel, data, CRM and stack, with a prioritised system blueprint.", color: "lime" },
+  { kicker: "Most teams", name: "System Build", body: "We implement the pillars you need inside your own tools, then train your team and hand over ownership.", color: "aqua" },
+  { kicker: "Ongoing", name: "Run & Improve", body: "A fractional growth-architect team that runs, tunes and extends the system with you every week.", color: "violet" },
 ] as const;
 
 export default function Home() {
@@ -432,10 +432,6 @@ export default function Home() {
                   <p className={`font-mono text-xs uppercase tracking-[0.2em] ${splash[m.color].text}`}>{m.kicker}</p>
                   <p className="font-display mt-3 text-3xl">{m.name}</p>
                   <p className="mt-3 flex-1 text-ink-soft">{m.body}</p>
-                  <p className="mt-6 text-sm text-ink-soft">{m.time}</p>
-                  <p className="mt-5 text-sm">
-                    <Placeholder label="Add pricing">From $—</Placeholder>
-                  </p>
                 </div>
               </div>
             ))}
