@@ -39,10 +39,10 @@ const shift = [
 ];
 
 const promises = [
-  { n: "01", title: "Systems, not campaigns.", body: "We build infrastructure that keeps producing pipeline, not a one-off burst of activity.", bg: "bg-aqua" },
-  { n: "02", title: "You own everything.", body: "Domains, mailboxes, CRM, workflows and docs stay in your accounts. Leave anytime; it keeps running.", bg: "bg-violet" },
-  { n: "03", title: "People approve what goes out.", body: "AI researches and drafts. A human signs off on targeting and messaging before anything sends.", bg: "bg-coral" },
-  { n: "04", title: "Your team runs it from day one.", body: "Every system ships with documentation, training and a clear owner on your side.", bg: "bg-sun" },
+  { n: "01", title: "Diagnosis first. Always.", body: "We find the real constraint in your revenue system before we build anything. It's the one step we never skip.", bg: "bg-aqua" },
+  { n: "02", title: "We architect the whole.", body: "We don't fix symptoms. We design the full system, then make every part work as one.", bg: "bg-violet" },
+  { n: "03", title: "One team, end to end.", body: "Strategy, technology, AI and execution under one roof. We own the full arc, from plan to optimisation.", bg: "bg-coral" },
+  { n: "04", title: "Revenue, not activity reports.", body: "We're measured on pipeline and revenue, not on how busy the dashboard looks.", bg: "bg-sun" },
 ];
 
 const process = [

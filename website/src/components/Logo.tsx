@@ -1,18 +1,28 @@
 import Link from "next/link";
+import genieG from "@/assets/genie-g.png";
 
-/** GrowthGennie wordmark from the Figma design: ✦ spark + "Growth" + "Gennie". */
+/**
+ * GrowthGennie wordmark from the Figma home page: "Growth" + genie-swirl "g" + "ennie".
+ * Recoloured for the dark aqua site (the original is navy + violet).
+ */
 export function Logo({ dark = true }: { dark?: boolean }) {
   return (
-    <Link href="/" className="group inline-flex items-center gap-2" aria-label="GrowthGennie home">
-      <span
-        aria-hidden="true"
-        className="text-gradient text-[1.6rem] leading-none transition-transform duration-500 group-hover:rotate-90"
-      >
-        ✦
-      </span>
-      <span className={`font-display text-[1.6rem] leading-none tracking-[-0.02em] ${dark ? "text-white" : "text-ink"}`}>
-        Growth<span className={dark ? "text-glow" : "text-aqua-700"}>Gennie</span>
-      </span>
+    <Link
+      href="/"
+      aria-label="GrowthGennie home"
+      className="group inline-flex items-center text-[1.55rem] leading-none tracking-[-0.01em]"
+      style={{ fontFamily: "var(--font-logo), var(--font-sans)", fontWeight: 600 }}
+    >
+      <span className={dark ? "text-white" : "text-[#2f2052]"}>Growth</span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={genieG.src}
+        alt=""
+        width={genieG.width}
+        height={genieG.height}
+        className="mx-[0.03em] h-[2em] w-auto -translate-y-[0.08em] transition-transform duration-500 group-hover:-rotate-6"
+      />
+      <span className={dark ? "text-glow" : "text-aqua-700"}>ennie</span>
     </Link>
   );
 }
