@@ -38,7 +38,7 @@ function connector(i: number) {
 }
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
-const shortName = (name: string) => name.replace("Account-Based Marketing: ", "ABM: ").replace(" Optimization Design", " Optimization");
+const shortName = (name: string) => name.replace("Account-Based Marketing: ", "ABM: ").replace(" Optimization Design", " Optimization").replace("Genie Studio: Design & Video", "Genie Studio");
 
 export function SystemMap() {
   const [active, setActive] = useState<number | null>(null);

@@ -84,14 +84,15 @@ export const architecture: GrowthSystem[] = [
     color: "sun",
     name: "Revenue Assets",
     tagline: "Build & optimize",
-    summary: "The brand, website and experience that turn attention into pipeline.",
-    aiInside: "AI-assisted production and conversion testing",
+    summary: "The brand, website, design and video that turn attention into pipeline.",
+    aiInside: "AI-assisted design, video production, personalised video and conversion testing",
     tools: ["Figma", "Webflow", "Next.js", "Hotjar"],
-    delivers: { line: "A brand and website that turn attention into pipeline.", stat: "3", statLabel: "assets built to rank, get cited by AI search and convert." },
+    delivers: { line: "A brand, website and content studio that turn attention into pipeline.", stat: "4", statLabel: "asset lines: brand, website, conversion UX and design & video." },
     services: [
       { slug: "brand-identity", name: "Brand Identity", short: "A brand that looks as credible as the business behind it." },
       { slug: "website-development", name: "Website Development", short: "Fast, flexible websites built to rank, get cited by AI search and convert." },
       { slug: "ux-conversion-optimization", name: "UX & Conversion Optimization Design", short: "Research-led UX and testing that lifts conversion on the pages that matter." },
+      { slug: "genie-studio", name: "Genie Studio: Design & Video", short: "UI/UX and app design, end-to-end marketing materials, video production and editing, and AI-personalised video for every account." },
     ],
   },
   {
