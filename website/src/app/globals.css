@@ -1,32 +1,40 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   GrowthGennie — "Aqua Intelligence" design tokens
-   Dark (Abyss) sections = the AI layer. Light (Mist) = the human layer.
+   GrowthGennie — "Light Splash" design tokens
+   Built on Pantone Color of the Year 2027, Aqua Splash (14-4812, #85CED1).
+   Light Foam / Splash Light sections; Deep Tide teal (never black) for the
+   footer and one feature band.
 ------------------------------------------------------------------- */
 @theme {
-  --color-abyss: #031417;
-  --color-abyss-2: #061f23;
-  --color-deep: #0a2e33;
-  --color-deep-2: #0f3d43;
-  --color-aqua: #14c8c2;
-  --color-aqua-600: #0ea5a0;
-  --color-aqua-700: #0b7f7b;
-  --color-glow: #5ef2e3;
-  --color-light-aqua: #e8faf8;
-  --color-mist: #f5fcfb;
-  --color-ink: #0b2226;
-  --color-ink-soft: #3d5a5e;
-  --color-line: #d3ecea;
+  --color-abyss: #0b3f47;      /* Deep Tide: the darkest colour on the site */
+  --color-abyss-2: #0e4a53;
+  --color-deep: #0e5e66;       /* Deep Lagoon */
+  --color-deep-2: #12707a;
+  --color-aqua: #85ced1;       /* Aqua Splash, Pantone 14-4812 */
+  --color-aqua-600: #5fb8bc;
+  --color-aqua-700: #0e5e66;   /* Deep Lagoon: coloured text on light */
+  --color-glow: #85ced1;       /* highlight on Deep Tide */
+  --color-light-aqua: #d7f1f2; /* Splash Light */
+  --color-mist: #f3fbfb;       /* Foam */
+  --color-ink: #0f2a33;
+  --color-ink-soft: #4a6670;
+  --color-line: #cfe7e8;
 
-  /* Aqua Splash accents: multi-color companions to aqua */
-  --color-coral: #ff6f61;
-  --color-coral-soft: #ffe4e0;
-  --color-violet: #8b7cff;
-  --color-violet-soft: #ece9ff;
-  --color-sun: #ffc857;
-  --color-sun-soft: #fff4d6;
-  --color-lime: #b8f26a;
+  /* Splash accents, one per pillar */
+  --color-coral: #ff8a7a;
+  --color-coral-soft: #ffe6e1;
+  --color-coral-ink: #b8402f;
+  --color-violet: #b8a9f5;     /* Lilac Splash */
+  --color-violet-soft: #eeeafd;
+  --color-violet-ink: #5a48c8;
+  --color-sun: #ffd27a;
+  --color-sun-soft: #fff4dc;
+  --color-sun-ink: #93640a;
+  --color-lime: #c6eb8a;
+  --color-lime-soft: #f1fadf;
+  --color-lime-ink: #4a7012;
+  --color-luminous: #2e5bff;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
@@ -64,8 +72,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-glow);
-  color: var(--color-abyss);
+  background: var(--color-aqua);
+  color: var(--color-ink);
 }
 
 /* Headlines use the editorial display serif (unlayered, so it wins over utility weights). */
@@ -91,7 +99,7 @@ h3 {
 
 /* Light beam travelling along a line (Intelligence Layer pipeline) */
 .flow-beam {
-  background: linear-gradient(90deg, transparent, var(--color-glow), transparent);
+  background: linear-gradient(90deg, transparent, var(--color-aqua-600), transparent);
   animation: beam 3.6s linear infinite;
 }
 @keyframes beam {
@@ -102,16 +110,24 @@ h3 {
 /* Faint aqua grid used behind dark AI sections */
 .grid-bg {
   background-image:
-    linear-gradient(to right, rgb(94 242 227 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(94 242 227 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(133 206 209 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(133 206 209 / 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .grid-bg-light {
   background-image:
-    linear-gradient(to right, rgb(11 127 123 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(11 127 123 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(14 94 102 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(14 94 102 / 0.07) 1px, transparent 1px);
   background-size: 56px 56px;
+}
+
+/* Gradient text for Deep Tide (dark) surfaces */
+.text-gradient-dark {
+  background: linear-gradient(100deg, #d7f1f2, var(--color-aqua) 45%, var(--color-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Fade a grid out toward the edges */
@@ -120,7 +136,7 @@ h3 {
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-glow), var(--color-aqua) 45%, var(--color-violet) 100%);
+  background: linear-gradient(100deg, #0e5e66, #2a9aa0 45%, #5a48c8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -142,20 +158,20 @@ h3 {
 /* Multi-color splash glow used behind hero and CTA */
 .splash {
   background:
-    radial-gradient(40% 50% at 20% 30%, rgb(20 200 194 / 0.35), transparent 70%),
-    radial-gradient(35% 45% at 80% 20%, rgb(139 124 255 / 0.28), transparent 70%),
-    radial-gradient(30% 40% at 70% 85%, rgb(255 111 97 / 0.18), transparent 70%);
+    radial-gradient(40% 50% at 20% 30%, rgb(133 206 209 / 0.55), transparent 70%),
+    radial-gradient(35% 45% at 80% 20%, rgb(184 169 245 / 0.4), transparent 70%),
+    radial-gradient(30% 40% at 70% 85%, rgb(255 138 122 / 0.25), transparent 70%);
 }
 
 /* ---------------- Motion ---------------- */
 
 /* Aurora: CSS-only animated color field. Always runs, even without WebGL. */
-.aurora { position: absolute; inset: -20%; filter: blur(70px); opacity: 0.85; }
-.aurora span { position: absolute; border-radius: 9999px; mix-blend-mode: screen; }
-.aurora span:nth-child(1) { width: 55vw; height: 55vw; left: 30%; top: 5%; background: rgb(20 200 194 / 0.55); animation: drift-a 18s ease-in-out infinite alternate; }
-.aurora span:nth-child(2) { width: 45vw; height: 45vw; left: 55%; top: 30%; background: rgb(139 124 255 / 0.45); animation: drift-b 22s ease-in-out infinite alternate; }
-.aurora span:nth-child(3) { width: 35vw; height: 35vw; left: 15%; top: 45%; background: rgb(255 111 97 / 0.28); animation: drift-c 26s ease-in-out infinite alternate; }
-.aurora span:nth-child(4) { width: 25vw; height: 25vw; left: 70%; top: 0%; background: rgb(255 200 87 / 0.22); animation: drift-a 30s ease-in-out infinite alternate-reverse; }
+.aurora { position: absolute; inset: -20%; filter: blur(70px); opacity: 0.9; }
+.aurora span { position: absolute; border-radius: 9999px; mix-blend-mode: multiply; }
+.aurora span:nth-child(1) { width: 55vw; height: 55vw; left: 30%; top: 5%; background: rgb(133 206 209 / 0.6); animation: drift-a 18s ease-in-out infinite alternate; }
+.aurora span:nth-child(2) { width: 45vw; height: 45vw; left: 55%; top: 30%; background: rgb(184 169 245 / 0.4); animation: drift-b 22s ease-in-out infinite alternate; }
+.aurora span:nth-child(3) { width: 35vw; height: 35vw; left: 15%; top: 45%; background: rgb(255 138 122 / 0.25); animation: drift-c 26s ease-in-out infinite alternate; }
+.aurora span:nth-child(4) { width: 25vw; height: 25vw; left: 70%; top: 0%; background: rgb(255 210 122 / 0.3); animation: drift-a 30s ease-in-out infinite alternate-reverse; }
 @keyframes drift-a { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-12vw, 8vh) scale(1.15); } 100% { transform: translate(6vw, -6vh) scale(0.9); } }
 @keyframes drift-b { 0% { transform: translate(0, 0) scale(1.1); } 50% { transform: translate(10vw, -10vh) scale(0.9); } 100% { transform: translate(-14vw, 6vh) scale(1.2); } }
 @keyframes drift-c { 0% { transform: translate(0, 0) scale(0.9); } 100% { transform: translate(18vw, -12vh) scale(1.25); } }
@@ -182,7 +198,7 @@ h3 {
 .shimmer-border { position: relative; isolation: isolate; }
 .shimmer-border::before {
   content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit;
-  background: conic-gradient(from var(--angle), #5ef2e3, #8b7cff, #ff6f61, #ffc857, #b8f26a, #5ef2e3);
+  background: conic-gradient(from var(--angle), #85ced1, #b8a9f5, #ff8a7a, #ffd27a, #c6eb8a, #85ced1);
   animation: spin-angle 6s linear infinite;
 }
 @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }

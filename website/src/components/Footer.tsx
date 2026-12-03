@@ -41,7 +41,7 @@ export async function Footer() {
       <Container className="relative py-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <Logo />
+            <Logo dark />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               We design and implement AI-native go-to-market systems for B2B teams. Your team runs them. You own everything we build.
             </p>

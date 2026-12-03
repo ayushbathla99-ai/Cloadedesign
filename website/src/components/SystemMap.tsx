@@ -50,30 +50,30 @@ export function SystemMap() {
         <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
           <defs>
             <radialGradient id="sm-core" cx="50%" cy="45%" r="60%">
-              <stop offset="0%" stopColor="#0E3A40" />
-              <stop offset="70%" stopColor="#061F23" />
-              <stop offset="100%" stopColor="#04161A" />
+              <stop offset="0%" stopColor="#12707A" />
+              <stop offset="70%" stopColor="#0E4A53" />
+              <stop offset="100%" stopColor="#0B3F47" />
             </radialGradient>
             <radialGradient id="sm-halo">
-              <stop offset="0%" stopColor="#5EF2E3" stopOpacity="0.35" />
-              <stop offset="60%" stopColor="#8B7CFF" stopOpacity="0.08" />
-              <stop offset="100%" stopColor="#5EF2E3" stopOpacity="0" />
+              <stop offset="0%" stopColor="#85CED1" stopOpacity="0.7" />
+              <stop offset="60%" stopColor="#B8A9F5" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#85CED1" stopOpacity="0" />
             </radialGradient>
             <linearGradient id="sm-ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#5EF2E3" />
-              <stop offset="35%" stopColor="#8B7CFF" />
-              <stop offset="65%" stopColor="#FF6F61" />
-              <stop offset="100%" stopColor="#FFC857" />
+              <stop offset="0%" stopColor="#85CED1" />
+              <stop offset="35%" stopColor="#B8A9F5" />
+              <stop offset="65%" stopColor="#FF8A7A" />
+              <stop offset="100%" stopColor="#FFD27A" />
             </linearGradient>
             <linearGradient id="sm-rise" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0%" stopColor="#5EF2E3" stopOpacity="0.05" />
-              <stop offset="100%" stopColor="#5EF2E3" stopOpacity="0.55" />
+              <stop offset="0%" stopColor="#0E5E66" stopOpacity="0.05" />
+              <stop offset="100%" stopColor="#0E5E66" stopOpacity="0.5" />
             </linearGradient>
             <path id="sm-textring" d={`M${HUB.x},${HUB.y} m-188,0 a188,188 0 1,1 376,0 a188,188 0 1,1 -376,0`} />
             {architecture.map((sys, i) => (
               <linearGradient key={sys.slug} id={`sm-g${i}`} gradientUnits="userSpaceOnUse" x1={pos[i].x} y1={pos[i].y} x2={HUB.x} y2={HUB.y}>
                 <stop offset="0%" stopColor={splash[sys.color].hex} />
-                <stop offset="100%" stopColor="#5EF2E3" />
+                <stop offset="100%" stopColor="#0E5E66" />
               </linearGradient>
             ))}
           </defs>
@@ -81,9 +81,9 @@ export function SystemMap() {
           {/* halo + ripples */}
           <circle cx={HUB.x} cy={HUB.y} r="290" fill="url(#sm-halo)" />
           {[0, 1.6, 3.2].map((d) => (
-            <circle key={d} cx={HUB.x} cy={HUB.y} r={HUB_R} fill="none" stroke="#5EF2E3" strokeWidth="1">
+            <circle key={d} cx={HUB.x} cy={HUB.y} r={HUB_R} fill="none" stroke="#0E5E66" strokeWidth="1">
               <animate attributeName="r" values={`${HUB_R};${HUB_R + 110}`} dur="4.8s" begin={`${d}s`} repeatCount="indefinite" />
-              <animate attributeName="stroke-opacity" values="0.45;0" dur="4.8s" begin={`${d}s`} repeatCount="indefinite" />
+              <animate attributeName="stroke-opacity" values="0.35;0" dur="4.8s" begin={`${d}s`} repeatCount="indefinite" />
             </circle>
           ))}
 
@@ -95,7 +95,7 @@ export function SystemMap() {
             return (
               <g key={s.name}>
                 <path id={id} d={d} fill="none" stroke="url(#sm-rise)" strokeWidth="1.2" />
-                <circle r="2.6" fill="#5EF2E3">
+                <circle r="2.6" fill="#0E5E66">
                   <animateMotion dur="2.8s" begin={`${i * 0.45}s`} repeatCount="indefinite">
                     <mpath href={`#${id}`} />
                   </animateMotion>
@@ -117,7 +117,7 @@ export function SystemMap() {
                   d={connector(i)}
                   fill="none"
                   stroke={`url(#sm-g${i})`}
-                  strokeOpacity={on ? 0.5 : 0.18}
+                  strokeOpacity={on ? 0.55 : 0.28}
                   strokeWidth={on ? 10 : 6}
                   strokeLinecap="round"
                   style={{ transition: "all 400ms" }}
@@ -131,7 +131,7 @@ export function SystemMap() {
                     <animate attributeName="opacity" values="0;1;1;0" dur="2.7s" begin={`${d + i * 0.3}s`} repeatCount="indefinite" />
                   </circle>
                 ))}
-                <circle r="2.4" fill="#fff">
+                <circle r="2.4" fill="#0E5E66">
                   <animateMotion dur="3.6s" begin={`${i * 0.5}s`} repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
                     <mpath href={`#${id}`} />
                   </animateMotion>
@@ -142,14 +142,14 @@ export function SystemMap() {
 
           {/* core */}
           <g style={{ transformOrigin: `${HUB.x}px ${HUB.y}px` }} className="animate-spin-slow">
-            <text fill="#5EF2E3" fillOpacity="0.55" fontSize="12.5" letterSpacing="5.2" fontFamily="var(--font-mono), monospace">
+            <text fill="#0E5E66" fillOpacity="0.6" fontSize="12.5" letterSpacing="5.2" fontFamily="var(--font-mono), monospace">
               <textPath href="#sm-textring">
                 STRATEGY · EXECUTION · INTELLIGENCE · STRATEGY · EXECUTION · INTELLIGENCE · STRATEGY · EXECUTION · INTELLIGENCE ·
               </textPath>
             </text>
           </g>
           <g style={{ transformOrigin: `${HUB.x}px ${HUB.y}px` }} className="animate-spin-slower">
-            <circle cx={HUB.x} cy={HUB.y} r={HUB_R + 18} fill="none" stroke="#fff" strokeOpacity="0.22" strokeDasharray="1 7" />
+            <circle cx={HUB.x} cy={HUB.y} r={HUB_R + 18} fill="none" stroke="#0E5E66" strokeOpacity="0.35" strokeDasharray="1 7" />
           </g>
           <circle cx={HUB.x} cy={HUB.y} r={HUB_R} fill="url(#sm-core)" stroke="url(#sm-ring)" strokeWidth="2" />
           <g style={{ transformOrigin: `${HUB.x}px ${HUB.y}px` }} className="animate-spin-slow">
@@ -163,7 +163,7 @@ export function SystemMap() {
               </circle>
             );
           })}
-          <text x={HUB.x} y={HUB.y - 22} textAnchor="middle" fill="#5EF2E3" fontSize="11.5" letterSpacing="3" fontFamily="var(--font-mono), monospace">
+          <text x={HUB.x} y={HUB.y - 22} textAnchor="middle" fill="#85CED1" fontSize="11.5" letterSpacing="3" fontFamily="var(--font-mono), monospace">
             GROWTH ARCHITECTS
           </text>
           <text x={HUB.x} y={HUB.y + 14} textAnchor="middle" fill="#fff" fontSize="30" fontStyle="italic" fontFamily="var(--font-display), serif">
@@ -187,33 +187,33 @@ export function SystemMap() {
               onMouseLeave={() => setActive(null)}
               onFocus={() => setActive(i)}
               onBlur={() => setActive(null)}
-              className="absolute w-[23.5%] rounded-2xl border border-white/10 bg-abyss-2/85 p-4 backdrop-blur-md transition-all duration-500"
+              className="absolute w-[23.5%] rounded-2xl border border-ink/10 bg-white/90 p-4 shadow-[0_18px_40px_-24px_rgb(15_42_51/0.35)] backdrop-blur-md transition-all duration-500"
               style={{
                 left: pct(pos[i].x, W),
                 top: pct(pos[i].y, H),
                 transform: `translate(-50%, ${on ? "-54%" : "-50%"})`,
                 opacity: dim ? 0.45 : 1,
                 borderColor: on ? c.hex : undefined,
-                boxShadow: on ? `0 0 0 1px ${c.hex}55, 0 24px 60px -20px ${c.hex}aa` : undefined,
+                boxShadow: on ? `0 0 0 1px ${c.hex}, 0 28px 60px -22px ${c.ink}88` : undefined,
               }}
             >
               <span className="absolute inset-x-4 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${c.hex}, transparent)` }} />
               <span className="flex items-center justify-between">
                 <span className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-abyss" style={{ background: c.hex }}>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-ink" style={{ background: c.hex }}>
                     {sys.n}
                   </span>
-                  <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/50">{sys.tagline}</span>
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">{sys.tagline}</span>
                 </span>
-                <span className="flex items-center gap-1.5 font-mono text-[10px] text-white/40">
+                <span className="flex items-center gap-1.5 font-mono text-[10px] text-ink-soft">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: c.hex }} />
                   live
                 </span>
               </span>
-              <span className="font-display mt-2 block text-[1.45rem] leading-tight text-white">{sys.name}</span>
+              <span className="font-display mt-2 block text-[1.45rem] leading-tight text-ink">{sys.name}</span>
               <span className="mt-2.5 flex flex-wrap gap-1">
                 {sys.services.map((svc) => (
-                  <span key={svc.slug} className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[11px] leading-snug text-white/70">
+                  <span key={svc.slug} className="rounded-md border border-ink/10 bg-mist px-1.5 py-0.5 text-[11px] leading-snug text-ink/75">
                     {shortName(svc.name)}
                   </span>
                 ))}
@@ -224,20 +224,20 @@ export function SystemMap() {
 
         {/* intelligence platform */}
         <div
-          className="absolute -translate-y-1/2 rounded-2xl border border-glow/30 bg-abyss-2/85 px-5 pb-3 pt-4 shadow-[0_0_60px_-20px_rgb(94_242_227/0.6)] backdrop-blur-md"
+          className="absolute -translate-y-1/2 rounded-2xl border border-aqua bg-white/90 px-5 pb-3 pt-4 shadow-[0_24px_60px_-28px_rgb(14_94_102/0.5)] backdrop-blur-md"
           style={{ left: pct(PLATFORM.left, W), right: pct(W - PLATFORM.right, W), top: pct(PLATFORM.y, H) }}
         >
-          <p className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-glow/30 bg-abyss px-3 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-glow">
+          <p className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-abyss px-3 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-glow">
             {intelligenceLayer.name} · {intelligenceLayer.tagline}
           </p>
           <ol className="grid grid-cols-5">
             {intelligenceLayer.steps.map((s, i) => (
               <li key={s.name} className="flex flex-col items-center px-2 text-center">
-                <span className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <span className="h-1.5 w-1.5 rounded-full bg-glow" style={{ animation: `pulse-glow 2.8s ease-in-out ${i * 0.45}s infinite` }} />
+                <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+                  <span className="h-1.5 w-1.5 rounded-full bg-aqua-700" style={{ animation: `pulse-glow 2.8s ease-in-out ${i * 0.45}s infinite` }} />
                   {s.name}
                 </span>
-                <span className="mt-0.5 text-[11px] text-white/45">{s.short}</span>
+                <span className="mt-0.5 text-[11px] text-ink-soft">{s.short}</span>
               </li>
             ))}
           </ol>
@@ -247,29 +247,29 @@ export function SystemMap() {
       {/* ── Mobile / tablet: stacked ── */}
       <div className="lg:hidden">
         <div className="relative mx-auto flex aspect-square w-56 items-center justify-center">
-          <span className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-glow/40" />
-          <span className="absolute inset-4 rounded-full bg-[radial-gradient(circle,#0E3A40,#04161A)] ring-2 ring-glow/50" />
+          <span className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-aqua-700/40" />
+          <span className="absolute inset-4 rounded-full bg-[radial-gradient(circle,#12707A,#0B3F47)] ring-2 ring-aqua" />
           <span className="relative text-center">
             <span className="block font-mono text-[10px] tracking-[0.2em] text-glow">GROWTH ARCHITECTS</span>
-            <span className="font-display mt-1 block text-2xl italic">End-to-end growth</span>
+            <span className="font-display mt-1 block text-2xl italic text-white">End-to-end growth</span>
           </span>
         </div>
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           {architecture.map((sys) => {
             const c = splash[sys.color];
             return (
-              <div key={sys.slug} className="relative rounded-2xl border border-white/10 bg-abyss-2/85 p-4">
+              <div key={sys.slug} className="relative rounded-2xl border border-ink/10 bg-white p-4">
                 <span className="absolute inset-x-4 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${c.hex}, transparent)` }} />
                 <span className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-abyss" style={{ background: c.hex }}>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-ink" style={{ background: c.hex }}>
                     {sys.n}
                   </span>
-                  <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/50">{sys.tagline}</span>
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">{sys.tagline}</span>
                 </span>
                 <span className="font-display mt-2 block text-xl">{sys.name}</span>
                 <span className="mt-2 flex flex-wrap gap-1">
                   {sys.services.map((svc) => (
-                    <span key={svc.slug} className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[11px] text-white/70">
+                    <span key={svc.slug} className="rounded-md border border-ink/10 bg-mist px-1.5 py-0.5 text-[11px] text-ink/75">
                       {shortName(svc.name)}
                     </span>
                   ))}
@@ -278,11 +278,11 @@ export function SystemMap() {
             );
           })}
         </div>
-        <div className="mt-3 rounded-2xl border border-glow/30 bg-abyss-2/85 p-4">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-glow">
+        <div className="mt-3 rounded-2xl border border-aqua bg-white p-4">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-aqua-700">
             {intelligenceLayer.name} · {intelligenceLayer.tagline}
           </p>
-          <p className="mt-2 text-sm text-white/75">{intelligenceLayer.steps.map((s) => s.name).join(" → ")}</p>
+          <p className="mt-2 text-sm text-ink/80">{intelligenceLayer.steps.map((s) => s.name).join(" → ")}</p>
         </div>
       </div>
     </div>

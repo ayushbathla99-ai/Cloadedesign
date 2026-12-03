@@ -16,7 +16,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
         <details key={item.q} className="group py-5" open={i === 0}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
             {item.q}
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-aqua-700 transition group-open:rotate-45 group-open:bg-aqua group-open:text-abyss">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-aqua-700 transition group-open:rotate-45 group-open:bg-aqua group-open:text-ink">
               +
             </span>
           </summary>

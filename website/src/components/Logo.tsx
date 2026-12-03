@@ -3,9 +3,9 @@ import genieG from "@/assets/genie-g.png";
 
 /**
  * GrowthGennie wordmark from the Figma home page: "Growth" + genie-swirl "g" + "ennie".
- * Recoloured for the dark aqua site (the original is navy + violet).
+ * Recoloured for the Light Splash palette (the original is navy + violet).
  */
-export function Logo({ dark = true }: { dark?: boolean }) {
+export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <Link
       href="/"
@@ -13,7 +13,7 @@ export function Logo({ dark = true }: { dark?: boolean }) {
       className="group inline-flex items-center text-[1.55rem] leading-none tracking-[-0.01em]"
       style={{ fontFamily: "var(--font-logo), var(--font-sans)", fontWeight: 600 }}
     >
-      <span className={dark ? "text-white" : "text-[#2f2052]"}>Growth</span>
+      <span className={dark ? "text-white" : "text-ink"}>Growth</span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={genieG.src}

@@ -71,7 +71,7 @@ type ButtonVariant = "primary" | "ghost-dark" | "ghost-light";
 
 const buttonClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-aqua text-abyss hover:bg-glow shadow-[0_0_0_1px_rgb(94_242_227/0.4),0_8px_30px_-8px_rgb(20_200_194/0.7)]",
+    "bg-aqua text-ink hover:bg-aqua-600 shadow-[0_8px_30px_-10px_rgb(14_94_102/0.5)]",
   "ghost-dark": "border border-white/20 text-white hover:border-glow hover:text-glow",
   "ghost-light": "border border-ink/20 text-ink hover:border-aqua-700 hover:text-aqua-700",
 };

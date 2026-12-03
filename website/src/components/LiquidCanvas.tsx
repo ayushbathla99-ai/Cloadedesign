@@ -60,24 +60,23 @@ void main() {
   vec2 r = vec2(fbm(p * 1.4 + 3.0 * q + vec2(1.7, 9.2) + 1.2 * t), fbm(p * 1.4 + 3.0 * q + vec2(8.3, 2.8) - t));
   float f = fbm(p * 1.2 + 3.5 * r);
 
-  vec3 abyss = vec3(0.012, 0.078, 0.090);
-  vec3 deep = vec3(0.039, 0.180, 0.200);
-  vec3 aqua = vec3(0.078, 0.784, 0.761);
-  vec3 glow = vec3(0.369, 0.949, 0.890);
-  vec3 violet = vec3(0.545, 0.486, 1.0);
-  vec3 coral = vec3(1.0, 0.435, 0.380);
-  vec3 sun = vec3(1.0, 0.784, 0.341);
+  // Light Splash palette: foam base with Aqua Splash (Pantone 14-4812) washes.
+  vec3 foam = vec3(0.953, 0.984, 0.984);
+  vec3 splashLight = vec3(0.843, 0.945, 0.949);
+  vec3 aqua = vec3(0.522, 0.808, 0.820);
+  vec3 lilac = vec3(0.722, 0.663, 0.961);
+  vec3 coral = vec3(1.0, 0.541, 0.478);
+  vec3 sun = vec3(1.0, 0.824, 0.478);
 
-  vec3 col = mix(abyss, deep, smoothstep(0.1, 0.6, f));
-  col = mix(col, aqua, smoothstep(0.45, 0.85, f) * 0.85);
-  col = mix(col, violet, smoothstep(0.55, 0.95, length(q)) * 0.45);
-  col = mix(col, coral, smoothstep(0.75, 1.0, r.x) * 0.35);
+  vec3 col = mix(foam, splashLight, smoothstep(0.1, 0.6, f));
+  col = mix(col, aqua, smoothstep(0.45, 0.85, f) * 0.8);
+  col = mix(col, lilac, smoothstep(0.55, 0.95, length(q)) * 0.4);
+  col = mix(col, coral, smoothstep(0.75, 1.0, r.x) * 0.25);
   col = mix(col, sun, smoothstep(0.82, 1.0, r.y * q.x * 1.6) * 0.25);
-  col += glow * pow(smoothstep(0.6, 1.0, f), 3.0) * 0.6;
 
   // keep edges and the text area calm
-  float vign = smoothstep(1.25, 0.2, length(uv - vec2(0.62, 0.45)) * 1.4);
-  col = mix(abyss, col, vign * uIntensity);
+  float vign = smoothstep(1.25, 0.2, length(uv - vec2(0.72, 0.55)) * 1.4);
+  col = mix(foam, col, vign * uIntensity);
 
   gl_FragColor = vec4(col, 1.0);
 }

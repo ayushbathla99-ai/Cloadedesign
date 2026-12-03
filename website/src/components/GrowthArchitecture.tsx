@@ -59,7 +59,7 @@ export function GrowthArchitecture() {
               <span
                 aria-hidden="true"
                 className={`absolute inset-0 origin-left transition-transform duration-700 ease-out ${c.bg} ${isOpen ? "scale-x-100" : "scale-x-0"}`}
-                style={{ opacity: 0.16 }}
+                style={{ opacity: 0.35 }}
               />
 
               <button
@@ -153,7 +153,7 @@ export function GrowthArchitecture() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-glow">The foundation beneath all five</p>
             <p className="font-display mt-2 text-[clamp(2rem,4vw,3.6rem)] leading-none tracking-[-0.02em]">
-              {intelligenceLayer.name} <span className="accent text-gradient">({intelligenceLayer.tagline})</span>
+              {intelligenceLayer.name} <span className="accent text-gradient-dark">({intelligenceLayer.tagline})</span>
             </p>
           </div>
           <p className="max-w-sm text-sm text-white/60">{intelligenceLayer.summary}</p>
