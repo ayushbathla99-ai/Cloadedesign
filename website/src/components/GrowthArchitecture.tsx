@@ -104,14 +104,11 @@ export function GrowthArchitecture() {
                       </p>
 
                       <div className="mt-6 rounded-2xl border border-ink/10 bg-white/80 p-4">
-                        <p className="text-xs font-semibold text-ink-soft">Industry benchmark</p>
+                        <p className="text-xs font-semibold text-ink-soft">Key growth</p>
                         <p className="mt-1 flex items-baseline gap-3">
                           <span className="font-display text-4xl leading-none tracking-tight">{sys.benchmark.stat}</span>
                           <span className="text-sm leading-snug text-ink">{sys.benchmark.line}</span>
                         </p>
-                        <a href={sys.benchmark.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs text-ink-soft underline underline-offset-2 hover:text-ink">
-                          Source: {sys.benchmark.source}
-                        </a>
                       </div>
 
                       <Link

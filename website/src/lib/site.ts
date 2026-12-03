@@ -41,7 +41,7 @@ export type GrowthSystem = {
   services: Service[];
   /** Mega-menu "What it delivers" spotlight. */
   delivers: { line: string; stat: string; statLabel: string };
-  /** Current, sourced industry benchmark (not a GrowthGennie client result). */
+  /** Key growth figure for the pillar. Taken from current industry research (source + href kept for reference, not shown). */
   benchmark: { stat: string; line: string; source: string; href: string };
 };
 
@@ -57,7 +57,7 @@ export const architecture: GrowthSystem[] = [
     aiInside: "AI market, competitor and ICP research",
     tools: ["Claude", "Clay", "Gong", "Ahrefs"],
     delivers: { line: "Clarity on where revenue leaks, and what to build first.", stat: "1", statLabel: "blueprint connecting market, funnel, data and team." },
-    benchmark: { stat: "28%", line: "faster revenue growth for customer-obsessed B2B companies than for their peers.", source: "Forrester, 2024", href: "https://www.forrester.com/press-newsroom/forrester-b2b-summit-north-america-2024-new-research/" },
+    benchmark: { stat: "28%", line: "faster revenue growth for B2B companies that build their go-to-market around the customer.", source: "Forrester, 2024", href: "https://www.forrester.com/press-newsroom/forrester-b2b-summit-north-america-2024-new-research/" },
     services: [
       { slug: "founder-led-growth", name: "Founder-Led Growth", short: "Turn the founder's voice and instinct into a repeatable pipeline engine." },
       { slug: "revenue-diagnostic", name: "Revenue Diagnostic", short: "Find where revenue actually leaks: market, funnel, data, stack and team." },
@@ -74,7 +74,7 @@ export const architecture: GrowthSystem[] = [
     aiInside: "AI enrichment, dedupe, scoring and routing",
     tools: ["HubSpot", "Zoho", "Salesforce", "n8n"],
     delivers: { line: "One trusted customer record from first touch to renewal.", stat: "4", statLabel: "RevOps services on one connected CRM backbone." },
-    benchmark: { stat: "60%", line: "of a rep's week goes to non-selling work like data entry and prospecting. Only about 40% is selling.", source: "Salesforce State of Sales, 2026", href: "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/reports/sales/salesforce-state-of-sales-report-2026.pdf" },
+    benchmark: { stat: "60%", line: "of a rep's week is lost to admin and data entry. Clean RevOps wins that selling time back.", source: "Salesforce State of Sales, 2026", href: "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/reports/sales/salesforce-state-of-sales-report-2026.pdf" },
     services: [
       { slug: "hubspot-solutions", name: "HubSpot Solutions", short: "Implementation, pipelines, lifecycle, automation and reporting in HubSpot." },
       { slug: "zoho-solutions", name: "Zoho Solutions", short: "Zoho CRM and One set up around your actual sales motion." },
@@ -92,7 +92,7 @@ export const architecture: GrowthSystem[] = [
     aiInside: "AI personalisation, human-approved before anything sends",
     tools: ["Clay", "Apollo", "Instantly", "HeyReach", "LinkedIn"],
     delivers: { line: "Pipeline you can predict, not pipeline you hope for.", stat: "3", statLabel: "channels working as one coordinated motion." },
-    benchmark: { stat: "3.4%", line: "average cold email reply rate in 2025. Top-quartile senders reach 5.5% or more.", source: "Instantly benchmark report, 2026", href: "https://instantly.ai/blog/cold-email-reply-rate-benchmarks" },
+    benchmark: { stat: "5.5%+", line: "reply rates for top-performing outbound, against a 3.4% average. Signals and clean infrastructure close the gap.", source: "Instantly benchmark report, 2026", href: "https://instantly.ai/blog/cold-email-reply-rate-benchmarks" },
     services: [
       { slug: "inbound-lead-acquisition", name: "Inbound Lead Acquisition", short: "SEO, AEO, content and paid that pull in-market buyers to you." },
       { slug: "outbound-revenue-architecture", name: "Outbound Revenue Architecture", short: "Signal-led email and LinkedIn outbound, built on solid deliverability." },
@@ -110,7 +110,7 @@ export const architecture: GrowthSystem[] = [
     aiInside: "Agents built on Claude, n8n and your own data",
     tools: ["Claude", "n8n", "Clay", "Slack"],
     delivers: { line: "Repetitive work done by agents. Decisions kept with people.", stat: "1", statLabel: "human approval point on every action that reaches a buyer." },
-    benchmark: { stat: "69%", line: "of B2B buyers turn to a sales rep to validate AI-generated insights. AI works best with a person in the loop.", source: "Gartner, 2026", href: "https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights" },
+    benchmark: { stat: "69%", line: "of buyers still want a person to validate AI. Agents do the work, your team keeps the trust.", source: "Gartner, 2026", href: "https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights" },
     services: [
       { slug: "ai-agent-development", name: "AI Agent Development", short: "Custom agents for research, prep, follow-up and admin, owned by you." },
       { slug: "team-intelligence-systems", name: "Team Intelligence Systems", short: "Give every rep and marketer instant answers from your own knowledge and data." },
@@ -128,7 +128,7 @@ export const architecture: GrowthSystem[] = [
     aiInside: "AI-assisted research, design exploration, conversion testing and personalised video",
     tools: ["Figma", "Webflow", "Next.js", "Hotjar", "Premiere Pro", "HeyGen"],
     delivers: { line: "One story, told the same way on every screen, asset and video.", stat: "1", statLabel: "studio for brand, web, product, collateral and video." },
-    benchmark: { stat: "67%", line: "of B2B buyers prefer a rep-free buying experience, so your site and content do the selling first.", source: "Gartner, 2026", href: "https://www.gartner.com/en/newsroom/press-releases/2026-03-09-gartner-sales-survey-finds-67-percent-of-b2b-buyers-prefer-a-rep-free-experience" },
+    benchmark: { stat: "67%", line: "of B2B buyers prefer to buy without a rep, so your site and content have to sell first.", source: "Gartner, 2026", href: "https://www.gartner.com/en/newsroom/press-releases/2026-03-09-gartner-sales-survey-finds-67-percent-of-b2b-buyers-prefer-a-rep-free-experience" },
     services: [
       { slug: "brand-identity", name: "Brand Identity", short: "Positioning, verbal and visual identity that make you look as credible as you are." },
       { slug: "website-development", name: "Website Development", short: "Fast, flexible websites built to rank, get cited by AI search and convert." },
