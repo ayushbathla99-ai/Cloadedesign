@@ -244,3 +244,10 @@ svg text[font-weight="700"], svg text[font-weight="600"] { font-family: var(--fo
 /* Family layouts that opt out of the serif headline (Demand Gen poster, Agentic ops room). */
 .head-poster { font-family: var(--font-body); font-weight: 800; letter-spacing: -0.045em; }
 .head-sans { font-family: var(--font-body); font-weight: 600; letter-spacing: -0.035em; }
+
+/* Home hero, variant B (dark gradient): light Aqua Splash into splash red */
+[data-v="b"] .text-gradient {
+  background: linear-gradient(100deg, #85ced1, #d7f1f2 50%, #ff5a5f);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
