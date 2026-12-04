@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { GrowthArchitecture } from "@/components/GrowthArchitecture";
 import { AquaLiquid } from "@/components/AquaLiquid";
-import { HeroVariant } from "@/components/HeroVariant";
 import { LiquidCanvas } from "@/components/LiquidCanvas";
 import { SystemFlow } from "@/components/SystemFlow";
 import { SystemMap } from "@/components/SystemMap";
@@ -85,48 +84,46 @@ export default function Home() {
   return (
     <>
       {/* ───────────── HERO ───────────── */}
-      <section id="hero" data-v="a" className="group relative flex min-h-[100svh] flex-col overflow-hidden bg-mist text-ink transition-colors duration-700 data-[v=b]:bg-abyss data-[v=b]:text-white">
-        <HeroVariant />
-        {/* Liquid background in Aqua Splash (Pantone 14-4812 TCX) with splash-red currents */}
+      <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-mist text-ink">
+        {/* Liquid background in Aqua Splash (Pantone 14-4812 TCX) and its gradient */}
         <div className="absolute inset-0">
           <AquaLiquid />
         </div>
         {/* soft wash under the headline so the copy stays readable */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(243_251_251/0.92)_0%,rgb(243_251_251/0.7)_45%,rgb(243_251_251/0.1)_75%)] transition-opacity duration-700 group-data-[v=b]:opacity-0" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(4_25_29/0.9)_0%,rgb(4_25_29/0.6)_45%,rgb(4_25_29/0)_78%)] opacity-0 transition-opacity duration-700 group-data-[v=b]:opacity-100" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(243_251_251/0.92)_0%,rgb(243_251_251/0.7)_45%,rgb(243_251_251/0.1)_75%)]" />
 
         <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pb-10 pt-28 sm:px-10">
-          <div className="fade-in mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft group-data-[v=b]:text-white/70">
+          <div className="fade-in mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">
             <span className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-aqua-700 group-data-[v=b]:bg-aqua" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-aqua-700" />
               AI-native GTM implementation
             </span>
-            <span className="h-px w-10 bg-ink/25 group-data-[v=b]:bg-white/30" />
+            <span className="h-px w-10 bg-ink/25" />
             <span>For B2B teams</span>
           </div>
 
           <h1 className="rise leading-[0.9]">
             <span className="text-[clamp(3rem,8.4vw,8.8rem)]">Strategy. Execution.</span>
             <span className="accent text-gradient pr-4 text-[clamp(3.4rem,9.6vw,10rem)]">Intelligence.</span>
-            <span className="text-[clamp(2.2rem,5.4vw,5.6rem)] text-ink/80 group-data-[v=b]:text-white/80">Built as one growth system.</span>
+            <span className="text-[clamp(2.2rem,5.4vw,5.6rem)] text-ink/80">Built as one growth system.</span>
           </h1>
 
           <div className="fade-in mt-10 flex flex-wrap items-end justify-between gap-8">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={site.bookingHref}
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-sm font-semibold text-white transition hover:bg-aqua-700 group-data-[v=b]:bg-aqua group-data-[v=b]:text-ink group-data-[v=b]:hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-sm font-semibold text-white transition hover:bg-aqua-700"
               >
                 Book a GTM System Audit <Arrow />
               </Link>
               <a
                 href="#system"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-white/60 px-7 py-4 text-sm font-semibold text-ink backdrop-blur transition hover:border-aqua-700 hover:text-aqua-700 group-data-[v=b]:border-white/30 group-data-[v=b]:bg-white/5 group-data-[v=b]:text-white group-data-[v=b]:hover:border-aqua group-data-[v=b]:hover:text-aqua"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-white/60 px-7 py-4 text-sm font-semibold text-ink backdrop-blur transition hover:border-aqua-700 hover:text-aqua-700"
               >
                 See how the system works ↓
               </a>
             </div>
-            <p className="max-w-md text-base leading-relaxed text-ink-soft sm:text-lg group-data-[v=b]:text-white/75">
+            <p className="max-w-md text-base leading-relaxed text-ink-soft sm:text-lg">
               We design and implement your revenue system: signals, data, outbound, ABM, content and CRM, wired together with AI
               in every layer. Your team runs it. You own it.
             </p>
@@ -134,10 +131,10 @@ export default function Home() {
         </div>
 
         {/* live system feed */}
-        <div className="relative border-t border-ink/10 bg-white/70 py-3 backdrop-blur group-data-[v=b]:border-white/10 group-data-[v=b]:bg-[#04191d]/70">
+        <div className="relative border-t border-ink/10 bg-white/70 py-3 backdrop-blur">
           <div className="flex w-max animate-marquee gap-10 pr-10 font-mono text-xs">
             {[...ticker, ...ticker].map(([kind, color, text], i) => (
-              <span key={i} className="flex items-center gap-2 whitespace-nowrap text-ink-soft group-data-[v=b]:text-white/60">
+              <span key={i} className="flex items-center gap-2 whitespace-nowrap text-ink-soft">
                 <span className={`h-1.5 w-1.5 rounded-full ${splash[color].dot}`} />
                 <span className={splash[color].text}>{kind}</span> {text}
               </span>

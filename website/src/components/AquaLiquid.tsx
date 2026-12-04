@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 // Full-bleed liquid background in Aqua Splash (Pantone 14-4812 TCX, #85CED1).
 // A glossy, slowly flowing liquid surface: the colour sits in soft layers (deep → aqua → foam)
-// with thin splash-red currents running through it. No objects, just liquid.
+// with deep-tide currents running through it. One colour family, no objects, just liquid.
 
 const VERT = `
 attribute vec2 p;
@@ -16,7 +16,6 @@ precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uMouse;
-uniform float uDark;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
@@ -56,47 +55,46 @@ void main() {
   float hy = height(p + vec2(0.0, e), t);
   vec3 n = normalize(vec3((h - hx) / e * 0.55, (h - hy) / e * 0.55, 1.0));
 
-  // Aqua Splash in layers: deep tide, aqua, light splash, foam
+  // One colour family: Aqua Splash (Pantone 14-4812) and its gradient from foam down to deep tide.
+  vec3 ink   = vec3(0.016, 0.098, 0.114);
   vec3 abyss = vec3(0.043, 0.247, 0.278);
   vec3 deep  = vec3(0.055, 0.369, 0.400);
+  vec3 mid   = vec3(0.243, 0.596, 0.616);
   vec3 aqua  = vec3(0.522, 0.808, 0.820);
   vec3 light = vec3(0.780, 0.925, 0.930);
   vec3 foam  = vec3(0.953, 0.984, 0.984);
-  vec3 red   = vec3(0.93, 0.13, 0.16);
 
+  // colour-only gradient across the screen: lighter bottom left, deeper top right
+  float g = clamp(0.62 * uv.x + 0.55 * uv.y - 0.25, 0.0, 1.0);
+
+  // same layers as before, now in the Aqua Splash gradient
   float k = smoothstep(0.22, 0.78, h);
   vec3 col = mix(deep, aqua, smoothstep(0.0, 0.38, k));
   col = mix(col, light, smoothstep(0.38, 0.7, k));
   col = mix(col, foam, smoothstep(0.72, 1.0, k));
   col = mix(abyss, col, smoothstep(0.0, 0.12, k));
+  col = mix(col, col * mix(vec3(1.0), mid / aqua, 0.5), g * 0.6);
 
-  // B: dark gradient in the same family (near-black tide → abyss → deep → aqua crests)
-  vec3 ink = vec3(0.016, 0.098, 0.114);
-  vec3 dcol = mix(ink, abyss, smoothstep(0.0, 0.35, k));
-  dcol = mix(dcol, deep, smoothstep(0.35, 0.7, k));
-  dcol = mix(dcol, aqua, smoothstep(0.7, 1.0, k) * 0.85);
-  col = mix(col, dcol, uDark);
-
-  // layer edges: thin bright rims where one layer folds over the next
+  // same layer edges
   float band = fract(h * 7.0);
   col += vec3(1.0) * smoothstep(0.92, 1.0, band) * 0.08;
 
-  // splash-red currents along two contour lines
-  float w = fwidthless(h);
+  // same currents (same lines, same width), coloured with the gradient instead of red
   float red1 = smoothstep(0.0065, 0.0, abs(h - 0.50));
   float red2 = smoothstep(0.0035, 0.0, abs(h - 0.66)) * 0.75;
-  float redAmt = max(red1, red2);
+  float cur = max(red1, red2);
+  vec3 current = mix(mid, mix(deep, ink, 0.5), g);
 
   // gloss
   vec3 l = normalize(vec3(-0.45, 0.6, 0.75));
   vec3 v = vec3(0.0, 0.0, 1.0);
   float dif = clamp(dot(n, l), 0.0, 1.0);
   col *= 0.78 + 0.32 * dif;
-  col = mix(col, red * (0.75 + 0.35 * dif), redAmt);
+  col = mix(col, current * (0.75 + 0.35 * dif), cur);
   float spec = pow(clamp(dot(reflect(-l, n), v), 0.0, 1.0), 48.0);
-  col += mix(vec3(1.0), aqua + 0.3, uDark) * spec * mix(0.55, 0.45, uDark);
+  col += vec3(1.0) * spec * 0.55;
   float fres = pow(1.0 - n.z, 2.0);
-  col = mix(col, mix(foam, aqua, uDark), fres * mix(0.35, 0.25, uDark));
+  col = mix(col, foam, fres * 0.35);
 
   gl_FragColor = vec4(col, 1.0);
 }
@@ -144,9 +142,6 @@ export function AquaLiquid({ className = "" }: { className?: string }) {
     const uRes = gl.getUniformLocation(prog, "uRes");
     const uTime = gl.getUniformLocation(prog, "uTime");
     const uMouse = gl.getUniformLocation(prog, "uMouse");
-    const uDark = gl.getUniformLocation(prog, "uDark");
-    const host = canvas.closest<HTMLElement>("[data-v]");
-    let dark = host?.dataset.v === "b" ? 1 : 0;
 
     // Soft field: render below native resolution, the browser upscales smoothly.
     const scale = 0.6;
@@ -181,8 +176,6 @@ export function AquaLiquid({ className = "" }: { className?: string }) {
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, ((now - start) / 1000) * speed);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
-      dark += ((host?.dataset.v === "b" ? 1 : 0) - dark) * 0.08;
-      gl.uniform1f(uDark, dark);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     raf = requestAnimationFrame(frame);
