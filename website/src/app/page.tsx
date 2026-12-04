@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { GrowthArchitecture } from "@/components/GrowthArchitecture";
+import { AquaSplash3D } from "@/components/AquaSplash3D";
 import { LiquidCanvas } from "@/components/LiquidCanvas";
 import { SystemFlow } from "@/components/SystemFlow";
 import { SystemMap } from "@/components/SystemMap";
@@ -91,10 +92,17 @@ export default function Home() {
           <span />
         </div>
         <div className="absolute inset-0">
-          <LiquidCanvas />
+          <LiquidCanvas intensity={0.45} />
         </div>
         <div className="grid-bg-light mask-fade pointer-events-none absolute inset-0 opacity-70" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-mist via-mist/10 to-mist/30" />
+
+        {/* 3D liquid splash in Aqua Splash (Pantone 14-4812 TCX) */}
+        <div className="pointer-events-none absolute -right-[30%] top-[10%] h-[42%] w-[110%] opacity-70 sm:-right-[6%] sm:top-8 sm:h-[70%] sm:w-[60%] sm:opacity-100 lg:right-0 lg:w-[46%]" aria-hidden="true">
+          <div className="absolute bottom-[6%] left-1/2 h-[9%] w-[52%] -translate-x-1/2 rounded-[50%] bg-aqua-700/25 blur-2xl" />
+          <div className="absolute inset-[12%] rounded-full bg-aqua/40 blur-3xl" />
+          <AquaSplash3D className="relative" />
+        </div>
 
         <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pb-10 pt-28 sm:px-10">
           <div className="fade-in mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">
