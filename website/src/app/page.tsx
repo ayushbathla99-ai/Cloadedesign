@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { GrowthArchitecture } from "@/components/GrowthArchitecture";
 import { Gennie, pillarGennie } from "@/components/Gennie";
-import { HeroAurora } from "@/components/HeroAurora";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { LiquidCanvas } from "@/components/LiquidCanvas";
 import { SystemFlow } from "@/components/SystemFlow";
 import { SystemMap } from "@/components/SystemMap";
@@ -86,8 +86,8 @@ export default function Home() {
     <>
       {/* ───────────── HERO ───────────── */}
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#041b20] text-white">
-        {/* Dark aurora field in the Aqua Splash family */}
-        <HeroAurora />
+        {/* Original hero backgrounds: genie smoke / signal to system / living type */}
+        <HeroBackdrop />
 
         <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pb-10 pt-28 sm:px-10">
           <div className="fade-in mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-white/60">
