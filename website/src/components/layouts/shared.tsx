@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Gennie, pillarGennie } from "@/components/Gennie";
 import type { ReactNode } from "react";
 import { Arrow } from "@/components/ui";
 import { Connects, FaqSection, FormCta } from "@/components/page/blocks";
@@ -32,7 +33,9 @@ export function crumbsFor(p: LayoutProps) {
 /** Breadcrumb in the colours of the surface it sits on. */
 export function Trail({ p, dark = false }: { p: LayoutProps; dark?: boolean }) {
   const items = crumbsFor(p);
+  const g = pillarGennie[p.system.slug];
   return (
+    <div className="flex flex-wrap items-center justify-between gap-4">
     <nav aria-label="Breadcrumb" className={`text-sm ${dark ? "text-white/55" : "text-ink-soft"}`}>
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((it, i) => (
@@ -49,6 +52,23 @@ export function Trail({ p, dark = false }: { p: LayoutProps; dark?: boolean }) {
         ))}
       </ol>
     </nav>
+    {g && (
+      <Link
+        href={`/growth-architecture/${p.system.slug}`}
+        className={`group inline-flex items-center gap-2 rounded-full border py-1 pl-1 pr-4 text-xs font-semibold transition ${
+          dark ? "border-white/15 bg-white/5 text-white/80 hover:border-white/40" : "border-ink/10 bg-white/80 text-ink hover:border-ink/30"
+        }`}
+      >
+        <span className="flex h-11 w-11 items-center justify-center overflow-visible rounded-full bg-white/90">
+          <Gennie pose="wave" tool={g.tool} color={p.system.color} size={34} className="transition group-hover:-translate-y-0.5" />
+        </span>
+        <span>
+          <span className="block text-[10px] uppercase tracking-[0.14em] opacity-60">Part of {p.system.name}</span>
+          Gennie brings {g.label}
+        </span>
+      </Link>
+    )}
+    </div>
   );
 }
 

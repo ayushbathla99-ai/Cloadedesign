@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaqSection, FormCta, H2, Label, Marquee, PageHero, ProcessSteps, Wrap } from "@/components/page/blocks";
 import { ArtifactWindow } from "@/components/page/signature";
+import { Gennie, pillarGennie } from "@/components/Gennie";
 import { Arrow } from "@/components/ui";
 import { signatures } from "@/lib/content/signature";
 import { splash } from "@/lib/colors";
@@ -43,6 +44,10 @@ export default async function PillarPage({ params }: PageProps<"/growth-architec
         color={sys.color}
         secondary={{ href: "#services", label: `${sys.services.length} services inside ↓` }}
         aside={
+          <div className="relative mt-28 lg:mt-0">
+          <div className="pointer-events-none absolute -top-24 right-24 z-10 sm:right-28">
+            <Gennie pose="wave" tool={pillarGennie[sys.slug]?.tool} color={sys.color} size={120} float title={`Gennie with ${pillarGennie[sys.slug]?.label}, the ${sys.name} Gennie`} />
+          </div>
           <ArtifactWindow
             color={sys.color}
             a={{
@@ -53,6 +58,7 @@ export default async function PillarPage({ params }: PageProps<"/growth-architec
               foot: `AI inside: ${sys.aiInside}`,
             }}
           />
+          </div>
         }
       >
         <div className="fade-in mt-14 grid gap-8 border-t border-ink/15 pt-8 sm:grid-cols-[1.4fr_1fr_1fr]">

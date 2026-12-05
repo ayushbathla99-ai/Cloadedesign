@@ -10,7 +10,7 @@ sed -i 's/^  "use cache";$//' src/components/Footer.tsx   # cacheComponents is o
 rm -rf out preview-dist
 PREVIEW_EXPORT=1 npx next build >/dev/null
 mkdir -p preview-dist
-cp out/favicon.ico preview-dist/
+cp out/icon.svg preview-dist/
 cp -r out/_next preview-dist/nx
 find preview-dist/nx -name '_*' -delete
 python3 scripts/relink.py out preview-dist

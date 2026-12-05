@@ -245,3 +245,11 @@ svg text[font-weight="700"], svg text[font-weight="600"] { font-family: var(--fo
 .head-poster { font-family: var(--font-body); font-weight: 800; letter-spacing: -0.045em; }
 .head-sans { font-family: var(--font-body); font-weight: 600; letter-spacing: -0.035em; }
 
+
+/* Gennie mascot: a slow float, like smoke */
+@keyframes gennie-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+.gennie-float { animation: gennie-float 5s ease-in-out infinite; transform-origin: 50% 80%; }
+@media (prefers-reduced-motion: reduce) { .gennie-float { animation: none; } }

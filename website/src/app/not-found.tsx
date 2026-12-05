@@ -1,3 +1,4 @@
+import { Gennie } from "@/components/Gennie";
 import { Accent, Arrow, Button, Container, Eyebrow, Heading } from "@/components/ui";
 
 export default function NotFound() {
@@ -6,6 +7,9 @@ export default function NotFound() {
       <div className="grid-bg-light mask-fade pointer-events-none absolute inset-0" />
       <div className="splash pointer-events-none absolute inset-0" />
       <Container className="relative max-w-3xl text-center">
+        <div className="mb-6 flex justify-center">
+          <Gennie pose="think" size={130} float title="Gennie, thinking" />
+        </div>
         <Eyebrow>Page in progress</Eyebrow>
         <Heading as="h1">
           This page is still being <Accent>engineered</Accent>.

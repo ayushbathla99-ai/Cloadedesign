@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Gennie } from "@/components/Gennie";
 
 const field =
   "w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/60 focus:border-aqua-700 focus:ring-2 focus:ring-aqua/40";
@@ -25,6 +26,7 @@ export function LeadForm({
   if (sent) {
     return (
       <div className="rounded-3xl border border-line bg-white p-10 text-ink shadow-[0_30px_80px_-40px_rgb(14_94_102/0.5)]">
+        <Gennie pose="cheer" size={96} float className="mb-4" title="Gennie celebrating" />
         <p className="text-2xl font-semibold">
           Thanks, that&apos;s everything we need.
         </p>

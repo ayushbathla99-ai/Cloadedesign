@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { GrowthArchitecture } from "@/components/GrowthArchitecture";
+import { Gennie, pillarGennie } from "@/components/Gennie";
 import { AquaLiquid } from "@/components/AquaLiquid";
 import { LiquidCanvas } from "@/components/LiquidCanvas";
 import { SystemFlow } from "@/components/SystemFlow";
 import { SystemMap } from "@/components/SystemMap";
 import { Arrow } from "@/components/ui";
 import { splash } from "@/lib/colors";
-import { faqs, site, tools } from "@/lib/site";
+import { architecture, faqs, site, tools } from "@/lib/site";
 
 // Live events from a running GTM system (illustrative, not client data).
 const ticker = [
@@ -255,6 +256,39 @@ export default function Home() {
               <span className="mt-2 block font-mono text-xs uppercase tracking-wider text-aqua-700">Hover or tap a pillar to look inside ↓</span>
             </p>
           </div>
+
+          {/* Meet Gennie: one character, a different tool per pillar */}
+          <div data-reveal className="mt-14 grid items-center gap-8 overflow-hidden rounded-[2rem] bg-light-aqua p-6 sm:p-10 lg:grid-cols-12">
+            <div className="flex items-center gap-6 lg:col-span-4">
+              <Gennie pose="wave" size={120} float title="Gennie, the GrowthGennie genie" className="shrink-0" />
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-aqua-700">Meet Gennie</p>
+                <p className="mt-2 text-2xl font-semibold leading-tight tracking-tight">One genie. Five jobs.</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                  Gennie is your whole growth system at work. Each pillar hands it a different tool, so you always know which part of
+                  the engine is moving.
+                </p>
+              </div>
+            </div>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-5 lg:col-span-8">
+              {architecture.map((sys) => {
+                const g = pillarGennie[sys.slug];
+                return (
+                  <li key={sys.slug}>
+                    <Link
+                      href={`/growth-architecture/${sys.slug}`}
+                      className="group flex h-full flex-col items-center rounded-2xl bg-white/80 px-3 pb-4 pt-3 text-center transition hover:-translate-y-1 hover:bg-white hover:shadow-[0_14px_34px_-16px_rgb(11_34_38/0.35)]"
+                    >
+                      <Gennie pose="wave" tool={g?.tool} color={sys.color} size={76} className="transition duration-500 group-hover:-rotate-3" />
+                      <span className={`mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] ${splash[sys.color].text}`}>{g?.label}</span>
+                      <span className="mt-1 text-sm font-semibold leading-tight">{sys.name}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
           <GrowthArchitecture />
         </div>
       </section>

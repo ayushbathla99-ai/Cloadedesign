@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { splash } from "@/lib/colors";
 import { architecture, intelligenceLayer } from "@/lib/site";
+import { Gennie, pillarGennie } from "./Gennie";
 import { Arrow } from "./ui";
 
 /**
@@ -54,6 +55,7 @@ export function GrowthArchitecture() {
         {architecture.map((sys, i) => {
           const c = splash[sys.color];
           const isOpen = open === i;
+          const g = pillarGennie[sys.slug];
           return (
             <li key={sys.slug} data-reveal data-reveal-delay={i * 60} onMouseEnter={() => setOpen(i)} className="relative border-t border-ink/20">
               <span
@@ -83,7 +85,10 @@ export function GrowthArchitecture() {
                     {sys.name}
                   </span>
                 </span>
-                <span className="hidden justify-self-end sm:col-span-2 sm:flex">
+                <span className="hidden items-center gap-3 justify-self-end sm:col-span-2 sm:flex">
+                  <span className={`transition duration-500 ${isOpen ? "-translate-y-1 scale-110" : "opacity-80 grayscale-[35%]"}`}>
+                    <Gennie pose={isOpen ? "cheer" : "wave"} tool={g?.tool} color={sys.color} size={54} />
+                  </span>
                   <span className={`flex h-12 w-12 items-center justify-center rounded-full border border-ink/40 transition duration-500 ${isOpen ? "rotate-90 bg-ink text-white" : ""}`}>
                     <Arrow />
                   </span>
@@ -97,6 +102,15 @@ export function GrowthArchitecture() {
                 <div className="overflow-hidden">
                   <div className="grid gap-8 px-2 pb-10 sm:grid-cols-12 sm:px-4">
                     <div className="sm:col-span-4 sm:col-start-2">
+                      {g && (
+                        <div className="mb-5 flex items-center gap-4 rounded-2xl border border-ink/10 bg-white/80 p-3 pr-4">
+                          <Gennie pose="wave" tool={g.tool} color={sys.color} size={64} float />
+                          <p className="text-sm leading-snug text-ink">
+                            <span className={`block text-xs font-semibold uppercase tracking-[0.14em] ${c.text}`}>Gennie brings {g.label}</span>
+                            {g.line}
+                          </p>
+                        </div>
+                      )}
                       <p className="text-ink-soft">{sys.summary}</p>
                       <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs text-ink">
                         <span className={`h-1.5 w-1.5 animate-pulse rounded-full ${c.dot}`} />
