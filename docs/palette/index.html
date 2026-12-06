@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GrowthGennie · Aqua Splash palette proposal</title>
+<style>
+  :root {
+    --splash: #85CED1;   /* Pantone 14-4812 Aqua Splash, Color of the Year 2027 */
+    --splash-light: #D7F1F2;
+    --foam: #F3FBFB;
+    --lagoon: #0E5E66;
+    --tide: #0B3F47;
+    --ink: #0F2A33;
+    --ink-soft: #4A6670;
+    --lilac: #B8A9F5;
+    --coral: #FF8A7A;
+    --sun: #FFD27A;
+    --lime: #C6EB8A;
+    --luminous: #2E5BFF;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--foam); color: var(--ink); line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 56px 24px 96px; }
+  .eyebrow { font: 600 12px/1 ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--lagoon); }
+  h1 { font: 400 clamp(2.4rem, 5vw, 4rem)/1.02 Georgia, serif; letter-spacing: -.02em; margin-top: 14px; }
+  h1 em { color: var(--lagoon); }
+  h2 { font: 400 2rem/1.1 Georgia, serif; letter-spacing: -.01em; margin: 64px 0 8px; }
+  p.lede { max-width: 640px; color: var(--ink-soft); margin-top: 14px; font-size: 1.1rem; }
+  .hero-swatch { margin-top: 36px; border-radius: 28px; padding: 40px; background: var(--splash); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; position: relative; overflow: hidden; }
+  .hero-swatch::after { content: ""; position: absolute; width: 420px; height: 420px; right: -120px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.65), transparent 65%); }
+  .hero-swatch b { font: 400 3rem/1 Georgia, serif; display: block; }
+  .hero-swatch code { font: 500 14px ui-monospace, monospace; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 20px; }
+  .sw { border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid rgba(15,42,51,.08); }
+  .sw .chip { height: 96px; }
+  .sw .meta { padding: 12px 14px 14px; }
+  .sw .meta b { display: block; font-size: 14px; }
+  .sw .meta code { font: 12px ui-monospace, monospace; color: var(--ink-soft); }
+  .sw .meta span { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  @media (max-width: 860px) { .options { grid-template-columns: 1fr; } .hero-swatch { grid-template-columns: 1fr; } }
+  .opt { border-radius: 24px; overflow: hidden; border: 1px solid rgba(15,42,51,.1); background: #fff; }
+  .opt header { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(15,42,51,.08); }
+  .opt header b { font-size: 15px; }
+  .tag { font: 600 11px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: var(--splash-light); color: var(--lagoon); }
+  .mock { padding: 28px; position: relative; overflow: hidden; min-height: 330px; }
+  .mock .nav { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 34px; }
+  .mock .logo { font-weight: 700; font-size: 17px; }
+  .mock .btn { display: inline-block; padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 13px; }
+  .mock h3 { font: 400 2.1rem/1 Georgia, serif; letter-spacing: -.02em; position: relative; }
+  .mock h3 i { font-style: italic; }
+  .mock p { font-size: 14px; margin-top: 12px; max-width: 340px; position: relative; }
+  .mock .row { display: flex; gap: 8px; margin-top: 20px; position: relative; }
+  .mock .pill { width: 54px; height: 10px; border-radius: 99px; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(40px); opacity: .7; }
+  .card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; position: relative; }
+  .card-row div { border-radius: 14px; padding: 12px; font-size: 12px; font-weight: 600; }
+  .notes { margin-top: 12px; padding: 0 20px 20px; font-size: 14px; color: var(--ink-soft); }
+  .notes li { margin-top: 6px; }
+  .rules { margin-top: 20px; display: grid; gap: 10px; }
+  .rules div { background: #fff; border: 1px solid rgba(15,42,51,.08); border-radius: 16px; padding: 14px 18px; display: flex; gap: 14px; align-items: center; font-size: 14px; }
+  .rules .dot { width: 34px; height: 34px; border-radius: 10px; flex: none; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  footer { margin-top: 56px; font-size: 13px; color: var(--ink-soft); }
+  footer a { color: var(--lagoon); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">GrowthGennie · Colour proposal for approval</p>
+  <h1>An <em>Aqua Splash</em> palette, lighter and brighter than today's dark site.</h1>
+  <p class="lede">Built around Pantone's Color of the Year 2027, <b>Aqua Splash (14-4812, #85CED1)</b>. The near-black sections go away. The page becomes light and airy, with deep lagoon teal for depth and soft splash colours for the five pillars.</p>
+
+  <div class="hero-swatch">
+    <div>
+      <p class="eyebrow" style="color:var(--tide)">Hero colour</p>
+      <b>Aqua Splash</b>
+      <code>PANTONE 14-4812 · #85CED1 · RGB 133 206 209</code>
+    </div>
+    <code style="position:relative">Text on it: Ink #0F2A33 (passes contrast)</code>
+  </div>
+
+  <h2>The palette</h2>
+  <p class="lede" style="margin-top:4px">Six base colours plus five splash accents, one per pillar.</p>
+  <div class="grid">
+    <div class="sw"><div class="chip" style="background:var(--foam);border-bottom:1px solid #e3eeee"></div><div class="meta"><b>Foam</b><code>#F3FBFB</code><span>Page background</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--splash-light)"></div><div class="meta"><b>Splash Light</b><code>#D7F1F2</code><span>Section tints, cards</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--splash)"></div><div class="meta"><b>Aqua Splash</b><code>#85CED1</code><span>Hero, highlights, buttons</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--lagoon)"></div><div class="meta"><b>Deep Lagoon</b><code>#0E5E66</code><span>Accent text, links, depth</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--tide)"></div><div class="meta"><b>Deep Tide</b><code>#0B3F47</code><span>Replaces the black sections</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Ink</b><code>#0F2A33</code><span>Body text and headlines</span></div></div>
+  </div>
+  <div class="grid">
+    <div class="sw"><div class="chip" style="background:var(--lime)"></div><div class="meta"><b>01 · Lime Splash</b><code>#C6EB8A</code><span>Revenue Architecture</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--lilac)"></div><div class="meta"><b>02 · Lilac Splash</b><code>#B8A9F5</code><span>Revenue Operations</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--sun)"></div><div class="meta"><b>03 · Sun Splash</b><code>#FFD27A</code><span>Revenue Assets</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--coral)"></div><div class="meta"><b>04 · Coral Splash</b><code>#FF8A7A</code><span>Demand Generation</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--splash)"></div><div class="meta"><b>05 · Aqua Splash</b><code>#85CED1</code><span>Agentic Operations</span></div></div>
+    <div class="sw"><div class="chip" style="background:var(--luminous)"></div><div class="meta"><b>Luminous Blue</b><code>#2E5BFF</code><span>Optional pop (WGSN 2027)</span></div></div>
+  </div>
+
+  <h2>Two ways to use it</h2>
+  <p class="lede" style="margin-top:4px">Pick one, or tell me what to mix.</p>
+  <div class="options">
+    <div class="opt">
+      <header><b>A · Light Splash</b><span class="tag">Recommended</span></header>
+      <div class="mock" style="background:var(--foam)">
+        <span class="blob" style="width:260px;height:260px;background:var(--splash);right:-60px;top:-40px"></span>
+        <span class="blob" style="width:180px;height:180px;background:var(--lilac);right:120px;top:120px;opacity:.45"></span>
+        <div class="nav" style="position:relative"><span class="logo" style="color:var(--ink)">Growth<span style="color:var(--lagoon)">Gennie</span></span><span class="btn" style="background:var(--ink);color:#fff">Book a call</span></div>
+        <h3 style="color:var(--ink)">Strategy. Execution.<br><i style="color:var(--lagoon)">Intelligence.</i></h3>
+        <p style="color:var(--ink-soft)">Built as one growth system. Light, fresh and premium, with aqua splashes behind the hero.</p>
+        <div class="card-row">
+          <div style="background:var(--lime)">01 Plan</div><div style="background:var(--lilac)">02 Operate</div><div style="background:var(--sun)">03 Build</div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li>Whole site light: Foam and Splash Light backgrounds.</li>
+        <li>Deep Tide used only for the footer and one feature band.</li>
+        <li>Closest to "aqua splash": bright, optimistic, modern.</li>
+      </ul>
+    </div>
+    <div class="opt">
+      <header><b>B · Lagoon Depth</b><span class="tag" style="background:#e9e6ff;color:#5a48c8">Richer</span></header>
+      <div class="mock" style="background:linear-gradient(160deg,var(--lagoon),var(--tide))">
+        <span class="blob" style="width:280px;height:280px;background:var(--splash);right:-80px;top:-60px;opacity:.55"></span>
+        <span class="blob" style="width:160px;height:160px;background:var(--coral);left:40px;bottom:-40px;opacity:.35"></span>
+        <div class="nav" style="position:relative"><span class="logo" style="color:#fff">Growth<span style="color:var(--splash)">Gennie</span></span><span class="btn" style="background:var(--splash);color:var(--ink)">Book a call</span></div>
+        <h3 style="color:#fff">Strategy. Execution.<br><i style="color:var(--splash)">Intelligence.</i></h3>
+        <p style="color:rgba(255,255,255,.75)">Built as one growth system. Teal depth instead of black, with Aqua Splash glowing on top.</p>
+        <div class="card-row">
+          <div style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)">01 Plan</div><div style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)">02 Operate</div><div style="background:var(--splash);color:var(--ink)">03 Build</div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li>Hero and system sections in Deep Lagoon to Deep Tide teal, never black.</li>
+        <li>Content sections switch to Foam / Splash Light.</li>
+        <li>Keeps some drama from the current design, in a fresher tone.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Rules I'll follow</h2>
+  <div class="rules">
+    <div><span class="dot" style="background:var(--splash);color:var(--ink)">Aa</span>Aqua Splash is a fill colour (backgrounds, buttons, glows). Text on it is always Ink.</div>
+    <div><span class="dot" style="background:#fff;color:var(--lagoon);border:1px solid #dbe9ea">Aa</span>Coloured text uses Deep Lagoon, which reads clearly on light backgrounds.</div>
+    <div><span class="dot" style="background:var(--tide);color:#fff">Aa</span>No pure black anywhere. The darkest colour is Deep Tide teal.</div>
+    <div><span class="dot" style="background:linear-gradient(135deg,var(--lime),var(--lilac),var(--sun),var(--coral),var(--splash))"></span>Splash accents only mark the five pillars, so colour always means something.</div>
+  </div>
+
+  <footer>
+    Sources: <a href="https://www.pantone.com/cotton-swatch-card-aqua-splash-14-4812x/">Pantone Aqua Splash 14-4812 swatch card</a> ·
+    <a href="https://coloracci.ai/blog/pantone-color-of-the-year-2027">Pantone Color of the Year 2027: Aqua Splash</a> ·
+    <a href="https://www.wgsn.com/en/wgsn/press/press-releases/wgsn-and-coloro-reveal-colour-year-2027-luminous-blue-and-s-s-27-key">WGSN / Coloro 2027: Luminous Blue</a>.
+    Hex values are screen approximations of the Pantone colours.
+  </footer>
+</div>
+</body>
+</html>
