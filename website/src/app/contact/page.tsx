@@ -1,3 +1,4 @@
+import Mark from "@/components/Mark";
 import type { Metadata } from "next";
 import { H2, Label, Wrap } from "@/components/page/blocks";
 import { LeadForm } from "@/components/page/LeadForm";
@@ -38,7 +39,7 @@ export default function Contact() {
           <ol className="mt-12 grid gap-4">
             {steps.map(([t, d], i) => (
               <li key={t} className="flex gap-4 rounded-2xl border border-line bg-white/80 p-5 backdrop-blur">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-aqua font-mono text-xs font-semibold">0{i + 1}</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-aqua font-mono text-xs font-semibold"><Mark i={i} /></span>
                 <div>
                   <p className="font-semibold">{t}</p>
                   <p className="mt-1 text-sm leading-relaxed text-ink-soft">{d}</p>

@@ -1,3 +1,4 @@
+import Mark from "@/components/Mark";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +9,9 @@ import { Arrow } from "@/components/ui";
 import { signatures } from "@/lib/content/signature";
 import { splash } from "@/lib/colors";
 import { pillarContent } from "@/lib/content/pillars";
+import { demandPillarMap } from "@/lib/content/atlas";
+import { MindMap } from "@/components/page/atlas";
+import { Node } from "@/components/layouts/Atlas";
 import { defaultProcess, serviceContent } from "@/lib/content/services";
 import { architecture, intelligenceLayer } from "@/lib/site";
 
@@ -38,7 +42,7 @@ export default async function PillarPage({ params }: PageProps<"/growth-architec
     <>
       <PageHero
         crumbs={[{ href: "/growth-architecture", label: "Growth Architecture" }, { label: sys.name }]}
-        kicker={`Pillar ${sys.n} · ${sys.tagline}`}
+        kicker={`Growth pillar · ${sys.tagline}`}
         title={[`${sys.name}: `, sys.tagline.toLowerCase() + "."]}
         lede={`${sys.summary} ${sys.subtitle ? sys.subtitle + "." : ""}`}
         color={sys.color}
@@ -84,6 +88,25 @@ export default async function PillarPage({ params }: PageProps<"/growth-architec
       </PageHero>
       <Marquee items={sys.services.map((s) => s.name)} color={sys.color} />
 
+      {slug === "demand-generation" && (
+        <section className="atlas-paper py-24 text-ink sm:py-28">
+          <Wrap>
+            <div data-reveal className="max-w-3xl">
+              <Node>How the engines fit together</Node>
+              <h2 className="mt-4 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.02] tracking-[-0.02em]">
+                Three engines. <em className="text-coral-ink">One shared foundation.</em>
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-ink-soft">
+                Inbound captures the demand that already exists, outbound creates conversations before buyers start searching, and ABM wins the accounts that matter most. They only compound when they share one ICP, one signal layer and one CRM. Pick a branch to see how.
+              </p>
+            </div>
+            <div className="mt-12">
+              <MindMap data={demandPillarMap} />
+            </div>
+          </Wrap>
+        </section>
+      )}
+
       {/* why this pillar */}
       <section className="bg-white py-24 text-ink sm:py-28">
         <Wrap className="grid gap-12 lg:grid-cols-12">
@@ -96,7 +119,7 @@ export default async function PillarPage({ params }: PageProps<"/growth-architec
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-soft">Signs you need it</p>
             {extra.signs.map((s, i) => (
               <div key={s.t} data-reveal data-reveal-delay={String(i * 70)} className="flex gap-5 rounded-2xl border border-line bg-mist p-6">
-                <span className={`font-mono text-sm ${c.text}`}>0{i + 1}</span>
+                <span className={`font-mono text-sm ${c.text}`}><Mark i={i} /></span>
                 <div>
                   <p className="font-semibold">{s.t}</p>
                   <p className="mt-1 text-ink-soft">{s.d}</p>
@@ -127,7 +150,7 @@ export default async function PillarPage({ params }: PageProps<"/growth-architec
                 >
                   <div className="flex items-center justify-between">
                     <span className={`flex h-11 w-11 items-center justify-center rounded-xl font-mono text-xs font-semibold text-ink ${c.bg}`}>
-                      {sys.n}.{i + 1}
+                      <Mark i={i} className="text-base" />
                     </span>
                     <span className={`text-sm font-semibold opacity-0 transition group-hover:opacity-100 ${c.text}`}>
                       Explore <Arrow />
@@ -161,7 +184,7 @@ export default async function PillarPage({ params }: PageProps<"/growth-architec
             <ol className="mt-6 grid gap-3 sm:grid-cols-5">
               {intelligenceLayer.steps.map((st, i) => (
                 <li key={st.name} className="rounded-2xl bg-white p-4">
-                  <span className="font-mono text-xs text-aqua-700">0{i + 1}</span>
+                  <span className="font-mono text-xs text-aqua-700"><Mark i={i} /></span>
                   <p className="mt-1 font-semibold">{st.name}</p>
                   <p className="mt-1 text-xs leading-relaxed text-ink-soft">{st.short}</p>
                 </li>
@@ -178,7 +201,7 @@ export default async function PillarPage({ params }: PageProps<"/growth-architec
               return (
                 <Link key={o.slug} href={`/growth-architecture/${o.slug}`} className="group rounded-2xl border border-line bg-mist p-5 transition hover:bg-white">
                   <span className={`inline-block h-2.5 w-2.5 rounded-full ${oc.dot}`} />
-                  <p className="mt-4 font-mono text-[11px] text-ink-soft">{o.n}</p>
+                  <p className="mt-4 font-mono text-[11px] text-ink-soft">{o.tagline}</p>
                   <p className="font-semibold">{o.name}</p>
                   <p className={`mt-1 text-sm ${oc.text}`}>{o.tagline}</p>
                 </Link>

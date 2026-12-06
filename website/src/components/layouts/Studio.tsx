@@ -1,3 +1,4 @@
+import Mark from "@/components/Mark";
 import { ArtifactWindow } from "@/components/page/signature";
 import { Wrap } from "@/components/page/blocks";
 import { BookButton, Tail, Trail, type LayoutProps } from "./shared";
@@ -165,7 +166,7 @@ export function Studio(p: LayoutProps) {
             {s.problems.items.map((it, i) => (
               <article key={it.t} data-reveal data-reveal-delay={String((i % 2) * 90)} className="relative rounded-3xl bg-white/[0.04] p-8 ring-1 ring-white/10">
                 <span className="absolute -right-2 -top-3 rotate-6 rounded-full bg-coral px-3 py-1 text-xs font-bold text-ink">{it.tag}</span>
-                <p className="font-display text-5xl italic text-luminous/60">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-display text-5xl italic text-luminous/60"><Mark i={i} /></p>
                 <h3 className="mt-4 text-2xl font-semibold leading-snug">{it.t}</h3>
                 <p className="mt-3 leading-relaxed text-white/60">{it.d}</p>
               </article>
@@ -190,7 +191,7 @@ export function Studio(p: LayoutProps) {
           <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-line md:grid-cols-2 lg:grid-cols-4">
             {s.approach.steps.map((st, i) => (
               <li key={st.t} data-reveal data-reveal-delay={String(i * 90)} className="flex flex-col bg-white p-7">
-                <p className="font-display text-7xl leading-none text-luminous">{i + 1}</p>
+                <p className="font-display text-7xl leading-none text-luminous"><Mark i={i} /></p>
                 <h3 className="mt-6 text-xl font-semibold">{st.t}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{st.d}</p>
                 <p className="mt-6 text-xs font-semibold text-luminous-ink">Hand-off: {st.out}</p>
@@ -213,7 +214,7 @@ export function Studio(p: LayoutProps) {
             {s.deliverables.map((d, i) => (
               <article key={d.t} data-reveal data-reveal-delay={String((i % 3) * 80)} className="group overflow-hidden rounded-3xl border border-line bg-white transition hover:-translate-y-1">
                 <div className={`flex h-32 items-end justify-between p-5 ${["bg-luminous-soft", "bg-sun-soft", "bg-coral-soft", "bg-lime-soft", "bg-violet-soft", "bg-light-aqua"][i % 6]}`}>
-                  <span className="font-display text-5xl italic text-ink/15">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-5xl italic text-ink/15"><Mark i={i} /></span>
                   <span className="rounded-md bg-white px-2 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-luminous-ink shadow-sm">{d.format}</span>
                 </div>
                 <div className="p-6">

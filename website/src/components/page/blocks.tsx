@@ -1,3 +1,4 @@
+import Mark from "@/components/Mark";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Faq } from "@/components/Faq";
@@ -204,7 +205,7 @@ export function ProblemList({
         <ol className="lg:col-span-7">
           {items.map((p, i) => (
             <li key={p.t} data-reveal data-reveal-delay={String(i * 60)} className="grid grid-cols-[4.5rem_1fr] gap-5 border-t border-ink/15 py-9 sm:grid-cols-[6rem_1fr]">
-              <span className={`num-outline text-6xl leading-none sm:text-7xl ${splash[color].text}`}>{i + 1}</span>
+              <span className={`num-outline text-6xl leading-none sm:text-7xl ${splash[color].text}`}><Mark i={i} /></span>
               <div>
                 <p className={`text-sm font-semibold ${splash[color].text}`}>{p.tag}</p>
                 <h3 className="mt-1 text-2xl leading-tight sm:text-3xl">{p.t}</h3>
@@ -248,7 +249,7 @@ export function ScopeGrid({
                 data-reveal-delay={String((i % 3) * 60)}
                 className="group grid gap-3 border-t border-ink/15 py-8 transition sm:grid-cols-[3.5rem_1fr_1.3fr] sm:gap-8 last:border-b"
               >
-                <span className={`font-display text-2xl italic ${splash[color].text}`}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={`font-display text-2xl italic ${splash[color].text}`}><Mark i={i} /></span>
                 <h3 className="text-2xl leading-tight transition group-hover:translate-x-1">{it.t}</h3>
                 <p className="leading-relaxed text-ink-soft">{it.d}</p>
               </li>
@@ -293,7 +294,7 @@ export function ProcessSteps({
             <li key={s.t} data-reveal data-reveal-delay={String(i * 80)} className="relative border-t border-white/15 pt-6 lg:pr-6">
               <div className="flex items-center gap-3">
                 <span className={`flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-semibold text-ink ${splash[color].bg}`}>
-                  {String(i + 1).padStart(2, "0")}
+                  <Mark i={i} />
                 </span>
                 {i < steps.length - 1 && <span className="hidden h-px flex-1 bg-gradient-to-r from-white/30 to-transparent lg:block" />}
               </div>

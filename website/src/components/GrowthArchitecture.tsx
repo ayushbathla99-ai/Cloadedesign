@@ -1,5 +1,6 @@
 "use client";
 
+import Mark from "@/components/Mark";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { splash } from "@/lib/colors";
@@ -71,7 +72,7 @@ export function GrowthArchitecture() {
                 aria-controls={`sys-${sys.slug}`}
                 className="relative grid w-full items-center gap-2 px-2 py-7 text-left sm:grid-cols-12 sm:gap-4 sm:px-4"
               >
-                <span className="font-display text-2xl text-ink-soft sm:col-span-1">{sys.n}</span>
+                <span className={`text-2xl sm:col-span-1 ${splash[sys.color].text}`}><Mark i={i} /></span>
                 <span className="sm:col-span-9">
                   <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-ink-soft">
                     {sys.tagline}
@@ -188,7 +189,7 @@ export function GrowthArchitecture() {
                   className="flex h-6 w-6 items-center justify-center rounded-full bg-glow/15 text-[11px] font-semibold text-glow"
                   style={{ animation: `pulse-glow 3.2s ease-in-out ${i * 0.4}s infinite` }}
                 >
-                  {i + 1}
+                  <Mark i={i} />
                 </span>
                 <span className="font-semibold">{step.name}</span>
               </span>

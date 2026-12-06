@@ -1,3 +1,4 @@
+import Mark from "@/components/Mark";
 import { ArtifactWindow } from "@/components/page/signature";
 import { Wrap } from "@/components/page/blocks";
 import { BookButton, Tail, Trail, type LayoutProps } from "./shared";
@@ -36,7 +37,7 @@ export function Blueprint(p: LayoutProps) {
             <div className="lg:col-span-7">
               <p className="inline-flex items-center gap-3 rounded-full border border-violet-ink/30 bg-white px-4 py-1.5 font-mono text-xs font-semibold text-violet-ink">
                 <span className="h-2 w-2 rounded-full bg-violet" />
-                SPEC-{p.system.n} / {code} · {p.system.name}
+                SPEC / {code} · {p.system.name}
               </p>
               <h1 className="rise mt-8 text-[clamp(2.6rem,5.4vw,5.2rem)] font-semibold leading-[0.97] tracking-[-0.045em]">
                 {s.title[0]}
@@ -78,7 +79,7 @@ export function Blueprint(p: LayoutProps) {
       {/* Signals as support tickets */}
       <section className="py-20 sm:py-24">
         <Wrap>
-          <SectionHead id="01" title="Tickets your team keeps filing" note={`${s.signals.length} open · unassigned`} />
+          <SectionHead id="SIGNALS" title="Tickets your team keeps filing" note={`${s.signals.length} open · unassigned`} />
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {s.signals.map((q, i) => (
               <article key={q} data-reveal data-reveal-delay={String(i * 70)} className="rounded-xl border border-ink/10 bg-mist p-5">
@@ -133,7 +134,7 @@ export function Blueprint(p: LayoutProps) {
       {/* Problems as a diagnostic table */}
       <section className={`${grid} py-20 sm:py-28`}>
         <Wrap>
-          <SectionHead id="02" title={`${s.problems.title[0]}${s.problems.title[1]}`} />
+          <SectionHead id="DEFECTS" title={`${s.problems.title[0]}${s.problems.title[1]}`} />
           <p data-reveal className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">{s.problems.intro}</p>
           <div data-reveal className="mt-10 overflow-hidden rounded-2xl border border-violet-ink/20 bg-white">
             <div className="hidden grid-cols-[90px_1fr_1.4fr_140px] gap-6 border-b border-violet-ink/20 bg-violet-soft px-6 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-violet-ink md:grid">
@@ -144,7 +145,7 @@ export function Blueprint(p: LayoutProps) {
             </div>
             {s.problems.items.map((it, i) => (
               <div key={it.t} className="grid gap-2 border-b border-line px-6 py-5 last:border-b-0 md:grid-cols-[90px_1fr_1.4fr_140px] md:gap-6">
-                <span className="font-mono text-sm font-semibold text-violet-ink">D-{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-sm font-semibold text-violet-ink"><Mark i={i} /></span>
                 <span className="font-semibold">{it.t}</span>
                 <span className="leading-relaxed text-ink-soft">{it.d}</span>
                 <span>
@@ -161,7 +162,7 @@ export function Blueprint(p: LayoutProps) {
       {/* Approach as phased Gantt */}
       <section className="py-20 sm:py-28">
         <Wrap>
-          <SectionHead id="03" title={`${s.approach.title[0]}${s.approach.title[1]}`} note="Phases overlap on purpose" />
+          <SectionHead id="PLAN" title={`${s.approach.title[0]}${s.approach.title[1]}`} note="Phases overlap on purpose" />
           <p data-reveal className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">{s.approach.intro}</p>
           <ol className="mt-10 grid gap-3">
             {s.approach.steps.map((st, i) => {
@@ -192,11 +193,11 @@ export function Blueprint(p: LayoutProps) {
       {/* Deliverables as spec sheet */}
       <section id="spec" className={`${grid} py-20 sm:py-28`}>
         <Wrap>
-          <SectionHead id="04" title="Bill of materials" note="Everything is built in your accounts" />
+          <SectionHead id="BOM" title="Bill of materials" note="Everything is built in your accounts" />
           <div data-reveal className="mt-10 overflow-hidden rounded-2xl border border-violet-ink/20 bg-white">
             {s.deliverables.map((d, i) => (
               <div key={d.t} className="grid gap-2 border-b border-line px-6 py-5 last:border-b-0 sm:grid-cols-[60px_1fr_1.6fr_130px] sm:items-baseline sm:gap-6">
-                <span className="font-mono text-sm text-ink-soft">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-sm text-ink-soft"><Mark i={i} /></span>
                 <span className="font-semibold">{d.t}</span>
                 <span className="text-sm leading-relaxed text-ink-soft">{d.d}</span>
                 <span className="font-mono text-xs font-semibold text-violet-ink sm:text-right">{d.format}</span>
@@ -210,7 +211,7 @@ export function Blueprint(p: LayoutProps) {
       <section className="py-20 sm:py-28">
         <Wrap className="grid gap-16 lg:grid-cols-2">
           <div>
-            <SectionHead id="05" title="Acceptance criteria" />
+            <SectionHead id="QA" title="Acceptance criteria" />
             <ul className="mt-8 grid gap-5">
               {s.outcomes.map((o) => (
                 <li key={o.t} data-reveal className="flex gap-4">
@@ -224,7 +225,7 @@ export function Blueprint(p: LayoutProps) {
             </ul>
           </div>
           <div>
-            <SectionHead id="06" title="Requirements" />
+            <SectionHead id="REQ" title="Requirements" />
             <p className="mt-8 font-mono text-xs uppercase tracking-[0.14em] text-violet-ink">In scope when</p>
             <ul className="mt-3 grid gap-3">
               {s.fit.for.map((f) => (

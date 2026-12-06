@@ -1,3 +1,4 @@
+import Mark from "@/components/Mark";
 import { ArtifactWindow } from "@/components/page/signature";
 import { Wrap } from "@/components/page/blocks";
 import { splash } from "@/lib/colors";
@@ -32,7 +33,7 @@ export function Dossier(p: LayoutProps) {
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <div className="flex items-center gap-4 border-y-2 border-ink py-3 text-sm">
-                <span className="font-semibold">Dossier № {p.system.n}</span>
+                <span className="font-semibold">Dossier</span>
                 <span className="text-ink/40">·</span>
                 <span className="font-display italic">{p.system.name}</span>
                 <span className="ml-auto hidden text-ink-soft sm:block">{p.name}</span>
@@ -130,7 +131,7 @@ export function Dossier(p: LayoutProps) {
               {s.problems.items.map((it, i) => (
                 <li key={it.t} data-reveal className="mb-10 break-inside-avoid">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-soft">
-                    § {i + 1} · {it.tag}
+                    <Mark i={i} className="mr-1.5" /> {it.tag}
                   </p>
                   <h4 className="mt-2 text-xl font-semibold leading-snug">{it.t}</h4>
                   <p className="mt-2 leading-relaxed text-ink-soft">{it.d}</p>
@@ -162,7 +163,7 @@ export function Dossier(p: LayoutProps) {
               {s.approach.steps.map((st, i) => (
                 <li key={st.t} data-reveal data-reveal-delay={String(i * 80)} className="relative pb-12 pl-10 last:pb-0">
                   <span className="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-lime bg-ink" />
-                  <p className="font-display text-sm italic text-white/50">Entry {i + 1}</p>
+                  <p className="text-base text-lime"><Mark i={i} /></p>
                   <h4 className="mt-1 text-2xl font-semibold">{st.t}</h4>
                   <p className="mt-3 max-w-2xl leading-relaxed text-white/70">{st.d}</p>
                   <p className="mt-4 inline-flex -rotate-1 border-2 border-lime px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-lime">
@@ -192,7 +193,7 @@ export function Dossier(p: LayoutProps) {
                 <h3 className="mt-6 font-display text-2xl leading-snug">{d.t}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">{d.d}</p>
                 <p className="mt-8 border-t border-dashed border-ink/20 pt-3 text-xs text-ink-soft">
-                  Sheet {String(i + 1).padStart(2, "0")} of {String(s.deliverables.length).padStart(2, "0")}
+                  <Mark i={i} className="mr-1.5" /> In your accounts, yours to keep
                 </p>
               </article>
             ))}

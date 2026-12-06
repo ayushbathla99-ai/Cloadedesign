@@ -1,3 +1,4 @@
+import Mark from "@/components/Mark";
 import { splash } from "@/lib/colors";
 import { H2, Label, Wrap } from "./blocks";
 import { Tabs, type TabPanel } from "./Tabs";
@@ -10,12 +11,12 @@ export type Part = "pre" | "post";
 /* ───────────────────────── HubSpot ───────────────────────── */
 
 const revNodes = [
-  { n: "01", t: "Strategy & Alignment", d: "Revenue direction", x: 250, y: 34, a: "middle" },
-  { n: "02", t: "Data & Analytics", d: "Decision clarity", x: 180, y: 176, a: "end" },
-  { n: "03", t: "People & Enablement", d: "Team adoption", x: 250, y: 330, a: "middle" },
-  { n: "04", t: "CRM (HubSpot)", d: "System of record", x: 550, y: 34, a: "middle" },
-  { n: "05", t: "Automation & Orchestration", d: "Process at scale", x: 620, y: 176, a: "start" },
-  { n: "06", t: "Integrations & Ecosystem", d: "Connected tools", x: 550, y: 330, a: "middle" },
+  { n: "RevOps", t: "Strategy & Alignment", d: "Revenue direction", x: 250, y: 34, a: "middle" },
+  { n: "RevOps", t: "Data & Analytics", d: "Decision clarity", x: 180, y: 176, a: "end" },
+  { n: "RevOps", t: "People & Enablement", d: "Team adoption", x: 250, y: 330, a: "middle" },
+  { n: "RevTech", t: "CRM (HubSpot)", d: "System of record", x: 550, y: 34, a: "middle" },
+  { n: "RevTech", t: "Automation & Orchestration", d: "Process at scale", x: 620, y: 176, a: "start" },
+  { n: "RevTech", t: "Integrations & Ecosystem", d: "Connected tools", x: 550, y: 330, a: "middle" },
 ] as const;
 
 function HubspotModel() {
@@ -32,7 +33,7 @@ function HubspotModel() {
             <RevInfinity />
             <ul className="mt-6 grid grid-cols-2 gap-3 md:hidden">
               {revNodes.map((nd) => (
-                <li key={nd.n} className="rounded-2xl border border-line bg-white p-4">
+                <li key={nd.t} className="rounded-2xl border border-line bg-white p-4">
                   <span className={`font-mono text-[11px] ${c.text}`}>{nd.n}</span>
                   <p className="mt-1 text-sm font-semibold">{nd.t}</p>
                   <p className="text-xs text-ink-soft">{nd.d}</p>
@@ -87,7 +88,7 @@ function RevInfinity() {
       <text x="500" y="178" textAnchor="middle" fill="#0F2A33" fontSize="15" fontWeight="700" letterSpacing="2">REVTECH</text>
       <text x="500" y="195" textAnchor="middle" fill="#4A6670" fontSize="9.5">Technology layer</text>
       {revNodes.map((nd) => (
-        <g key={nd.n} className="max-md:hidden">
+        <g key={nd.t} className="max-md:hidden">
           <text x={nd.x} y={nd.y} textAnchor={nd.a} fontSize="10" fill="#5A48C8" fontFamily="var(--font-sans), sans-serif">
             {nd.n}
           </text>
@@ -271,7 +272,7 @@ export function HubspotBlocks({ part }: { part: Part }) {
             {loop.map(([t, d], i) => (
               <li key={t} data-reveal data-reveal-delay={String(i * 60)} className="relative rounded-3xl border border-line bg-white p-5">
                 <div className={`mb-5 flex h-16 items-end rounded-2xl ${c.bgSoft} p-3`}>
-                  <span className={`font-mono text-xs ${c.text}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={`font-mono text-xs ${c.text}`}><Mark i={i} /></span>
                   <svg className="ml-auto" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
                     <circle cx="14" cy="14" r="12" fill="none" stroke={c.ink} strokeOpacity="0.35" strokeDasharray="3 3" />
                     <circle cx="14" cy="14" r={3 + i} fill={c.hex} />
@@ -462,12 +463,10 @@ export function FounderBlocks({ part }: { part: Part }) {
               <ol className="mt-8">
                 {founderOs.map(([t, d], i) => (
                   <li key={t} className="group grid grid-cols-[2.5rem_1fr] gap-3 border-t border-dashed border-ink/15 py-4">
-                    <span className="font-display text-lg italic text-lime-ink">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-display text-lg italic text-lime-ink"><Mark i={i} /></span>
                     <div>
                       <p className="flex items-baseline gap-3 font-semibold">
                         {t}
-                        <span className="h-px flex-1 translate-y-[-3px] border-b border-dotted border-ink/25" />
-                        <span className="text-xs font-medium text-ink-soft">ch. {i + 1}</span>
                       </p>
                       <p className="mt-0.5 text-sm text-ink-soft">{d}</p>
                     </div>
@@ -515,7 +514,7 @@ export function OutboundBlocks() {
       <section className="bg-white py-24 text-ink sm:py-32">
         <Wrap className="grid gap-12 lg:grid-cols-12">
           <div data-reveal className="lg:col-span-5">
-            <Label color="coral">Layer 01 · The foundation</Label>
+            <Label color="coral">The foundation</Label>
             <H2 title={["If it lands in spam, ", "nothing else matters."]} className="mt-5 !text-4xl sm:!text-5xl" />
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
               Deliverability is the constraint nobody sees until it&apos;s too late. We build sending infrastructure that protects your primary domain and keeps you in the inbox, so the rest of the engine actually gets read.
@@ -538,7 +537,7 @@ export function OutboundBlocks() {
       <section className="bg-mist py-24 text-ink sm:py-32">
         <Wrap>
           <div data-reveal className="max-w-3xl">
-            <Label color="coral">Layer 02 · The data → the sequence</Label>
+            <Label color="coral">The data → the sequence</Label>
             <H2 title={["Clean data in. ", "A coordinated sequence out."]} className="mt-5" />
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
               Enrichment and verification feed a multi-touch cadence across channels: persistent without being annoying, personalised without being slow.
@@ -569,7 +568,7 @@ export function OutboundBlocks() {
       <section className="bg-white py-24 text-ink sm:py-32">
         <Wrap>
           <div data-reveal className="max-w-3xl">
-            <Label color="coral">Layer 03 · The channels</Label>
+            <Label color="coral">The channels</Label>
             <H2 title={["Every channel, ", "working as one motion."]} className="mt-5" />
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
               A prospect ignores an email, sees your LinkedIn touch, then picks up a well-timed call. Single-channel outbound is a coin flip. Orchestrated channels compound.
@@ -578,7 +577,7 @@ export function OutboundBlocks() {
           <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {channels.map(([t, d, tools], i) => (
               <article key={t} data-reveal data-reveal-delay={String(i * 70)} className="flex flex-col rounded-3xl border border-line bg-mist p-7">
-                <p className={`font-mono text-xs ${c.text}`}>0{i + 1}</p>
+                <p className={`font-mono text-xs ${c.text}`}><Mark i={i} /></p>
                 <h3 className="mt-4 text-xl font-semibold">{t}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{d}</p>
                 <div className="mt-6 flex flex-wrap gap-1.5">
@@ -724,7 +723,7 @@ export function GtmBlocks() {
           {gtmEngine.map((l, i) => (
             <li key={l.k} data-reveal data-reveal-delay={String((i % 3) * 80)} className="relative flex flex-col bg-[#071c22] p-7 sm:p-8">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime font-mono text-xs font-bold text-ink">{String(i + 1).padStart(2, "0")}</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime font-mono text-xs font-bold text-ink"><Mark i={i} /></span>
                 <span className="font-mono text-sm font-semibold text-lime">{l.k}</span>
                 {l.human && (
                   <span className="ml-auto rounded-full border border-sun/40 px-2.5 py-0.5 text-[11px] font-semibold text-sun">Human · {l.human}</span>
