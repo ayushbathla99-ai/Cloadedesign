@@ -1,3 +1,4 @@
+import { ArgumentSection } from "@/components/page/Argument";
 import { ArtifactWindow } from "@/components/page/signature";
 import { Wrap } from "@/components/page/blocks";
 import { BookButton, Tail, Trail, type LayoutProps } from "./shared";
@@ -43,6 +44,8 @@ export function OpsRoom(p: LayoutProps) {
           </div>
         </Wrap>
       </section>
+
+      {p.argument && <ArgumentSection arg={p.argument} color={p.system.color} />}
 
       {/* Signals as a Slack channel */}
       <section className="border-t border-white/10 py-20 sm:py-28">

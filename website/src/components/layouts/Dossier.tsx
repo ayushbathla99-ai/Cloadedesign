@@ -1,3 +1,4 @@
+import { ArgumentSection } from "@/components/page/Argument";
 import { ArtifactWindow } from "@/components/page/signature";
 import { Wrap } from "@/components/page/blocks";
 import { splash } from "@/lib/colors";
@@ -73,6 +74,8 @@ export function Dossier(p: LayoutProps) {
           </div>
         </Wrap>
       </section>
+
+      {p.argument && <ArgumentSection arg={p.argument} color={p.system.color} />}
 
       {/* I. Signals as margin quotes */}
       <section className="py-20 sm:py-28">

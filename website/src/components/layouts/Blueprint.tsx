@@ -1,3 +1,4 @@
+import { ArgumentSection } from "@/components/page/Argument";
 import { ArtifactWindow } from "@/components/page/signature";
 import { Wrap } from "@/components/page/blocks";
 import { BookButton, Tail, Trail, type LayoutProps } from "./shared";
@@ -74,6 +75,8 @@ export function Blueprint(p: LayoutProps) {
           </div>
         </Wrap>
       </section>
+
+      {p.argument && <ArgumentSection arg={p.argument} color={p.system.color} />}
 
       {/* Signals as support tickets */}
       <section className="py-20 sm:py-24">

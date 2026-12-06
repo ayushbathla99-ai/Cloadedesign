@@ -70,6 +70,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         faqs={c.faqs}
         connects={c.connects}
         cta={c.cta}
+        argument={svc.argument}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
     </>

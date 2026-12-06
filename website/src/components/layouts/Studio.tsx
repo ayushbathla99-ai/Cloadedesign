@@ -1,3 +1,4 @@
+import { ArgumentSection } from "@/components/page/Argument";
 import { ArtifactWindow } from "@/components/page/signature";
 import { Wrap } from "@/components/page/blocks";
 import { BookButton, Tail, Trail, type LayoutProps } from "./shared";
@@ -98,6 +99,8 @@ export function Studio(p: LayoutProps) {
           </div>
         </Wrap>
       </section>
+
+      {p.argument && <ArgumentSection arg={p.argument} color={p.system.color} />}
 
       {/* Signals as a moodboard */}
       <section className="bg-[#f6f7fb] py-20 sm:py-28">

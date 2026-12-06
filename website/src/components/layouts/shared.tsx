@@ -5,6 +5,7 @@ import { Arrow } from "@/components/ui";
 import { Connects, FaqSection, FormCta } from "@/components/page/blocks";
 import type { Artifact, Difference } from "@/lib/content/signature";
 import type { Story } from "@/lib/content/story";
+import type { Argument } from "@/lib/content/arguments";
 import type { QA, ServiceContent } from "@/lib/content/types";
 import type { GrowthSystem } from "@/lib/site";
 
@@ -20,6 +21,7 @@ export type LayoutProps = {
   faqs: QA[];
   connects: string[];
   cta: ServiceContent["cta"];
+  argument?: Argument;
 };
 
 export function crumbsFor(p: LayoutProps) {

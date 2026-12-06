@@ -8,6 +8,8 @@ import { Arrow } from "@/components/ui";
 import { signatures } from "@/lib/content/signature";
 import { splash } from "@/lib/colors";
 import { pillarContent } from "@/lib/content/pillars";
+import { pillarArguments } from "@/lib/content/arguments";
+import { ArgumentSection } from "@/components/page/Argument";
 import { defaultProcess, serviceContent } from "@/lib/content/services";
 import { architecture, intelligenceLayer } from "@/lib/site";
 
@@ -83,6 +85,8 @@ export default async function PillarPage({ params }: PageProps<"/growth-architec
         </div>
       </PageHero>
       <Marquee items={sys.services.map((s) => s.name)} color={sys.color} />
+
+      {pillarArguments[slug] && <ArgumentSection arg={pillarArguments[slug]} color={sys.color} />}
 
       {/* why this pillar */}
       <section className="bg-white py-24 text-ink sm:py-28">

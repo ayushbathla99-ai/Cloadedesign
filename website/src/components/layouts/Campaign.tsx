@@ -1,3 +1,4 @@
+import { ArgumentSection } from "@/components/page/Argument";
 import { ArtifactWindow } from "@/components/page/signature";
 import { Wrap } from "@/components/page/blocks";
 import { BookButton, Tail, Trail, type LayoutProps } from "./shared";
@@ -56,6 +57,8 @@ export function Campaign(p: LayoutProps) {
           ))}
         </div>
       </div>
+
+      {p.argument && <ArgumentSection arg={p.argument} color={p.system.color} />}
 
       {/* Old playbook vs new */}
       {sig && (
