@@ -1,4 +1,3 @@
-import Mark from "@/components/Mark";
 import { ArtifactWindow } from "@/components/page/signature";
 import { Wrap } from "@/components/page/blocks";
 import { BookButton, Tail, Trail, type LayoutProps } from "./shared";
@@ -147,7 +146,7 @@ export function OpsRoom(p: LayoutProps) {
                   <span className="absolute left-12 right-0 top-6 hidden border-t-2 border-dashed border-aqua/40 lg:block" aria-hidden="true" />
                 )}
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-aqua/50 bg-abyss font-mono text-sm text-glow shadow-[0_0_30px_rgb(133_206_209/0.35)]">
-                  <Mark i={i} />
+                  {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="head-sans mt-6 text-xl font-semibold">{st.t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/60">{st.d}</p>
@@ -176,7 +175,7 @@ export function OpsRoom(p: LayoutProps) {
             <ol className="p-5 leading-relaxed sm:p-6">
               {s.deliverables.map((d, i) => (
                 <li key={d.t} className="grid grid-cols-[28px_1fr] gap-3 py-2">
-                  <span className="text-right text-white/25"><Mark i={i} /></span>
+                  <span className="text-right text-white/25">{i + 1}</span>
                   <p>
                     <span className="text-glow">{d.t.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "")}</span>
                     <span className="text-white/40">:</span> <span className="text-lime">&quot;{d.format}&quot;</span>

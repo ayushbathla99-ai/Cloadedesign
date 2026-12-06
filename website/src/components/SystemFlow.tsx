@@ -1,6 +1,5 @@
 "use client";
 
-import Mark from "@/components/Mark";
 import { useEffect, useRef, useState } from "react";
 import { splash } from "@/lib/colors";
 import { systemLayers } from "@/lib/site";
@@ -73,7 +72,8 @@ export function SystemFlow() {
           <div className="absolute right-10 top-20 z-10 text-right">
             <p className={`font-mono text-sm uppercase ${c.textOnDark}`}>Layer</p>
             <p className="text-[150px] font-display leading-[0.85] tracking-[-0.03em] text-white tabular-nums">
-              <Mark i={activeIdx} className={`text-[110px] ${c.textOnDark}`} />
+              {active.n}
+              <span className="text-[40px] text-white/30">/{String(count).padStart(2, "0")}</span>
             </p>
           </div>
 
@@ -100,7 +100,7 @@ export function SystemFlow() {
                           : "border-white/10 bg-abyss-2/40 opacity-35"
                     }`}
                   >
-                    <p className={`text-lg ${sc.textOnDark}`}><Mark i={i} /></p>
+                    <p className={`font-display italic text-sm ${sc.textOnDark}`}>Layer {s.n}</p>
                     <p className="mt-1 text-lg font-semibold text-white">{s.name}</p>
                     <p className="mt-1 text-sm text-white/60">{s.what}</p>
                     <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1 font-mono text-[10px] text-white/60">
@@ -176,10 +176,10 @@ export function SystemFlow() {
           One account. <span className="accent text-gradient-dark pr-1">One system.</span>
         </p>
         <ol className="relative mt-10 border-l border-white/15 pl-6">
-          {systemLayers.map((s, i) => (
+          {systemLayers.map((s) => (
             <li key={s.n} data-reveal className="relative pb-7">
               <span className={`absolute -left-[31px] top-1.5 h-3 w-3 rounded-full ${splash[s.color].dot}`} />
-              <p className={`text-base ${splash[s.color].textOnDark}`}><Mark i={i} /></p>
+              <p className={`font-display italic text-sm ${splash[s.color].textOnDark}`}>Layer {s.n}</p>
               <p className="font-semibold text-white">{s.name}</p>
               <p className="mt-1 text-sm text-white/60">{s.what}</p>
               <p className="mt-1 font-mono text-xs text-white/45">{s.log}</p>

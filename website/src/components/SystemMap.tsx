@@ -1,6 +1,5 @@
 "use client";
 
-import Mark from "@/components/Mark";
 import { useState } from "react";
 import { splash } from "@/lib/colors";
 import { architecture, intelligenceLayer } from "@/lib/site";
@@ -202,7 +201,7 @@ export function SystemMap() {
               <span className="flex items-center justify-between">
                 <span className="flex items-center gap-2">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-ink" style={{ background: c.hex }}>
-                    <Mark i={architecture.indexOf(sys)} />
+                    {sys.n}
                   </span>
                   <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">{sys.tagline}</span>
                 </span>
@@ -263,7 +262,7 @@ export function SystemMap() {
                 <span className="absolute inset-x-4 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${c.hex}, transparent)` }} />
                 <span className="flex items-center gap-2">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-ink" style={{ background: c.hex }}>
-                    <Mark i={architecture.indexOf(sys)} />
+                    {sys.n}
                   </span>
                   <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-soft">{sys.tagline}</span>
                 </span>

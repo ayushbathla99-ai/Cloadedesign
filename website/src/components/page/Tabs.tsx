@@ -1,6 +1,5 @@
 "use client";
 
-import Mark from "@/components/Mark";
 import { useState } from "react";
 import { splash } from "@/lib/colors";
 import type { SplashColor } from "@/lib/site";
@@ -27,7 +26,7 @@ export function Tabs({ panels, color = "violet" }: { panels: TabPanel[]; color?:
               i === active ? `border-transparent bg-ink text-white` : "border-line bg-white text-ink hover:border-ink/30"
             }`}
           >
-            <span className={`font-mono text-xs ${i === active ? c.textOnDark : c.text}`}><Mark i={i} /></span>
+            <span className={`font-mono text-xs ${i === active ? c.textOnDark : c.text}`}>{String(i + 1).padStart(2, "0")}</span>
             {x.tab}
           </button>
         ))}

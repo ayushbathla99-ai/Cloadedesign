@@ -1,4 +1,3 @@
-import Mark from "@/components/Mark";
 import type { Metadata } from "next";
 import { FaqSection, FormCta, H2, Label, Marquee, PageHero, Wrap } from "@/components/page/blocks";
 import { Placeholder } from "@/components/ui";
@@ -22,7 +21,7 @@ export default function HowWeWork() {
         lede="Most agencies skip the most important step: understanding what's actually broken before recommending anything. Every engagement follows the same architecture. Diagnose the problem, design the system, build it end to end, run it with you, and make it smarter every week."
         secondary={{ href: "#phases", label: "Explore the five phases ↓" }}
       />
-      <Marquee items={phases.map((p) => p.name)} />
+      <Marquee items={phases.map((p) => `${p.n} ${p.name}`)} />
 
       {/* five phases */}
       <section id="phases" className="bg-white py-24 text-ink sm:py-32">
@@ -119,7 +118,7 @@ export default function HowWeWork() {
           <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {principles.map((p, i) => (
               <div key={p.t} data-reveal data-reveal-delay={String((i % 3) * 70)} className="rounded-3xl border border-line bg-white p-7">
-                <span className="font-mono text-xs text-aqua-700"><Mark i={i} /></span>
+                <span className="font-mono text-xs text-aqua-700">0{i + 1}</span>
                 <h3 className="mt-4 text-xl font-semibold">{p.t}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft">{p.d}</p>
               </div>

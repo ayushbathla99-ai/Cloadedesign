@@ -1,4 +1,3 @@
-import Mark from "@/components/Mark";
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { GrowthArchitecture } from "@/components/GrowthArchitecture";
@@ -144,7 +143,7 @@ export default function Home() {
       {/* ───────────── PROBLEM ───────────── */}
       <section className="bg-mist py-24 text-ink sm:py-36">
         <div className="mx-auto grid max-w-[1400px] gap-16 px-5 sm:px-10 lg:grid-cols-12">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700 lg:col-span-2">The problem</p>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700 lg:col-span-2">§ 01 — The problem</p>
           <div className="lg:col-span-10">
             <p data-reveal className="text-[clamp(2.4rem,5.6vw,5.6rem)] font-display leading-[1.02] tracking-[-0.02em]">
               You don&apos;t need more tools. You need a <span className="accent text-aqua-700">GTM system</span>
@@ -154,7 +153,7 @@ export default function Home() {
               {symptoms.map(([title, body], i) => (
                 <div key={title} data-reveal data-reveal-delay={(i % 3) * 120} className="border-t-2 border-ink pt-4">
                   <p className="flex items-baseline justify-between">
-                    <span className="text-5xl font-semibold tracking-tighter"><Mark i={i} /></span>
+                    <span className="text-5xl font-semibold tracking-tighter">{String(i + 1).padStart(2, "0")}</span>
                     <span className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">symptom</span>
                   </p>
                   <h3 className="mt-6 text-xl font-semibold">{title}</h3>
@@ -171,7 +170,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">The shift</p>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 02 — The shift</p>
               <h2 className="mt-4 text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
                 How companies <span className="accent text-aqua-700">sell now.</span>
               </h2>
@@ -207,7 +206,7 @@ export default function Home() {
         <div className="splash pointer-events-none absolute inset-0 opacity-70" />
         <div className="relative mx-auto grid max-w-[1400px] items-end gap-12 px-5 sm:px-10 lg:grid-cols-12">
           <div data-reveal className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">The system</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 03 — The system</p>
             <h2 className="mt-4 text-[clamp(2.6rem,5.4vw,5.4rem)] font-semibold leading-[0.92] tracking-[-0.05em]">
               AI isn&apos;t a tool we add. It&apos;s in the <span className="accent text-gradient pr-2">bloodstream.</span>
             </h2>
@@ -243,7 +242,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">The services</p>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 04 — The services</p>
               <h2 className="mt-4 text-[clamp(3rem,8vw,8rem)] font-semibold leading-[0.85] tracking-[-0.055em]">
                 The Growth <span className="accent text-aqua-700">Architecture.</span>
               </h2>
@@ -350,10 +349,10 @@ export default function Home() {
 
       {/* ───────────── PROMISES ───────────── */}
       <section className="grid text-ink sm:grid-cols-2 lg:grid-cols-4">
-        {promises.map((p, i) => (
+        {promises.map((p) => (
           <div key={p.n} className={`${p.bg} group flex min-h-[420px] flex-col justify-between overflow-hidden p-8 sm:p-10`}>
             <span className="text-[7rem] font-display leading-none tracking-[-0.03em] opacity-90 transition-transform duration-700 group-hover:-translate-y-2 group-hover:scale-110">
-              <Mark i={i} />
+              {p.n}
             </span>
             <div data-reveal>
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-70">Promise</p>
@@ -370,7 +369,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10">
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <div data-reveal className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">What we measure</p>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 05 — What we measure</p>
               <h2 className="mt-4 text-[clamp(2.6rem,6vw,6rem)] leading-[0.92]">
                 Measured in <span className="accent text-aqua-700">pipeline,</span> not activity.
               </h2>
@@ -427,7 +426,7 @@ export default function Home() {
       {/* ───────────── WHO IT'S FOR + ENGAGEMENT MODELS ───────────── */}
       <section className="bg-mist py-24 text-ink sm:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">Fit</p>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 06 — Fit</p>
           <h2 data-reveal className="mt-4 max-w-4xl text-[clamp(2.6rem,6vw,6rem)] leading-[0.92]">
             Built for teams ready to <span className="accent text-gradient">run a system.</span>
           </h2>
@@ -470,7 +469,7 @@ export default function Home() {
       <section className="bg-light-aqua py-24 text-ink sm:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <div data-reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">How we implement</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 07 — How we implement</p>
             <h2 className="mt-4 text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
               Audit to <span className="accent text-aqua-700">ownership.</span>
             </h2>
@@ -479,7 +478,7 @@ export default function Home() {
             {process.map(([title, time, body], i) => (
               <li key={title} data-reveal data-reveal-delay={i * 120} className="group bg-light-aqua p-8 transition hover:bg-white">
                 <p className="flex justify-between font-mono text-xs">
-                  <span><Mark i={i} /></span>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
                   <span className="text-aqua-700">{time}</span>
                 </p>
                 <div className="mt-10 h-1 w-full overflow-hidden rounded-full bg-ink/10">
@@ -497,7 +496,7 @@ export default function Home() {
       <section className="bg-mist py-24 text-ink sm:py-32">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 sm:px-10 lg:grid-cols-12">
           <div data-reveal className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">FAQ</p>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 08 — FAQ</p>
             <h2 className="mt-4 text-5xl font-semibold leading-[0.95] tracking-[-0.045em]">
               Asked <span className="accent text-aqua-700">before</span> every audit.
             </h2>
@@ -520,7 +519,7 @@ export default function Home() {
           <LiquidCanvas intensity={0.85} />
         </div>
         <div className="relative mx-auto max-w-[1400px] px-5 py-32 sm:px-10 sm:py-44">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">Your move</p>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-aqua-700">§ 09 — Your move</p>
           <h2 data-reveal className="mt-6 text-[clamp(3.4rem,10vw,10rem)] font-semibold leading-[0.85] tracking-[-0.06em]">
             Let&apos;s build your <span className="accent text-gradient pr-3">GTM system.</span>
           </h2>

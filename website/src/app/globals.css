@@ -253,22 +253,3 @@ svg text[font-weight="700"], svg text[font-weight="600"] { font-family: var(--fo
 }
 .gennie-float { animation: gennie-float 5s ease-in-out infinite; transform-origin: 50% 80%; }
 @media (prefers-reduced-motion: reduce) { .gennie-float { animation: none; } }
-
-/* ---------- Demand Generation: Strategy Atlas ---------- */
-.atlas-paper {
-  background-color: #fffaf6;
-  background-image: radial-gradient(rgb(15 42 51 / 0.07) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-}
-.atlas-flow { animation: atlas-dash 1.2s linear infinite; }
-@keyframes atlas-dash { to { stroke-dashoffset: -32; } }
-.atlas-pulse { animation: atlas-pulse 2.8s ease-out infinite; }
-@keyframes atlas-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.35); opacity: 0; } }
-.atlas-in { animation: atlas-in 0.45s ease-out both; }
-@keyframes atlas-in { from { opacity: 0; transform: translateY(8px); } }
-.atlas-range { appearance: none; height: 6px; border-radius: 9999px; background: rgb(15 42 51 / 0.1); accent-color: #ff8a7a; }
-.atlas-range::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 9999px; background: #ff8a7a; border: 3px solid #fff; box-shadow: 0 2px 8px rgb(15 42 51 / 0.25); cursor: pointer; }
-.atlas-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 9999px; background: #ff8a7a; border: 3px solid #fff; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) {
-  .atlas-flow, .atlas-pulse, .atlas-in { animation: none; }
-}

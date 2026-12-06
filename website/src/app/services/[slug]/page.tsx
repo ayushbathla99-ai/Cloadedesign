@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AbmBlocks, FounderBlocks, GtmBlocks, HubspotBlocks, OutboundBlocks } from "@/components/page/special";
 import { Blueprint } from "@/components/layouts/Blueprint";
-import { Atlas } from "@/components/layouts/Atlas";
+import { Campaign } from "@/components/layouts/Campaign";
 import { Dossier } from "@/components/layouts/Dossier";
 import { OpsRoom } from "@/components/layouts/OpsRoom";
 import { Studio } from "@/components/layouts/Studio";
@@ -35,7 +35,7 @@ const specials: Record<SpecialBlock, { pre?: React.ReactNode; post?: React.React
 const families: Record<string, (p: LayoutProps) => React.ReactNode> = {
   "revenue-architecture": Dossier,
   "revenue-operations": Blueprint,
-  "demand-generation": Atlas,
+  "demand-generation": Campaign,
   "agentic-operations": OpsRoom,
   "gennie-studio": Studio,
 };

@@ -1,4 +1,3 @@
-import Mark from "@/components/Mark";
 import type { Metadata } from "next";
 import { FaqSection, FormCta, H2, Label, PageHero, Wrap } from "@/components/page/blocks";
 import { Placeholder } from "@/components/ui";
@@ -74,7 +73,7 @@ export default function About() {
           <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
             {values.map((v, i) => (
               <div key={v.t} data-reveal className="bg-white p-8">
-                <span className={`font-mono text-xs ${splash[splashCycle[i]].text}`}><Mark i={i} /></span>
+                <span className={`font-mono text-xs ${splash[splashCycle[i]].text}`}>0{i + 1}</span>
                 <h3 className="mt-4 text-xl font-semibold">{v.t}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft">{v.d}</p>
               </div>
