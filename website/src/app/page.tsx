@@ -85,11 +85,11 @@ export default function Home() {
   return (
     <>
       {/* ───────────── HERO ───────────── */}
-      <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#041b20] text-white">
+      <section className="relative flex min-h-[min(100svh,980px)] flex-col overflow-hidden bg-[#041b20] text-white">
         {/* Original hero backgrounds: genie smoke / signal to system / living type */}
         <HeroBackdrop />
 
-        <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pb-10 pt-28 sm:px-10">
+        <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-5 pb-14 pt-40 sm:px-10 sm:pt-32">
           <div className="fade-in mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-white/60">
             <span className="inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-aqua" />
@@ -105,7 +105,7 @@ export default function Home() {
             <span className="text-[clamp(2.2rem,5.4vw,5.6rem)] text-white/75">Built as one growth system.</span>
           </h1>
 
-          <div className="fade-in mt-10 flex flex-wrap items-end justify-between gap-8">
+          <div className="fade-in mt-8 flex flex-wrap items-center justify-between gap-8">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={site.bookingHref}

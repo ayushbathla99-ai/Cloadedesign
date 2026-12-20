@@ -41,10 +41,35 @@ export function HeroBackdrop() {
     if (MODES.some((x) => x.id === m)) setMode(m as Mode);
   }, []);
 
+  // Parallax: only the background layer drifts on scroll; hero content stays put.
+  const layer = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const el = layer.current;
+      if (!el) return;
+      const y = Math.min(window.scrollY, window.innerHeight * 1.2);
+      el.style.transform = `translate3d(0, ${y * 0.35}px, 0) scale(${1 + y * 0.00012})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    apply();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
   return (
     <>
       <div aria-hidden className="absolute inset-0 overflow-hidden" style={{ background: BG }}>
-        {mode === "type" ? <LivingType /> : <FieldCanvas key={mode} mode={mode} />}
+        <div ref={layer} className="absolute inset-0 will-change-transform">
+          {mode === "type" ? <LivingType /> : <FieldCanvas key={mode} mode={mode} />}
+        </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#041b20] via-[#041b20]/70 to-transparent" />
       </div>
       {/* preview-only switcher: remove once a direction is chosen */}
