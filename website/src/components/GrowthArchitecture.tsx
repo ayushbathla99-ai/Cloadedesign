@@ -44,6 +44,41 @@ export function GrowthArchitecture() {
     };
   }, []);
 
+  // Jumping to a #section further down opens a different pillar on the way, which changes this
+  // list's height and shifts the target. Re-align once, unless the visitor scrolls first.
+  useEffect(() => {
+    let timer = 0;
+    const cancel = () => window.clearTimeout(timer);
+    const settle = () => {
+      cancel();
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (!target) return;
+      let last = -1;
+      const check = () => {
+        const y = window.scrollY;
+        if (y !== last) {
+          last = y;
+          timer = window.setTimeout(check, 600); // longer than the pillar's open transition
+        } else {
+          target.scrollIntoView();
+        }
+      };
+      check();
+    };
+    settle();
+    window.addEventListener("hashchange", settle);
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("touchstart", cancel, { passive: true });
+    window.addEventListener("keydown", cancel);
+    return () => {
+      cancel();
+      window.removeEventListener("hashchange", settle);
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+      window.removeEventListener("keydown", cancel);
+    };
+  }, []);
+
   return (
     <div className="mt-16">
       <ul
@@ -168,7 +203,7 @@ export function GrowthArchitecture() {
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" />
         <div className="relative flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-glow">The foundation beneath all six</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-glow">The foundation beneath all five</p>
             <p className="font-display mt-2 text-[clamp(2rem,4vw,3.6rem)] leading-none tracking-[-0.02em]">
               {intelligenceLayer.name} <span className="accent text-gradient-dark">({intelligenceLayer.tagline})</span>
             </p>

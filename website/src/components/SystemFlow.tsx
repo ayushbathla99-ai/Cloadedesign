@@ -54,38 +54,38 @@ export function SystemFlow() {
     <>
       {/* Desktop: pinned horizontal system walkthrough */}
       <div ref={sectionRef} className="relative hidden h-[520vh] bg-abyss lg:block">
-        <div className="sticky top-0 h-screen overflow-hidden">
+        <div className="sticky top-0 h-screen overflow-hidden [--track:56%] [@media(max-height:840px)]:[--track:62%]">
           <div className="grid-bg pointer-events-none absolute inset-0 opacity-70" />
           <div
             className="pointer-events-none absolute -left-40 top-1/3 h-[60vh] w-[60vh] rounded-full opacity-30 blur-3xl transition-colors duration-700"
             style={{ background: c.hex }}
           />
 
-          <div className="absolute left-10 top-24 z-10 max-w-2xl">
+          <div className="absolute left-1/2 top-24 z-10 w-max max-w-2xl -translate-x-1/2 text-center">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/45">How the system works · scroll</p>
-            <p className="mt-3 text-[56px] font-display leading-[0.95] tracking-[-0.02em] text-white">
+            <p className="mt-3 text-[40px] font-display [@media(min-width:1280px)_and_(min-height:841px)]:text-[56px] leading-[0.95] tracking-[-0.02em] text-white">
               One account. <span className="accent text-gradient-dark pr-1">One system.</span>
             </p>
-            <p className="mt-3 max-w-md text-white/55">Follow a single account from first signal to attributed pipeline.</p>
+            <p className="mx-auto mt-3 text-white/55">Follow a single account from first signal to attributed pipeline.</p>
           </div>
 
           <div className="absolute right-10 top-20 z-10 text-right">
             <p className={`font-mono text-sm uppercase ${c.textOnDark}`}>Layer</p>
-            <p className="text-[150px] font-display leading-[0.85] tracking-[-0.03em] text-white tabular-nums">
+            <p className="text-[96px] font-display [@media(min-width:1280px)_and_(min-height:841px)]:text-[150px] leading-[0.85] tracking-[-0.03em] text-white tabular-nums">
               {active.n}
-              <span className="text-[40px] text-white/30">/{String(count).padStart(2, "0")}</span>
+              <span className="text-[28px] text-white/30 [@media(min-width:1280px)_and_(min-height:841px)]:text-[40px]">/{String(count).padStart(2, "0")}</span>
             </p>
           </div>
 
           {/* rail */}
-          <div className="absolute inset-x-0 top-[56%] h-px bg-white/10" />
+          <div className="absolute inset-x-0 top-(--track) h-px bg-white/10" />
           <div
-            className="absolute left-0 top-[56%] h-[2px] -translate-y-px"
+            className="absolute left-0 top-(--track) h-[2px] -translate-y-px"
             style={{ width: dropX, background: `linear-gradient(90deg, transparent, ${c.hex})` }}
           />
 
           {/* track */}
-          <div className="absolute top-[56%] flex will-change-transform" style={{ transform: `translate3d(${offset}px,-50%,0)` }}>
+          <div className="absolute top-(--track) flex will-change-transform" style={{ transform: `translate3d(${offset}px,-50%,0)` }}>
             {systemLayers.map((s, i) => {
               const sc = splash[s.color];
               const state = i < activeIdx ? "past" : i === activeIdx ? "active" : "next";
@@ -119,7 +119,7 @@ export function SystemFlow() {
           </div>
 
           {/* the account */}
-          <div className="absolute top-[56%] z-20 -translate-x-1/2 -translate-y-1/2" style={{ left: dropX }}>
+          <div className="absolute top-(--track) z-20 -translate-x-1/2 -translate-y-1/2" style={{ left: dropX }}>
             <span
               className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full opacity-30"
               style={{ background: c.hex }}
@@ -171,8 +171,8 @@ export function SystemFlow() {
 
       {/* Mobile / tablet: vertical timeline */}
       <div className="relative bg-abyss px-5 py-20 lg:hidden">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/45">How the system works</p>
-        <p className="mt-3 text-4xl font-display tracking-[-0.02em] text-white">
+        <p className="text-center font-mono text-xs uppercase tracking-[0.25em] text-white/45">How the system works</p>
+        <p className="mt-3 text-balance text-center text-4xl font-display tracking-[-0.02em] text-white">
           One account. <span className="accent text-gradient-dark pr-1">One system.</span>
         </p>
         <ol className="relative mt-10 border-l border-white/15 pl-6">
