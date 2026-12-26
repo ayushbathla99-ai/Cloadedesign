@@ -1,0 +1,31 @@
+/* Homepage variation C: One Sentence. Starts in the deep, ends in daylight. */
+.sn { font-size: 1.0625rem; }
+.sn-pad { padding-inline: clamp(1.25rem, 5vw, 6rem); }
+.sn-hero { padding-block: clamp(6rem, 11vw, 12rem); background: #041b20; color: #fff; }
+.sn-hero h2 { font-size: clamp(2.15rem, 5.15vw, 6rem); line-height: 1.1; letter-spacing: -.03em; max-width: 24em; text-wrap: pretty; }
+.sn-hero h2 .w { animation: sn-lit linear both; animation-timeline: view(); animation-range: entry calc(35% + var(--i) * 6%) entry calc(60% + var(--i) * 8%); }
+.sn-hero h2 a { font-style: italic; color: var(--c); text-decoration: underline; text-decoration-thickness: .035em; text-underline-offset: .14em; text-decoration-color: color-mix(in srgb, var(--c) 45%, transparent); transition: text-decoration-color .2s; }
+.sn-hero h2 a:hover, .sn-hero h2 a:focus-visible { text-decoration-color: var(--c); }
+.sn-hero h2:has(a:hover) { color: rgb(255 255 255 / .4); }
+.sn-hero h2:has(a:hover) a:not(:hover) { opacity: .5; }
+.sn-hero h2 { transition: color .3s; }
+@keyframes sn-lit { from { opacity: .08; } }
+
+.sn-part { padding-block: clamp(5rem, 9vw, 10rem); background: var(--bg); color: var(--fg); scroll-margin-top: 0; }
+.sn-part h2 { font-size: clamp(2.9rem, 5.7vw, 6.6rem); line-height: .98; }
+.sn-part h2 em { color: var(--c); padding-right: .06em; }
+.sn-soft { color: color-mix(in srgb, var(--fg) 74%, var(--bg)); }
+.sn-list > * { border-top: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); padding-block: 1.5rem; }
+.sn-list > :last-child { border-bottom: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); }
+.sn-big { font-family: var(--font-display); font-size: clamp(1.6rem, 2.3vw, 2.4rem); line-height: 1.12; letter-spacing: -.02em; }
+@media (min-width: 1024px) {
+  .sn-grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(3rem, 7vw, 8rem); }
+  .sn-part h2 { position: sticky; top: 8rem; }
+}
+.sn-pillar summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.sn-pillar summary::-webkit-details-marker { display: none; }
+.sn-pillar summary:hover .sn-big { font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .sn * { animation: none !important; transition: none !important; } }
+
+/* Solid nav: the translucent one turns muddy over dark sections */
+body:has(.sn) header > nav { background: #fff; }
